@@ -3,7 +3,7 @@ import csv,json,xml.etree.ElementTree as ET
 from pathlib import Path
 import numpy as np
 import trimesh
-from palette import load_palette,part_color,rgba
+from palette import load_palette,part_color,rgba,print_filename
 
 def check(out,palette_path=None,render_record=None):
     out=Path(out);palette=load_palette() if palette_path is None else load_palette(palette_path)
@@ -11,9 +11,18 @@ def check(out,palette_path=None,render_record=None):
     rows=list(csv.DictReader((out/'color_reference/print_colors.csv').open(encoding='utf-8-sig')))
     expected={p['name'] for p in parts.values() if p['is_printed']}
     assert {r['part_id'] for r in rows}==expected
+    color_groups={}
+    for name in expected:
+        color=palette['printed_parts'][name]
+        assert color['filename_color'] in palette['allowed_print_colors']
+        color_groups.setdefault(color['hex'],set()).add(name)
+    assert all(len(group)==1 or group==set(palette['same_color_parts']) for group in color_groups.values())
     for r in rows:
         assert r['sRGB_HEX']==part_color(palette,r['part_id'],True)['hex']
-        assert (out/'print'/r['STL_file']).is_file()
+        assert r['material']==palette['printing_material']
+        assert r['STL_file']==print_filename(palette,r['part_id'])
+        assert r['supplier_color_code']==palette['printed_parts'][r['part_id']]['supplier_color_code']
+        assert (out/'print'/(r['part_id']+'.stl')).is_file()
     folder=out/'simulation_reference';tree=ET.parse(folder/'fixture.urdf').getroot()
     assert len(tree.findall('link'))==len(parts)+1 and len(tree.findall('joint'))==len(parts)
     assert not tree.findall('.//inertial') and not tree.findall('.//collision')

@@ -2,6 +2,8 @@
 
 `source/edit_table_up/` is the authoritative current assembly STEP in mm; `source/print/` contains the manufacturing orientations and STL meshes. Source STEP display names are English and stable component IDs remain unchanged. The owner-edited `slider_upper_jaw` geometry is authoritative and may be changed only on owner instruction.
 
+The current build takes printing material and color labels from `config/colors.json`: Bambu Lab PLA Basic, with material/color/number suffixes on delivery filenames. Source snapshot material fields remain provenance; CAD geometry, source filenames and the owner-edited slider are unchanged. This order update does not validate PLA strength or slicing.
+
 The v3.4-alu10 revision relabels source STEP files in place, revises `column_lower` and the four base bolts, and adds the aluminum plate, eight wire thread inserts and twelve top washers. The regular build copies the source files into the delivery; there is one active set of part STEP files. The machining plate has a separately documented translated datum, rather than different geometry.
 
 `scripts/derive_column_lower_b.py` derives option B once from the v3.2 STEP in the recorded Git baseline, or from an explicit input path. It extends the flange 6 mm downward and cuts four diameter10.4 flat counterbores 6 mm deep. The revised flange is Z10.75..24.75. Print orientation is flange down, pure translation (45,55,-10.75), re-zeroed to the bed. The build does not derive it again.

@@ -4,33 +4,45 @@
   "printed_parts": {
     "column_lower": {
       "name": "Column base",
-      "color_name": "Teal",
-      "hex": "#329d94"
+      "color_name": "Black",
+      "hex": "#000000",
+      "filename_color": "Black",
+      "supplier_color_code": "10101"
     },
     "column_sleeve": {
       "name": "Sleeve and clevis lugs",
       "color_name": "Blue",
-      "hex": "#588ac5"
+      "hex": "#0A2989",
+      "filename_color": "Blue",
+      "supplier_color_code": "10601"
     },
     "cradle_lower_jaw": {
       "name": "Cradle",
-      "color_name": "Warm orange",
-      "hex": "#dba165"
+      "color_name": "Orange",
+      "hex": "#FF6A13",
+      "filename_color": "Orange",
+      "supplier_color_code": "10300"
     },
     "slider_upper_jaw": {
       "name": "Upper jaw slider",
-      "color_name": "Coral",
-      "hex": "#d67e79"
+      "color_name": "Red",
+      "hex": "#C12E1F",
+      "filename_color": "Red",
+      "supplier_color_code": "10200"
     },
     "hirth_fixed": {
       "name": "Fixed Hirth disc",
-      "color_name": "Muted purple",
-      "hex": "#9a80b5"
+      "color_name": "Sunflower Yellow",
+      "hex": "#FEC600",
+      "filename_color": "Yellow",
+      "supplier_color_code": "10402"
     },
     "hirth_moving": {
       "name": "Moving Hirth disc",
-      "color_name": "Golden yellow",
-      "hex": "#d9bd5f"
+      "color_name": "Sunflower Yellow",
+      "hex": "#FEC600",
+      "filename_color": "Yellow",
+      "supplier_color_code": "10402"
     }
   },
   "purchased_parts": {
@@ -48,8 +60,8 @@
       "description": "Column flange counterbores; illustrative highlight"
     }
   },
-  "manufacturing_note": "Reference colors only. Match PETG against the print center's actual swatch. HEX/RGB values are display references, not filament SKUs or a guarantee of printed color.",
-  "rendering_note": "The overview, mounted printed parts and URDF use these same base colors. The mounted view retains realistic steel/aluminum surface properties and the approved controller PBR materials. Lighting and color management affect the final appearance.",
+  "manufacturing_note": "Bambu Lab PLA Basic official color names, color numbers and sRGB values. No green; only the two Hirth discs share yellow. Confirm the actual filament swatch before production.",
+  "rendering_note": "The printing order, generated URDF and render inputs share this palette. Existing assembly PNGs retain the previous approved palette and are structural references, not the current color order. Preserve the approved controller PBR materials.",
   "presentation_materials": {
     "metal_hex": "#aab3bc",
     "aluminum": {
@@ -59,5 +71,23 @@
       "opacity": 1.0,
       "note": "Presentation only; no alloy, temper or finish specified"
     }
-  }
+  },
+  "printing_material": "PLA",
+  "filament_product": "Bambu Lab PLA Basic",
+  "allowed_print_colors": [
+    "White",
+    "Black",
+    "Orange",
+    "Blue",
+    "Yellow",
+    "Red"
+  ],
+  "same_color_parts": [
+    "hirth_fixed",
+    "hirth_moving"
+  ],
+  "source_urls": [
+    "https://store.bblcdn.com/s6/default/576cc0a390294c4a852b1e8a036dfe91/Bambu_PLA_Basic_Hex_Code.pdf",
+    "https://github.com/bambulab/BambuStudio/blob/master/resources/profiles/BBL/filament/filaments_color_codes.json"
+  ]
 }

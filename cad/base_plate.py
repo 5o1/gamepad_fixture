@@ -8,6 +8,7 @@ from build123d import Compound, import_step, export_stl
 from geometry import box, cyl, bounds
 from part_names import label, export_named_step, repair_step_names
 from column_lower_b import require
+from palette import load_palette
 
 INSERT = dict(manufacturer='Bollhoff', product='HELICOIL Tangfree Free Running',
     part_number='5130 005 0075', thread='M5x0.8 STI (HELICOIL holding thread)',
@@ -32,10 +33,14 @@ def make(source, out):
     m=json.loads((source/'manifest.json').read_text())
     revision=json.loads((source/'revision_validation.json').read_text())
     rows,shapes=[],{}
+    palette=load_palette()
     for r in m['parts']:
         n=r['name'];src=source/'edit_table_up'/f'{n}.step';dst=out/'edit_table_up'/f'{n}.step'
         shutil.copyfile(src,dst)
-        s=import_step(dst).solids()[0];s.label=r['display_name'];shapes[n]=s;rows.append(dict(r))
+        s=import_step(dst).solids()[0];s.label=r['display_name'];shapes[n]=s
+        row=dict(r)
+        if r['is_printed']:row['material']=palette['printing_material']
+        rows.append(row)
         if r['is_printed']:
             for ext in ('.step','.stl'):shutil.copyfile(source/'print'/(n+ext),out/'print'/(n+ext))
     shutil.copyfile(source/'edit_table_up/base_aluminum.step',out/'machining/base_aluminum_10.step')

@@ -8,6 +8,8 @@ Editable CAD and manufacturing files for an Xbox One S 1708 controller fixture, 
 
 ![Opaque aluminum base with four blue active column mounts and four orange spare rear-shift positions; colored discs are annotations, not manufactured geometry](docs/media/base.png)
 
+Current source builds order six **Bambu Lab PLA Basic** parts: black column base, blue sleeve, orange cradle, red upper jaw slider and two matching yellow Hirth discs. Green is excluded. Printing STL/STEP filenames include material, color and the official Bambu color number. The images above and published v3.4.0 bundles retain the previous palette/material order.
+
 ## Download
 
 The [latest release](https://github.com/5o1/gamepad_fixture/releases/latest) includes the complete STEP assembly, six separate PETG printing files, aluminum plate machining CAD/DXF, dimensioned drawings and an itemized BOM. All part names and delivery documents are in English.

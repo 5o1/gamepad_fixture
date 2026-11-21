@@ -14,3 +14,7 @@ def rgba(hex_color):
 
 def part_color(palette,name,is_printed):
     return palette['printed_parts'][name] if is_printed else palette['purchased_parts']
+
+def print_filename(palette,name,suffix='.stl'):
+    color=palette['printed_parts'][name]
+    return f"{name}_{palette['printing_material']}_{color['filename_color']}_{color['supplier_color_code']}{suffix}"

@@ -17,6 +17,7 @@ from base_review import review, cylinders, solid
 from geometry import bounds
 from delivery import PACKAGE_NAME, scan_english
 from reference_validation import check
+from palette import load_palette, print_filename
 
 
 def named(shape):
@@ -31,6 +32,7 @@ def named(shape):
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('--out',type=Path,default=ROOT/'build/alu10');a=parser.parse_args()
     out=a.out;stage=out/PACKAGE_NAME;m=json.loads((out/'manifest.json').read_text())
+    palette=load_palette()
     gates=review(out,ROOT/'design/source')
     assembly=import_step(stage/'03_assembly/assembly_with_controller.step');actual=named(assembly)
     assert len(assembly.solids())==m['solid_count']==60
@@ -67,11 +69,19 @@ def main():
         assert len(sub.solids())==count
         assert set(named(sub))=={r['name'] for r in m['parts'] if r['is_printed']==(kind=='printed')}
     assert len(list((stage/'01_printed/STL').glob('*.stl')))==6
+    print_order=list(csv.DictReader((stage/'01_printed/print_list.csv').open(encoding='utf-8-sig')))
+    assert {r['part_ID'] for r in print_order}=={r['name'] for r in m['parts'] if r['is_printed']}
+    for r in print_order:
+        assert r['material']==palette['printing_material'] and r['STL_file']==print_filename(palette,r['part_ID'])
+        assert int(r['quantity'])==1
+    pdf_text=subprocess.check_output(['pdftotext',str(stage/'01_printed/print_colors.pdf'),'-'],text=True)
     for row in m['parts']:
         if row['is_printed']:
             n=row['name']
-            assert (stage/'01_printed/STL'/f'{n}.stl').read_bytes()==(out/'print'/f'{n}.stl').read_bytes()
-            p=solid(stage/'01_printed/CAD'/f'{n}.step');s=solid(out/'print'/f'{n}.step')
+            assert row['material']==palette['printing_material']
+            assert print_filename(palette,n) in pdf_text
+            assert (stage/'01_printed/STL'/print_filename(palette,n)).read_bytes()==(out/'print'/f'{n}.stl').read_bytes()
+            p=solid(stage/'01_printed/CAD'/print_filename(palette,n,'.step'));s=solid(out/'print'/f'{n}.step')
             assert abs(p.volume-s.volume)<=1e-6 and np.max(abs(np.array(bounds(p))-np.array(bounds(s))))<=1e-6
     bom=list(csv.DictReader((stage/'02_purchased/BOM.csv').open(encoding='utf-8-sig')))
     covered=[]
@@ -98,7 +108,7 @@ def main():
     for row in m['parts']:
         n=row['name']
         if row['is_printed']:
-            assert (stage/'01_printed/CAD'/f'{n}.step').read_bytes()==(ROOT/'design/source/print'/f'{n}.step').read_bytes()
+            assert (stage/'01_printed/CAD'/print_filename(palette,n,'.step')).read_bytes()==(ROOT/'design/source/print'/f'{n}.step').read_bytes()
         else:
             assert (stage/'02_purchased/CAD'/f'{n}.step').read_bytes()==(ROOT/'design/source/edit_table_up'/f'{n}.step').read_bytes()
     english=scan_english(stage)

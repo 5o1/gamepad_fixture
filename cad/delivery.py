@@ -9,6 +9,7 @@ import zipfile
 from pathlib import Path
 from build123d import Location, import_step
 from part_names import export_named_step, label
+from palette import load_palette, print_filename
 
 RELEASE = 'v3.4.0'
 PACKAGE_NAME = 'gamepad_fixture_'+RELEASE
@@ -53,6 +54,7 @@ def archive(folder, destination, exclude_cad=False):
 
 def package(out):
     out=Path(out);m=json.loads((out/'manifest.json').read_text());repo=Path(__file__).resolve().parents[1]
+    palette=load_palette()
     stage=out/PACKAGE_NAME
     if stage.exists():shutil.rmtree(stage)
     stage.mkdir()
@@ -100,9 +102,9 @@ def package(out):
     for r in m['parts']:
         n=r['name']
         if r['is_printed']:
-            cp(out/'print'/(n+'.stl'),'01_printed/STL/'+n+'.stl')
-            cp(out/'print'/(n+'.step'),'01_printed/CAD/'+n+'.step')
-            prints.append([n,r['display_name'],1,'PETG',n+'.stl','Registered option B orientation; bed Z0' if n=='column_lower' else 'Accepted source orientation, unchanged'])
+            cp(out/'print'/(n+'.stl'),'01_printed/STL/'+print_filename(palette,n))
+            cp(out/'print'/(n+'.step'),'01_printed/CAD/'+print_filename(palette,n,'.step'))
+            prints.append([n,r['display_name'],1,palette['printing_material'],print_filename(palette,n),'Registered option B orientation; bed Z0' if n=='column_lower' else 'Accepted source orientation, unchanged'])
         else:
             cp(out/'edit_table_up'/(n+'.step'),'02_purchased/CAD/'+n+'.step')
     table('01_printed/print_list.csv',['part_ID','name','quantity','material','STL_file','orientation'],prints)
@@ -128,23 +130,23 @@ def package(out):
             cp(repo/n,directory+n)
     write('README.md','''# Gamepad fixture v3.4-alu10
 
-1. Send `printing_STL_v3.4.0.zip` to the printing center: six PETG parts, one each. STL units are mm. See print colors and instructions.
+1. Send `printing_STL_v3.4.0.zip` to the printing center: six PLA parts, one each, using Bambu Lab PLA Basic. STL units are mm. Filenames include the original part ID, material, color and official color number; see print colors and instructions.
 2. Send `aluminum_manufacturing_v3.4.0.zip` to the plate supplier: 10 mm aluminum plate, eight M5 wire thread insert positions, STEP/DXF, nine A3 drawings and machining instructions. Alloy, temper and finish are left to the buyer/supplier.
 3. Purchase items in `02_purchased/BOM.csv`. There are four M5x20 bolts, twelve top washers and eight tangless inserts. There are no base nuts or bottom washers.
 4. `03_assembly` contains the English-labeled assembly and grouped STEP files in the table-up frame. The controller is a CC BY 4.0 surface reference, not a printable solid.
-5. `05_simulation_and_rendering` contains the revised visual URDF and rendering inputs. The approved packed Blender scene must be supplied separately from the existing Release. No rendering was run for this revision.
+5. `05_simulation_and_rendering` contains the visual URDF and rendering inputs with the current PLA palette. The approved packed Blender scene must be supplied separately from the existing Release. No rendering was run for this material/color update; previous approved assembly PNGs use the previous palette.
 
 Tabletop Z0; base underside Z0.75 and top Z10.75. A nominal 1 mm anti-slip pad is represented by a 0.75 mm compressed offset, without a CAD body. Option B extends the column flange downward by 6 mm; the accepted upper geometry and controller frame are unchanged. The owner-edited upper jaw slider geometry is retained. English source STEP files are copied directly into this package; there is one active set of part geometry.
 
-All six critical geometry gates passed, including a failing 9 mm plate negative control. This is nominal CAD and steel bolt static screening, not physical strength, thread capacity, printability or machining certification. No approved M5 tightening torque is supplied. Historical records are not new validation.
+All six critical geometry gates passed, including a failing 9 mm plate negative control. This is nominal CAD and steel bolt static screening, not physical strength, thread capacity, printability or machining certification. Changing the print material label to PLA does not validate PLA strength, creep or slicing settings. No approved M5 tightening torque is supplied. Historical records are not new validation.
 ''')
     write('01_printed/instructions.md','''# Printing instructions
 
-Print six PETG parts, one each, at the provided STL scale (mm). Keep the five unchanged orientations. The revised column base has the geometrically registered source axes and a new bed origin: X0..90, Y0..50, Z0..76. Its M6 teardrop apex remains +Z. Counterbores open upward; floors are at print Z8. Confirm floor finish and tool access in the slicer. This is a geometric printability note, not a tested process.
+Print six PLA parts, one each, using Bambu Lab PLA Basic at the provided STL scale (mm). Filenames include the original part ID, PLA, color and official color number; matching STEP filenames are in CAD. Keep the five unchanged orientations. The revised column base has the geometrically registered source axes and a new bed origin: X0..90, Y0..50, Z0..76. Its M6 teardrop apex remains +Z. Counterbores open upward; floors are at print Z8. Confirm floor finish and tool access in the slicer. This is a geometric printability note, not a tested process.
 
 Keep the cradle in its accepted side orientation. Keep Hirth teeth upward; the existing tooth-layer plan is 0.08-0.12 mm. The printing center selects actual slicing and removable supports for the sleeve closed top and clevis-lug holes, cradle cross holes/windows and overhangs, and below the slider R3 region. Remove supports without damaging guide holes, tooth faces or pad seats. Guide-pin coupon is separate from the six production parts.
 
-Use print_colors.csv and print_colors.pdf; confirm actual PETG supplier swatches. Colors and per-part assignments are unchanged. Geometry files do not encode printing settings.
+Use print_colors.csv and print_colors.pdf; confirm actual PLA Basic supplier swatches. The column base is black, sleeve blue, cradle orange and upper jaw slider red; both Hirth discs use Sunflower Yellow. No printed part is green, and only the two discs share a color. Official color numbers are not complete spool/refill SKUs. Geometry files do not encode printing settings. No physical PLA printing or strength test was performed.
 ''')
     write('02_purchased/base_plate/machining_instructions.md','''# Aluminum plate machining and insert installation
 
@@ -164,7 +166,7 @@ Use the revised column base only: flange bottom Z10.75, top Z24.75, four diamete
 
 Nominal washer stack is Z18.75..21.75; head bearing Z21.75 and head top Z26.75; tip Z1.75. Inserts span Z2.85..10.35, so each bolt passes the full insert length by 1.10 mm and remains 1.0 mm above the plate underside. Heads project 2 mm above the flange and remain clear of the gusset plates by nominal geometry. No bottom hardware is installed.
 
-Measure stock thickness, printed flange, counterbore floors, washer stack, bolt length and insert recess; verify full engagement and no underside protrusion. Inspect flange seating before tightening. There is no experimentally qualified M5 torque or preload; do not transfer all-metal torque tables to the PETG flange. Steel bolt screening does not certify insert pullout, aluminum threads, PETG preload/creep, table clamps or overall joint capacity.
+Measure stock thickness, printed flange, counterbore floors, washer stack, bolt length and insert recess; verify full engagement and no underside protrusion. Inspect flange seating before tightening. There is no experimentally qualified M5 torque or preload; do not transfer all-metal torque tables to the printed flange. Steel bolt screening does not certify insert pullout, aluminum threads, PLA preload/creep, table clamps or overall joint capacity.
 
 Fit the nominal 1 mm anti-slip pad and verify its actual compression; the CAD offset is 0.75 mm. Use two table clamps as specified in the BOM. Upper parts, M6 teardrop height holes, controller pose and table-from-pad transform retain the accepted arrangement. Do not substitute new hole shapes.
 

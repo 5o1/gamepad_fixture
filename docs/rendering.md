@@ -6,7 +6,7 @@ The approved upstream Blender 4.5.9/Cycles packed scene is not stored in this re
 
 The mounted view evaluates the 16 original controller meshes at frame0, retains their PBR/UV/image data and uses the unchanged source table-from-pad transform with the 153 mm width-derived scale. Keep Boiler Room HDR strength1.0, Standard/None/Exposure0/Gamma1 color management, CPU, 64 samples and denoising for final quality. Only fixture geometry, presentation camera and floor are added.
 
-The six PETG colors and assignments are unchanged. Purchased parts are gray in the overview/URDF. The mounted and base views use an opaque aluminum presentation material from `config/colors.json`; aluminum alloy, temper and finish remain unspecified. Geometry and IDs come from the current build. No transparent acrylic replacement is used.
+The current source palette follows the PLA Basic order: black base, blue sleeve, orange cradle, red slider and two matching yellow Hirth discs, with no green printed parts. Existing approved PNGs retain the previous palette; rerendering with the new inputs is a separate operation. Purchased parts are gray in the overview/URDF. The mounted and base views use an opaque aluminum presentation material from `config/colors.json`; aluminum alloy, temper and finish remain unspecified. Geometry and IDs come from the current build. No transparent acrylic replacement is used.
 
 From the extracted revised inputs with the approved scene supplied:
 
