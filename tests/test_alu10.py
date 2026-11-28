@@ -58,7 +58,7 @@ class AluminumRevision(unittest.TestCase):
     def test_geometry_identity_including_owner_slider(self):
         names=[r['part'] for r in self.m['unchanged_sources']]
         self.assertEqual(len(names),34);self.assertIn('slider_upper_jaw',names)
-        from source_identity import geometry
+        from source_identity import geometry, check_sleeve_print_pose
         for r in self.m['unchanged_sources']:
             current=geometry(solid(self.out/'edit_table_up'/f"{r['part']}.step"));baseline=r['baseline']
             self.assertEqual(current['solid_count'],baseline['solid_count'])
@@ -68,8 +68,9 @@ class AluminumRevision(unittest.TestCase):
         revision=json.loads((ROOT/'design/source/revision_validation.json').read_text())
         import hashlib
         for row in revision['STL_checks']:
-            if row['file'].endswith('/column_lower.stl'):continue
+            if row['file'].endswith(('/column_lower.stl','/column_sleeve.stl')):continue
             self.assertEqual(hashlib.sha256((ROOT/row['file']).read_bytes()).hexdigest(),row['sha256'])
+        self.assertTrue(check_sleeve_print_pose(ROOT/'design/source',ROOT)['pass_'])
         for r in self.m['parts']:
             n=r['name']
             self.assertEqual((ROOT/'design/source/edit_table_up'/f'{n}.step').read_bytes(),(self.out/'edit_table_up'/f'{n}.step').read_bytes())

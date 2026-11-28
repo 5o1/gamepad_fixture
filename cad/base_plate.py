@@ -66,6 +66,7 @@ def make(source, out):
         status='Nominal CAD; no physical strength certification',source_revision_baseline=revision['baseline_git_commit'])
     (out/'manifest.json').write_text(json.dumps(result,indent=2)+'\n')
     shutil.copyfile(source/'revision_validation.json',out/'validation/source_revision.json')
+    shutil.copyfile(source/'print_orientation.json',out/'validation/print_orientation.json')
     from base_review import review
     review(out,source)
     print('Geometry copied from authoritative English sources:',len(rows),'solids',flush=True)

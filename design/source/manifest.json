@@ -217,20 +217,20 @@
       "fixed_in_base_frame": true,
       "print_rotation_deg": [
         -0.0,
-        0.0,
-        -0.0
+        90.0,
+        0.0
       ],
-      "note": "AH v3.2",
+      "note": "Side-lying print pose: outer face of diameter12.5 clevis lug on bed; pivot bores vertical. Support upper lug and sleeve cavity roof; keep pivot bores clear.",
       "display_name": "Column sleeve (clevis lugs) [column_sleeve]",
       "solid_volume_mm3": 104854.53030517725,
       "valid_solid": true,
       "solid_count": 1,
       "print_transform": [
         [
+          0.0,
+          0.0,
           1.0,
-          0.0,
-          0.0,
-          29.0
+          -26.7499999
         ],
         [
           0.0,
@@ -239,10 +239,10 @@
           64.00000000000001
         ],
         [
+          -1.0,
           0.0,
           0.0,
-          1.0,
-          -26.7499999
+          29.0
         ],
         [
           0.0,
@@ -252,9 +252,9 @@
         ]
       ],
       "print_bounds_mm": [
-        58.000000000000014,
+        137.0000001,
         68.0,
-        137.0000001
+        58.000000000000014
       ],
       "bounds_mm": [
         [
@@ -270,14 +270,14 @@
       ],
       "print_aabb_mm": [
         [
-          -7.54951656745e-15,
+          1.1686097468332243e-15,
           0.0,
-          1.1686097468332243e-15
+          -6.661338147749951e-15
         ],
         [
-          58.00000000000001,
+          137.0000001,
           68.0,
-          137.0000001
+          58.00000000000001
         ]
       ]
     },

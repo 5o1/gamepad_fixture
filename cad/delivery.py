@@ -104,7 +104,9 @@ def package(out):
         if r['is_printed']:
             cp(out/'print'/(n+'.stl'),'01_printed/STL/'+print_filename(palette,n))
             cp(out/'print'/(n+'.step'),'01_printed/CAD/'+print_filename(palette,n,'.step'))
-            prints.append([n,r['display_name'],1,palette['printing_material'],print_filename(palette,n),'Registered option B orientation; bed Z0' if n=='column_lower' else 'Accepted source orientation, unchanged'])
+            orientation={'column_lower':'Registered option B orientation; bed Z0',
+                         'column_sleeve':'Side lying; diameter12.5 lug outer face on bed; pivot bores vertical; height58 mm'}.get(n,'Accepted source orientation, unchanged')
+            prints.append([n,r['display_name'],1,palette['printing_material'],print_filename(palette,n),orientation])
         else:
             cp(out/'edit_table_up'/(n+'.step'),'02_purchased/CAD/'+n+'.step')
     table('01_printed/print_list.csv',['part_ID','name','quantity','material','STL_file','orientation'],prints)
@@ -142,9 +144,11 @@ All six critical geometry gates passed, including a failing 9 mm plate negative 
 ''')
     write('01_printed/instructions.md','''# Printing instructions
 
-Print six PLA parts, one each, using Bambu Lab PLA Basic at the provided STL scale (mm). Filenames include the original part ID, PLA, color and official color number; matching STEP filenames are in CAD. Keep the five unchanged orientations. The revised column base has the geometrically registered source axes and a new bed origin: X0..90, Y0..50, Z0..76. Its M6 teardrop apex remains +Z. Counterbores open upward; floors are at print Z8. Confirm floor finish and tool access in the slicer. This is a geometric printability note, not a tested process.
+Print six PLA parts, one each, using Bambu Lab PLA Basic at the provided STL scale (mm). Filenames include the original part ID, PLA, color and official color number; matching STEP filenames are in CAD. Use the supplied print poses. The column base has the geometrically registered source axes and bed origin: X0..90, Y0..50, Z0..76. Its M6 teardrop apex remains +Z. Counterbores open upward; floors are at print Z8. Confirm floor finish and tool access in the slicer. This is a geometric printability note, not a tested process.
 
-Keep the cradle in its accepted side orientation. Keep Hirth teeth upward; the existing tooth-layer plan is 0.08-0.12 mm. The printing center selects actual slicing and removable supports for the sleeve closed top and clevis-lug holes, cradle cross holes/windows and overhangs, and below the slider R3 region. Remove supports without damaging guide holes, tooth faces or pad seats. Guide-pin coupon is separate from the six production parts.
+The blue column_sleeve now lies on the outer flat face of the clevis lug containing the diameter12.5 bore. Both diameter12.5 and diameter8.6 pivot bores are vertical; the diameter12.5 lug occupies print Z0..8 and overall height is58 mm. This is a rigid printing-pose change only; assembly geometry is unchanged. Support the floating upper lug underside and horizontal sleeve cavity roof, including supports that start on the model where needed. Block supports inside the two pivot bores. Verify access through the side opening to remove cavity supports. These are support instructions, not a validated sliced toolpath.
+
+The other five parts retain their supplied poses, including the cradle side orientation. Keep Hirth teeth upward; the existing tooth-layer plan is 0.08-0.12 mm. The printing center selects actual slicing and removable supports for the sleeve upper lug/cavity roof, cradle cross holes/windows and overhangs, and below the slider R3 region. Remove supports without damaging guide holes, tooth faces or pad seats. Guide-pin coupon is separate from the six production parts.
 
 Use print_colors.csv and print_colors.pdf; confirm actual PLA Basic supplier swatches. The column base is black, sleeve blue, cradle orange and upper jaw slider red; both Hirth discs use Sunflower Yellow. No printed part is green, and only the two discs share a color. Official color numbers are not complete spool/refill SKUs. Geometry files do not encode printing settings. No physical PLA printing or strength test was performed.
 ''')

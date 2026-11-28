@@ -47,7 +47,7 @@ def review(out, source):
     out, source = Path(out), Path(source)
     m = json.loads((out/'manifest.json').read_text())
     lower = solid(out/'edit_table_up/column_lower.step')
-    from source_identity import git_bytes, read_bytes, prove_name_only, prove_geometry, registration, geometry
+    from source_identity import git_bytes, read_bytes, prove_name_only, prove_geometry, registration, geometry, check_sleeve_print_pose
     revision=json.loads((source/'revision_validation.json').read_text())
     root=Path(__file__).resolve().parents[1]
     baseline_ref=revision['baseline_git_commit']
@@ -81,11 +81,12 @@ def review(out, source):
     require(len(checks)==34 and any(r['part']=='slider_upper_jaw' for r in checks),'C2: expected 34 retained sources including slider_upper_jaw')
     prints=[]
     for row in m['parts']:
-        if row['is_printed'] and row['name']!='column_lower':
+        if row['is_printed'] and row['name'] not in ('column_lower','column_sleeve'):
             n=row['name']+'.stl';before=git_bytes(root,baseline_ref,'design/source/print/'+n)
             require(before==(source/'print'/n).read_bytes()==(out/'print'/n).read_bytes(),f'C2: changed print STL {n}')
             prints.append(dict(file=n,sha256=hashlib.sha256(before).hexdigest(),byte_identical=True))
-    require(len(prints)==5,'C2: expected five unchanged print STLs')
+    require(len(prints)==4,'C2: expected four unchanged print STLs plus the reoriented sleeve')
+    sleeve_pose=check_sleeve_print_pose(source,root)
     base = solid(out/'edit_table_up/base_aluminum.step')
     require(np.max(abs(np.array(bounds(base))-np.array([[-120, -130, .75], [120, 0, 10.75]]))) <= 1e-6, 'C5: plate bounds differ')
     base_holes = cylinders(base)
@@ -150,7 +151,7 @@ def review(out, source):
                 analytic_volume_mm3=expected, volume_error_mm3=error, sections=sections,
                 missing_above_flange_mm3=missing, added_above_flange_mm3=added, counterbores=holes),
         C2=dict(pass_=True, unchanged_sources=checks, unchanged_print_files=prints),
-        C3=dict(pass_=True,prints=print_registrations,baseline_column_print=revision['derivation']['registered_source_print_transform']),
+        C3=dict(pass_=True,prints=print_registrations,baseline_column_print=revision['derivation']['registered_source_print_transform'],sleeve_print_pose=sleeve_pose),
         C4=dict(pass_=True, pair_count=len(measured_pairs), max_penetration_mm3=max(r['volume_mm3'] for r in measured_pairs),
                 penetrating_intersections=collisions, bolt_stacks=stacks, all_pairs=measured_pairs),
         C5=dict(pass_=True, **contact, upper_identity_pose=True, table_from_pad_mm=m['table_from_pad_mm']),

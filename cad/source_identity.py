@@ -124,3 +124,40 @@ def registration(table, printable, rotations, name):
                 boolean_common_volume_mm3=common,boolean_diagnostic_reliable=abs(common-printable.volume)<=1e-3,
                 method='Native-location candidate verified by bounds, volume, face counts/areas/centroids/bounds and bidirectional five-point-per-edge samples')
     require(False,f'C3: cannot geometrically register {name}')
+
+
+def check_sleeve_print_pose(source, root):
+    """Read actual mesh/STEP and verify the authorized rigid sleeve reorientation."""
+    import io
+    import json
+    import trimesh
+    from build123d import GeomType
+    from column_lower_b import section_area
+    source,root=Path(source),Path(root)
+    record=json.loads((source/'print_orientation.json').read_text())
+    delta=np.asarray(record['previous_print_to_current_print'])
+    before=git_bytes(root,record['baseline_git_commit'],'design/source/print/column_sleeve.stl')
+    require(hashlib.sha256(before).hexdigest()==record['previous_print_STL_sha256'],'Sleeve baseline mesh differs')
+    a=trimesh.load(io.BytesIO(before),file_type='stl',process=False)
+    b=trimesh.load(source/'print/column_sleeve.stl',process=False)
+    require(np.array_equal(a.faces,b.faces),'Sleeve mesh topology changed')
+    error=float(np.max(abs((a.vertices@delta[:3,:3].T+delta[:3,3])-b.vertices)))
+    require(error<=1e-5,f'Sleeve mesh is not a rigid reorientation: {error}')
+    shape=import_step(source/'print/column_sleeve.step').solids()[0]
+    bb=np.array(bounds(shape));holes=[]
+    for face in shape.faces():
+        if face.geom_type!=GeomType.CYLINDER:continue
+        cylinder=face.geom_adaptor().Cylinder();diameter=2*cylinder.Radius()
+        if min(abs(diameter-12.5),abs(diameter-8.6))>1e-6:continue
+        axis=cylinder.Axis().Direction();fb=np.array(bounds(face))
+        require(abs(axis.Z())>=1-1e-8,'Sleeve pivot bore is not vertical')
+        holes.append(dict(diameter_mm=diameter,axis=[axis.X(),axis.Y(),axis.Z()],z_mm=fb[:,2].tolist()))
+    require(len(holes)==2,'Expected two sleeve pivot bores')
+    large=next(h for h in holes if abs(h['diameter_mm']-12.5)<1e-6)
+    require(np.max(abs(np.array(large['z_mm'])-[0,8]))<=1e-6,'Diameter12.5 lug is not on the bed')
+    require(np.max(abs(bb[0]))<=1e-6 and abs(bb[1,2]-58)<=1e-6,'Sleeve is not bed-zeroed at height58')
+    area=section_area(shape,.001)
+    require(area>3800,'Expected broad sleeve lug bed contact')
+    return dict(pass_=True,part='column_sleeve',mesh_vertex_error_mm=error,triangle_count=len(b.faces),
+        rigid_mesh_pose_only=True,bounds_mm=bb.tolist(),pivot_bores=holes,bed_section_area_mm2=area,
+        assembly_geometry_unchanged=True,physical_print_test_executed=False,slicer_support_layout_validated=False)

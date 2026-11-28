@@ -137,12 +137,12 @@
     "edit_table_up/pad_lower_jaw.step": "1e83d6d11f832f14b9fea1afabbb35224e9f435d4088922aaa240ad5f02fdcdd",
     "edit_table_up/pad_upper_jaw.step": "f264d630c758a43b3e89597f6ed723279f4638f1a5097af71c0203cc73dc5037",
     "edit_table_up/slider_upper_jaw.step": "ab00582c19356b069f5d9932779e45963e4566e7da2f2f28804fa96d7816ca3f",
-    "manifest.json": "d8978050d9d9e5d2d1fe1847826828036b8332315da7a421ed045ccbadc29d61",
+    "manifest.json": "5b30958738b4eaa13ba8ce19f621050fd97290b8a5ee6b347bee541906f06340",
     "pad_templates_A4.svg": "c8c7214ae7627f6ddc9c1ff536891aafab0cb93aff5783b5d715bdd4bdbe4aa0",
     "print/column_lower.step": "0ab8d8bf99543620b08d4f47932af9a71eb2f778d6b4411b002a535a89e6d3f0",
     "print/column_lower.stl": "054cfc4f45560c1d757bce2cbe7ff18252aa1838acfe265bb5042e341b3282cf",
-    "print/column_sleeve.step": "428fbbaec11ca467194fee9d812ab42e569653b7711f8a572171ca448999574b",
-    "print/column_sleeve.stl": "e97c193e3791625f507d597b52e346c6a82ec526ca5a3542b548f92a8bcf5e28",
+    "print/column_sleeve.step": "39528b8cfbf37bd980a3f1536e4f992e34f1922af19a75d4fd0a10e1a714b564",
+    "print/column_sleeve.stl": "638fcd9d34216b4effc10d8c8744060ca5756b6fd0d382ebc1fb3cb37686f733",
     "print/cradle_lower_jaw.step": "db88646501c0d516712864682fca1d2a8366c7e41532c19c5e77afa05565c65f",
     "print/cradle_lower_jaw.stl": "e4153cfcb2b5d83eb931b17bcc4f7923db2dc3ff33498d2ee942b22483957653",
     "print/hirth_fixed.step": "13d7898272a56415f178dc7b8b3a03e557fa9dbe65942554001caee195133ebe",
@@ -151,8 +151,10 @@
     "print/hirth_moving.stl": "bc510fa1b681a12749a30e90fb0d0d5c344015ebe8b1691d6409be03d4a1fa7f",
     "print/slider_upper_jaw.step": "febcca5d8f7f319d8cd002c4f8b842f47beaad32e5e8c9b13ec52116389f6eb6",
     "print/slider_upper_jaw.stl": "0c7d37f6cb39d4e69a9b6a8f9e3c8a6e9685403879489df94c519a6e03d3ddae",
+    "print_orientation.json": "8f94ffc785f50914af97c50d65229aad68227a0c6fc37ea0559f17c1b4ffef1b",
     "reference/controller_table_up.step": "505df751838482e27b8a07261b7a0deb0c380be948350bc5a78131afe7a7810b",
     "reference/controller_table_up.stl": "0b9fb22f0d84eb1da38faacec3235229a8a6a575a862508ba4195293ec82b817",
     "revision_validation.json": "1125692465154d1466f4f371e6fc54b7697cfa02b2e7124e9f29ea329fac93a5"
-  }
+  },
+  "print_orientation_note": "Owner-requested side-lying column_sleeve print pose; assembly and all other part geometry unchanged. See source/print_orientation.json."
 }

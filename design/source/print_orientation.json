@@ -1,0 +1,137 @@
+{
+  "part": "column_sleeve",
+  "baseline_git_commit": "58f3b4a837638b16a8533f486b554bfd8ff73e82",
+  "change": "Owner-requested rigid print-pose change only",
+  "previous_print_STEP_sha256": "428fbbaec11ca467194fee9d812ab42e569653b7711f8a572171ca448999574b",
+  "previous_print_STL_sha256": "e97c193e3791625f507d597b52e346c6a82ec526ca5a3542b548f92a8bcf5e28",
+  "previous_print_to_current_print": [
+    [
+      0.0,
+      0.0,
+      1.0,
+      -1.1686097468332243e-15
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      -0.0
+    ],
+    [
+      -1.0,
+      0.0,
+      0.0,
+      58.00000000000001
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "previous_table_to_print": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      29.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      64.00000000000001
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      -26.7499999
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "current_table_to_print": [
+    [
+      0.0,
+      0.0,
+      1.0,
+      -26.7499999
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      64.00000000000001
+    ],
+    [
+      -1.0,
+      0.0,
+      0.0,
+      29.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "inverse_pose_geometry_check": {
+    "baseline": {
+      "solid_count": 1,
+      "volume_mm3": 104854.53030517722,
+      "bounds_mm": [
+        [
+          -7.54951656745e-15,
+          0.0,
+          1.1686097468332243e-15
+        ],
+        [
+          58.00000000000001,
+          68.0,
+          137.0000001
+        ]
+      ],
+      "face_count": 382
+    },
+    "current": {
+      "solid_count": 1,
+      "volume_mm3": 104854.53030517722,
+      "bounds_mm": [
+        [
+          -4.4408920984899765e-16,
+          0.0,
+          1.1686097468332243e-15
+        ],
+        [
+          58.000000000000014,
+          68.0,
+          137.0000001
+        ]
+      ],
+      "face_count": 382
+    },
+    "volume_error_mm3": 0.0,
+    "bounds_error_mm": 7.105427357601002e-15
+  },
+  "current_print_STEP_sha256": "39528b8cfbf37bd980a3f1536e4f992e34f1922af19a75d4fd0a10e1a714b564",
+  "current_print_STL_sha256": "638fcd9d34216b4effc10d8c8744060ca5756b6fd0d382ebc1fb3cb37686f733",
+  "bed_face": "Outer face of the clevis lug with diameter12.5 pivot bore",
+  "supported_features": [
+    "Upper clevis lug underside",
+    "Horizontal sleeve cavity roof"
+  ],
+  "blocked_support_features": [
+    "Diameter12.5 pivot bore",
+    "Diameter8.6 pivot bore"
+  ],
+  "historical_record": "revision_validation.json retains the earlier source revision; this record supersedes only the sleeve printing pose",
+  "physical_print_test_executed": false,
+  "slicer_support_layout_validated": false
+}
