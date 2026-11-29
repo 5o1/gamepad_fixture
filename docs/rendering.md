@@ -1,28 +1,24 @@
 # Reproducible rendering reference
 
-The build generates revised fixture meshes, part placement, English legends and the shared palette under `build/alu10/render_inputs/`, and packages them as `render_inputs_v3.4.0.zip`. It does not run Blender or reuse historical acrylic images as aluminum evidence.
+The v3.5.0 build prepares fixture meshes, the active controller placement, English legends and separate print/presentation palettes in `build/v3.5.0/render_inputs/`. It packages those inputs as `render_inputs_v3.5.0.zip`. The build itself does not run Blender.
 
-The approved upstream Blender 4.5.9/Cycles packed scene is not stored in this repository. Supply its unchanged `approved.blend` from the existing published rendering inputs. Its recorded SHA-256 is `1ff81e02d4d41dc22e59f14b181d2119851e913c3c955628f74f3d2a0aaa210b`. The prior scene record remains history.
+The approved upstream packed scene is external to this repository. Preserve it byte for byte: SHA-256 `1ff81e02d4d41dc22e59f14b181d2119851e913c3c955628f74f3d2a0aaa210b`. Use Blender 4.5.9/Cycles, CPU with 32 fixed threads, 64 samples and denoising. Retain Standard / None / Exposure 0 / Gamma 1 and the approved Boiler Room strength 1.0. Do not replace the 16 controller meshes' PBR materials, UV data or packed image maps.
 
-The mounted view evaluates the 16 original controller meshes at frame0, retains their PBR/UV/image data and uses the unchanged source table-from-pad transform with the 153 mm width-derived scale. Keep Boiler Room HDR strength1.0, Standard/None/Exposure0/Gamma1 color management, CPU, 64 samples and denoising for final quality. Only fixture geometry, presentation camera and floor are added.
-
-The current source palette follows the PLA Basic order: black base, blue sleeve, orange cradle, red slider and two matching yellow Hirth discs, with no green printed parts. Existing approved PNGs retain the previous palette; rerendering with the new inputs is a separate operation. Purchased parts are gray in the overview/URDF. The mounted and base views use an opaque aluminum presentation material from `config/colors.json`; aluminum alloy, temper and finish remain unspecified. Geometry and IDs come from the current build. No transparent acrylic replacement is used.
-
-From the extracted revised inputs with the approved scene supplied:
+For v3.5, copy the approved scene into the designated new rendering run directory and place the generated render inputs beside it. From that directory:
 
 ```sh
 /path/to/blender --background approved.blend --threads 32 \
   --python-exit-code 1 --python render_scene.py \
-  -- . 3 --palette colors.json
-python compose_renders.py 3 . --palette colors.json
+  -- . 3 --palette colors.json --only overview mounted
+python compose_renders.py 3 . --palette colors.json --only overview mounted
 ```
 
-The script fixes rendering at 32 CPU threads (increased from eight), verifies Blender 4.5.9 and the approved scene hash, checks for 16 controller parts, and asserts that visible geometry fits inside the camera frame. Round 3 uses 2000 × 2000 pixels for assembly views and 2000 × 1440 for the base, with 64 samples and denoising. Each view's camera, projection bounds and render time are written to `round3/record.json`.
+The renderer asserts the Blender version, scene hash, 16 controller meshes and visible geometry inside normalized camera bounds 0.03..0.97. Both views use the existing round-3 cameras and 2000 x2000 raw pixels, with automatic framing around the actual visible geometry. `round3/record.json` records camera/projection bounds and timing. The mounted controller uses the active `table_from_pad` from the manifest: the old rotation plus exactly 1.65 mm along pad +y, with the same 153 mm width-derived scale.
 
-The base view adds eight solid, opaque Ø10 mm visual discs using the existing palette entries: blue for the four active column mounts at Y −14 / −46 mm, and orange for the four spare rear-shift positions at Y −78 / −110 mm. These are presentation annotations within 0.08 mm above the plate's top face, not paint, hole diameters or manufactured geometry. All eight positions have the same M5×0.8, 1.5D tangless wire thread insert specification. The composed legend identifies position roles, provides the common insert specification, and states that the drawings and STEP govern. The assembly views hide these markers.
+Printed fixture parts use the `presentation` palette: black column base, blue sleeve, orange frame, white hub, red slider, blue contact blocks and yellow Hirth discs. Purchased parts retain neutral presentation materials, including opaque aluminum in the mounted view. Every new composed image states: “Presentation colors; the reference build prints every part in black PLA Basic.” Printing lists, filenames, swatch PDFs and the visual URDF instead use the black `print` palette.
 
-Append `--only mounted` or `--only base` to render one view. Composition uses DejaVu Sans and accepts the same `--only` option; without it, all three views are composed. For a base-only revision, append `--only base` to both commands to preserve accepted assembly images. If that font is unavailable on the rendering machine, copy the raw PNGs locally and compose with the same command and palette. For an existing input ZIP, copy the current `scripts/render_scene.py`, `scripts/compose_renders.py` and `config/colors.json` into its extracted directory before rendering; the CAD payload and meshes do not change. Inspect every composed image before publication.
+Only overview and mounted are rerendered. `docs/media/base.png` stays byte-identical because its only manufactured visible body is the unchanged aluminum plate. Its blue active and orange spare mounting discs remain annotations, not manufactured geometry. All eight positions retain the same M5x0.8, 1.5D tangless insert specification. Drawings and STEP govern machining.
 
-The v3.4-alu10 README images were rendered and visually inspected. See [the new rendering record](validation/alu10-render-record.json) for settings, camera bounds, timing and raw/composed PNG hashes. The thick flange and recessed heads are visible; the recessed three-washer stacks cannot be counted reliably from these assembly views. Exported-solid unit tests separately verify the four counterbores and three washers beneath each bolt head. This is CAD and rendering evidence, not a physical strength test.
+Composition uses DejaVu Sans. Inspect every composed PNG before copying it to `docs/media/`. The v3.5 settings, hashes, pose and visual inspection record live in `validation/v35-render-record.json`. Earlier render records remain history. Rendered appearance does not validate physical fit, spring forces, strength or printing.
 
-Controller references and packed scene retain BatonyRobson's CC BY 4.0; Boiler Room by Poly Haven is CC0. Original fixture work is MIT by 5o1; preserve the third-party notices in redistributed render inputs.
+Controller reference and imagery: BatonyRobson, CC BY 4.0. Boiler Room by Poly Haven: CC0. Original fixture work: MIT by 5o1. Preserve LICENSE and THIRD_PARTY_NOTICES.md in rendering inputs and delivery bundles.

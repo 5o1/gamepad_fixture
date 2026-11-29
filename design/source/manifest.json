@@ -1,5 +1,5 @@
 {
-  "design_revision": "v3.4-alu10",
+  "design_revision": "v3.5",
   "parts": [
     {
       "name": "base_aluminum",
@@ -24,7 +24,7 @@
     },
     {
       "name": "column_lower",
-      "material": "PETG",
+      "material": "PLA",
       "is_printed": true,
       "fixed_in_base_frame": true,
       "print_rotation_deg": [
@@ -212,7 +212,7 @@
     },
     {
       "name": "column_sleeve",
-      "material": "PETG",
+      "material": "PLA",
       "is_printed": true,
       "fixed_in_base_frame": true,
       "print_rotation_deg": [
@@ -282,8 +282,79 @@
       ]
     },
     {
+      "name": "cradle_hub",
+      "is_printed": true,
+      "fixed_in_base_frame": false,
+      "print_rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "display_name": "Cradle hub (pivot disc) [cradle_hub]",
+      "material": "PLA",
+      "solid_volume_mm3": 69463.20316096109,
+      "valid_solid": true,
+      "solid_count": 1,
+      "bounds_mm": [
+        [
+          -9.0000000000001,
+          -75.86061281756608,
+          97.7499999999871
+        ],
+        [
+          9.00000000000011,
+          2.0000000000026006,
+          181.81848609089656
+        ]
+      ],
+      "note": "Owner-approved v3.5 package; see revision_v35.json",
+      "print_transform": [
+        [
+          2.220446049250313e-16,
+          0.7071067811865476,
+          -0.7071067811865475,
+          169.81700891989001
+        ],
+        [
+          0.0,
+          0.7071067811865475,
+          0.7071067811865476,
+          -38.533901423350855
+        ],
+        [
+          1.0,
+          -1.5700924586837752e-16,
+          1.570092458683775e-16,
+          9.000000000000066
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "print_aabb_mm": [
+        [
+          2.7510503405051498e-15,
+          -7.105427357601002e-15,
+          5.551115123125783e-16
+        ],
+        [
+          88.85670062535003,
+          63.99999999999999,
+          18.00000000000021
+        ]
+      ],
+      "print_bounds_mm": [
+        88.85670062535003,
+        64.0,
+        18.00000000000021
+      ]
+    },
+    {
       "name": "cradle_lower_jaw",
-      "material": "PETG",
+      "material": "PLA",
       "is_printed": true,
       "fixed_in_base_frame": false,
       "print_rotation_deg": [
@@ -291,29 +362,29 @@
         45.0,
         90.0
       ],
-      "note": "Regular planar lower/back contacts. Print X side down; supports under jaw overhangs, keep contact pockets clean.",
-      "display_name": "Cradle (back support, lower jaw, integrated guide cap) [cradle_lower_jaw]",
-      "solid_volume_mm3": 142020.62394929188,
+      "note": "Owner-approved v3.5 package; see revision_v35.json",
+      "display_name": "Cradle frame (lower jaw, back stops, guide rails and cap) [cradle_lower_jaw]",
+      "solid_volume_mm3": 124114.3871617863,
       "valid_solid": true,
       "solid_count": 1,
       "print_transform": [
         [
-          2.22044604925e-16,
-          -0.7071067811865476,
-          0.7071067811865476,
-          -80.96030829455022
+          1.0,
+          0.0,
+          0.0,
+          30.0
         ],
         [
           0.0,
-          0.7071067811865476,
-          0.7071067811865476,
-          -38.53390142335165
+          0.7071067811865477,
+          -0.7071067811865474,
+          219.81700891989996
         ],
         [
-          -1.0,
-          -1.5700924586835538e-16,
-          1.5700924586835538e-16,
-          32.74999999999996
+          0.0,
+          0.7071067811865474,
+          0.7071067811865477,
+          -87.31315999999987
         ],
         [
           0.0,
@@ -323,32 +394,32 @@
         ]
       ],
       "print_bounds_mm": [
-        138.85670062535002,
-        154.71067821865,
-        65.5
+        60.0,
+        78.00000000001,
+        105.931419642
       ],
       "bounds_mm": [
         [
-          -32.75,
-          -93.69436902514067,
-          97.74999999999841
+          -30.0,
+          -93.69437010457919,
+          164.14081025391818
         ],
         [
-          32.75,
-          36.364783926841554,
-          256.72331118977394
+          30.0,
+          36.364783926843934,
+          256.72331118976194
         ]
       ],
       "print_aabb_mm": [
         [
           0.0,
-          4.988010005035903e-12,
-          0.0
+          0.0,
+          -1.5298091338733533e-15
         ],
         [
-          138.85670062535002,
-          154.710678218655,
-          65.5
+          60.0,
+          78.00000000001,
+          105.931419642
         ]
       ]
     },
@@ -362,19 +433,19 @@
         0,
         0
       ],
-      "note": "ISO2338 \u00d86h8x100, KILLICH23381006100; not printed",
+      "note": "Owner-approved v3.5 package; see revision_v35.json",
       "display_name": "Steel guide rod 1 [guide_rod_1]",
       "solid_volume_mm3": 2827.4333882308147,
       "valid_solid": true,
       "solid_count": 1,
       "bounds_mm": [
         [
-          -13.0,
+          -11.25,
           -43.538282347239026,
           171.163390666203
         ],
         [
-          -7.0,
+          -5.25,
           31.41503645853502,
           246.116709471977
         ]
@@ -390,19 +461,19 @@
         0,
         0
       ],
-      "note": "ISO2338 \u00d86h8x100, KILLICH23381006100; not printed",
+      "note": "Owner-approved v3.5 package; see revision_v35.json",
       "display_name": "Steel guide rod 2 [guide_rod_2]",
       "solid_volume_mm3": 2827.4333882308147,
       "valid_solid": true,
       "solid_count": 1,
       "bounds_mm": [
         [
-          7.0,
+          5.25,
           -43.538282347239026,
           171.163390666203
         ],
         [
-          13.0,
+          11.25,
           31.41503645853502,
           246.116709471977
         ]
@@ -687,6 +758,118 @@
           141.7499999999984
         ]
       ]
+    },
+    {
+      "name": "hardware_back_lower_nut",
+      "is_printed": false,
+      "fixed_in_base_frame": false,
+      "print_rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "display_name": "Lower back stop nut M3 (ISO 4032) [hardware_back_lower_nut]",
+      "material": "Steel",
+      "solid_volume_mm3": 51.09247186378353,
+      "valid_solid": true,
+      "solid_count": 1,
+      "bounds_mm": [
+        [
+          -3.175426480543206,
+          -75.66314610488371,
+          201.2639236529725
+        ],
+        [
+          3.175426480543206,
+          -70.07700253350998,
+          206.85006722434622
+        ]
+      ],
+      "note": "Owner-approved v3.5 package; see revision_v35.json"
+    },
+    {
+      "name": "hardware_back_lower_screw",
+      "is_printed": false,
+      "fixed_in_base_frame": false,
+      "print_rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "display_name": "Lower back stop screw M3 (reference length 20) [hardware_back_lower_screw]",
+      "material": "Steel",
+      "solid_volume_mm3": 141.37166941154064,
+      "valid_solid": true,
+      "solid_count": 1,
+      "bounds_mm": [
+        [
+          -1.5,
+          -82.27459450897793,
+          194.65247524887826
+        ],
+        [
+          1.5,
+          -66.01113854168734,
+          210.91593121616887
+        ]
+      ],
+      "note": "Owner-approved v3.5 package; see revision_v35.json"
+    },
+    {
+      "name": "hardware_back_upper_nut",
+      "is_printed": false,
+      "fixed_in_base_frame": false,
+      "print_rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "display_name": "Upper back stop nut M3 (ISO 4032) [hardware_back_upper_nut]",
+      "material": "Steel",
+      "solid_volume_mm3": 51.09247186379011,
+      "valid_solid": true,
+      "solid_count": 1,
+      "bounds_mm": [
+        [
+          -2.750000000000001,
+          -22.773027307229473,
+          222.69920086794903
+        ],
+        [
+          2.75,
+          -16.585239837278888,
+          228.8869883378996
+        ]
+      ],
+      "note": "Owner-approved v3.5 package; see revision_v35.json"
+    },
+    {
+      "name": "hardware_back_upper_screw",
+      "is_printed": false,
+      "fixed_in_base_frame": false,
+      "print_rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "display_name": "Upper back stop screw M3x10 (ISO 4762) [hardware_back_upper_screw]",
+      "material": "Steel",
+      "solid_volume_mm3": 141.96071803408825,
+      "valid_solid": true,
+      "solid_count": 1,
+      "bounds_mm": [
+        [
+          -2.75,
+          -28.1898466727093,
+          222.10621572791146
+        ],
+        [
+          2.75,
+          -15.992254697241359,
+          234.30380770337942
+        ]
+      ],
+      "note": "Owner-approved v3.5 package; see revision_v35.json"
     },
     {
       "name": "hardware_base_M5_0",
@@ -1194,7 +1377,7 @@
     },
     {
       "name": "hardware_compression_spring_1",
-      "material": "Spring_steel",
+      "material": "Steel",
       "is_printed": false,
       "fixed_in_base_frame": false,
       "print_rotation_deg": [
@@ -1202,27 +1385,27 @@
         0,
         0
       ],
-      "note": "",
+      "note": "Owner-approved v3.5 package; see revision_v35.json",
       "display_name": "Compression spring 1 [hardware_compression_spring_1]",
-      "solid_volume_mm3": 223.37229447408473,
+      "solid_volume_mm3": 223.1854551112147,
       "valid_solid": true,
       "solid_count": 1,
       "bounds_mm": [
         [
-          -15.500003294483387,
-          -2.7565052325937014,
-          210.58280985572443
+          -13.750023398753568,
+          -1.7034628455309375,
+          211.7136224003223
         ],
         [
-          -4.499996705516492,
-          23.10831564122298,
-          236.44763072954453
+          -2.749976601263707,
+          23.14422928560137,
+          236.56131453145818
         ]
       ]
     },
     {
       "name": "hardware_compression_spring_2",
-      "material": "Spring_steel",
+      "material": "Steel",
       "is_printed": false,
       "fixed_in_base_frame": false,
       "print_rotation_deg": [
@@ -1230,21 +1413,21 @@
         0,
         0
       ],
-      "note": "",
+      "note": "Owner-approved v3.5 package; see revision_v35.json",
       "display_name": "Compression spring 2 [hardware_compression_spring_2]",
-      "solid_volume_mm3": 223.37229447408467,
+      "solid_volume_mm3": 223.1854551112146,
       "valid_solid": true,
       "solid_count": 1,
       "bounds_mm": [
         [
-          4.4999967055166135,
-          -2.7565052325937014,
-          210.58280985572443
+          2.7499766012464337,
+          -1.7034628455309375,
+          211.7136224003223
         ],
         [
-          15.500003294483506,
-          23.10831564122298,
-          236.44763072954453
+          13.750023398736294,
+          23.14422928560137,
+          236.56131453145818
         ]
       ]
     },
@@ -1417,6 +1600,118 @@
       ]
     },
     {
+      "name": "hardware_joint_nut_L",
+      "is_printed": false,
+      "fixed_in_base_frame": false,
+      "print_rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "display_name": "Frame-hub joint nut M3 L [hardware_joint_nut_L]",
+      "material": "Steel",
+      "solid_volume_mm3": 51.092471863768424,
+      "valid_solid": true,
+      "solid_count": 1,
+      "bounds_mm": [
+        [
+          -11.425426480542455,
+          -51.374029250566736,
+          163.32764376287327
+        ],
+        [
+          -5.074573519456794,
+          -45.787885679192996,
+          168.91378733424702
+        ]
+      ],
+      "note": "Owner-approved v3.5 package; see revision_v35.json"
+    },
+    {
+      "name": "hardware_joint_nut_R",
+      "is_printed": false,
+      "fixed_in_base_frame": false,
+      "print_rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "display_name": "Frame-hub joint nut M3 R [hardware_joint_nut_R]",
+      "material": "Steel",
+      "solid_volume_mm3": 51.09247186378366,
+      "valid_solid": true,
+      "solid_count": 1,
+      "bounds_mm": [
+        [
+          5.074573519456794,
+          -51.374029250566736,
+          163.32764376287327
+        ],
+        [
+          11.425426480543207,
+          -45.787885679192996,
+          168.91378733424702
+        ]
+      ],
+      "note": "Owner-approved v3.5 package; see revision_v35.json"
+    },
+    {
+      "name": "hardware_joint_screw_L",
+      "is_printed": false,
+      "fixed_in_base_frame": false,
+      "print_rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "display_name": "Frame-hub joint screw M3x10 L [hardware_joint_screw_L]",
+      "material": "Steel",
+      "solid_volume_mm3": 141.9607180340882,
+      "valid_solid": true,
+      "solid_count": 1,
+      "bounds_mm": [
+        [
+          -11.0,
+          -51.67001033088363,
+          163.03166268255637
+        ],
+        [
+          -5.5,
+          -39.472418355415684,
+          175.22925465802433
+        ]
+      ],
+      "note": "Owner-approved v3.5 package; see revision_v35.json"
+    },
+    {
+      "name": "hardware_joint_screw_R",
+      "is_printed": false,
+      "fixed_in_base_frame": false,
+      "print_rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "display_name": "Frame-hub joint screw M3x10 R [hardware_joint_screw_R]",
+      "material": "Steel",
+      "solid_volume_mm3": 141.96071803408816,
+      "valid_solid": true,
+      "solid_count": 1,
+      "bounds_mm": [
+        [
+          5.5,
+          -51.67001033088363,
+          163.03166268255637
+        ],
+        [
+          11.0,
+          -39.472418355415684,
+          175.22925465802433
+        ]
+      ],
+      "note": "Owner-approved v3.5 package; see revision_v35.json"
+    },
+    {
       "name": "hardware_moving_ring_M3_180",
       "material": "Steel",
       "is_printed": false,
@@ -1586,7 +1881,7 @@
     },
     {
       "name": "hirth_fixed",
-      "material": "PETG",
+      "material": "PLA",
       "is_printed": true,
       "fixed_in_base_frame": false,
       "print_rotation_deg": [
@@ -1657,7 +1952,7 @@
     },
     {
       "name": "hirth_moving",
-      "material": "PETG",
+      "material": "PLA",
       "is_printed": true,
       "fixed_in_base_frame": false,
       "print_rotation_deg": [
@@ -1727,32 +2022,60 @@
       ]
     },
     {
-      "name": "pad_back",
-      "material": "adhesive_silicone_sheet",
+      "name": "pad_contact_L",
       "is_printed": false,
       "fixed_in_base_frame": false,
       "print_rotation_deg": [
-        -1.1335977260648573,
+        0,
         0,
         0
       ],
-      "note": "",
-      "display_name": "Back support pad [pad_back]",
-      "solid_volume_mm3": 1479.9999999999993,
+      "display_name": "Contact block silicone pad L [pad_contact_L]",
+      "material": "adhesive_silicone_sheet",
+      "solid_volume_mm3": 266.0000000000004,
       "valid_solid": true,
       "solid_count": 1,
       "bounds_mm": [
         [
-          -20.0,
-          -36.929791844401535,
-          221.25841258553
+          -1.0,
+          -33.447868579703865,
+          261.8639774890078
         ],
         [
-          20.0,
-          -21.73643660977705,
-          236.9595759232492
+          8.5,
+          -22.134160080719102,
+          273.1776859879926
         ]
-      ]
+      ],
+      "note": "Owner-approved v3.5 package; see revision_v35.json"
+    },
+    {
+      "name": "pad_contact_R",
+      "is_printed": false,
+      "fixed_in_base_frame": false,
+      "print_rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "display_name": "Contact block silicone pad R [pad_contact_R]",
+      "material": "adhesive_silicone_sheet",
+      "solid_volume_mm3": 266.0000000000004,
+      "valid_solid": true,
+      "solid_count": 1,
+      "bounds_mm": [
+        [
+          8.5,
+          -33.447868579703865,
+          261.8639774890078
+        ],
+        [
+          18.0,
+          -22.134160080719102,
+          273.1776859879926
+        ]
+      ],
+      "note": "Owner-approved v3.5 package; see revision_v35.json"
     },
     {
       "name": "pad_lower_jaw",
@@ -1764,21 +2087,21 @@
         0,
         0
       ],
-      "note": "",
-      "display_name": "Lower jaw pad [pad_lower_jaw]",
-      "solid_volume_mm3": 2116.3999999999996,
+      "note": "Owner-approved v3.5 package; see revision_v35.json",
+      "display_name": "Lower jaw silicone sheet [pad_lower_jaw]",
+      "solid_volume_mm3": 4059.5072587712784,
       "valid_solid": true,
       "solid_count": 1,
       "bounds_mm": [
         [
-          -26.0,
-          -81.56748772779405,
-          196.77379559244
+          -28.0,
+          -86.16368180550394,
+          193.25947488994078
         ],
         [
-          26.0,
-          -64.70299099649489,
-          213.63829232373917
+          28.0,
+          -58.961283933257455,
+          220.46187276218726
         ]
       ]
     },
@@ -1792,27 +2115,169 @@
         0,
         0
       ],
-      "note": "",
-      "display_name": "Upper jaw pad [pad_upper_jaw]",
-      "solid_volume_mm3": 580.6237139339796,
+      "note": "Owner-approved v3.5 package; see revision_v35.json",
+      "display_name": "Upper jaw silicone sheet [pad_upper_jaw]",
+      "solid_volume_mm3": 1637.6000000000013,
       "valid_solid": true,
       "solid_count": 1,
       "bounds_mm": [
         [
-          -18.0,
-          -31.076670764775205,
-          259.2854278356254
+          -20.0,
+          -23.548373643090827,
+          247.3895016781178
         ],
         [
-          18.0,
-          -21.990348626528064,
-          268.37174997387257
+          20.0,
+          -7.6596842698291026,
+          263.2781910513795
         ]
       ]
     },
     {
+      "name": "slider_contact_block_L",
+      "is_printed": true,
+      "fixed_in_base_frame": false,
+      "print_rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "display_name": "Upper jaw contact block L [slider_contact_block_L]",
+      "material": "PLA",
+      "solid_volume_mm3": 399.0000000000002,
+      "valid_solid": true,
+      "solid_count": 1,
+      "bounds_mm": [
+        [
+          -1.0,
+          -32.033655017333864,
+          263.2781910513778
+        ],
+        [
+          8.5,
+          -20.012839737162555,
+          275.29900633154915
+        ]
+      ],
+      "note": "Owner-approved v3.5 package; see revision_v35.json",
+      "print_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          -0.7071067811865475,
+          0.7071067811865476,
+          -201.8170089199039
+        ],
+        [
+          0.0,
+          -0.7071067811865476,
+          -0.7071067811865475,
+          173.51457954200941
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "print_aabb_mm": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          9.5,
+          14.0,
+          3.0000000000000018
+        ]
+      ],
+      "print_bounds_mm": [
+        9.5,
+        14.0,
+        3.0000000000000018
+      ]
+    },
+    {
+      "name": "slider_contact_block_R",
+      "is_printed": true,
+      "fixed_in_base_frame": false,
+      "print_rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "display_name": "Upper jaw contact block R [slider_contact_block_R]",
+      "material": "PLA",
+      "solid_volume_mm3": 399.0000000000002,
+      "valid_solid": true,
+      "solid_count": 1,
+      "bounds_mm": [
+        [
+          8.5,
+          -32.033655017333864,
+          263.2781910513778
+        ],
+        [
+          18.0,
+          -20.012839737162555,
+          275.29900633154915
+        ]
+      ],
+      "note": "Owner-approved v3.5 package; see revision_v35.json",
+      "print_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -8.5
+        ],
+        [
+          0.0,
+          -0.7071067811865475,
+          0.7071067811865476,
+          -201.8170089199039
+        ],
+        [
+          0.0,
+          -0.7071067811865476,
+          -0.7071067811865475,
+          173.51457954200941
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "print_aabb_mm": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          9.5,
+          14.0,
+          3.0000000000000018
+        ]
+      ],
+      "print_bounds_mm": [
+        9.5,
+        14.0,
+        3.0000000000000018
+      ]
+    },
+    {
       "name": "slider_upper_jaw",
-      "material": "PETG",
+      "material": "PLA",
       "is_printed": true,
       "fixed_in_base_frame": false,
       "print_rotation_deg": [
@@ -1820,9 +2285,9 @@
         0.0,
         -0.0
       ],
-      "note": "40 mm upper jaw; relieved Pair/USB zones. Two springs preload lower datum; M4 set screw locks slide against frame.",
+      "note": "Owner-approved v3.5 package; see revision_v35.json",
       "display_name": "Upper jaw slider [slider_upper_jaw]",
-      "solid_volume_mm3": 48634.82209852536,
+      "solid_volume_mm3": 58995.535635519635,
       "valid_solid": true,
       "solid_count": 1,
       "print_transform": [
@@ -1835,14 +2300,14 @@
         [
           0.0,
           -0.7071067811865475,
-          0.7071067811865477,
+          0.7071067811865476,
           -143.81700891990022
         ],
         [
           0.0,
-          -0.7071067811865477,
+          -0.7071067811865476,
           -0.7071067811865475,
-          173.8679596509516
+          181.31457954200064
         ],
         [
           0.0,
@@ -1853,31 +2318,31 @@
       ],
       "print_bounds_mm": [
         40.0000002,
-        76.0,
-        63.62338010894501
+        75.99999999999301,
+        69.420000000006
       ],
       "bounds_mm": [
         [
           -20.0000001,
-          -38.23498148833923,
-          179.64867204044026
+          -37.12482384187564,
+          180.81539822938956
         ],
         [
           20.0000001,
-          10.642629325231113,
-          278.3773109276622
+          15.908184747110482,
+          283.64286634953663
         ]
       ],
       "print_aabb_mm": [
         [
           1.1686097468332243e-15,
           0.0,
-          -7.105427357601002e-15
+          7.771561172378604e-15
         ],
         [
           40.0000002,
-          76.0,
-          63.623380108945
+          75.99999999999301,
+          69.42000000000601
         ]
       ]
     }
@@ -1944,7 +2409,7 @@
       "battery_seam_y_max": 8.0
     },
     "installation": {
-      "layout_revision": "v3.4-alu10",
+      "layout_revision": "v3.5",
       "table_edge_x": 718.4,
       "table_center_y": 625.2,
       "tabletop_z": 767.0,
@@ -1982,14 +2447,14 @@
       "slider_center_y": 12.0,
       "slider_width": 36.0,
       "slider_depth": 19.5,
-      "guide_x": 10.0,
+      "guide_x": 8.25,
       "guide_z": -42.0,
       "guide_min_y": -25.0,
       "guide_max_y": 75.0,
       "lower_guide_seat_top_y": -17.0,
       "lower_seat_length": 10.0,
       "cap_spring_seat_y": 62.0,
-      "slider_spring_seat_y": 32.0,
+      "slider_spring_seat_y": 33.65,
       "lock_center_y": 1.0,
       "frame_back_z": -30.0,
       "frame_front_z": -24.0,
@@ -2242,5 +2707,58 @@
       "recess_basis": "0.5 pitch selected from manufacturer 0.25..0.5 pitch range"
     }
   },
-  "revision_note": "Reviewer Ruling 1: owner authorizes STEP changes; English source is authoritative; column option B is derived once by script, not in the build"
+  "revision_note": "Owner-approved R10 cradle and R9 slider integration; not physically tested",
+  "historical_v3_4_table_from_pad": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.7071067811865475,
+      -0.7071067811865476,
+      -53.43777728385044
+    ],
+    [
+      0.0,
+      0.7071067811865476,
+      0.7071067811865475,
+      220.66086534926922
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "table_from_pad": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.7071067811865475,
+      -0.7071067811865476,
+      -52.271051094892634
+    ],
+    [
+      0.0,
+      0.7071067811865476,
+      0.7071067811865475,
+      221.827591538227
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "release": "v3.5.0"
 }

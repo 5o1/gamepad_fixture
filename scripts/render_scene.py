@@ -7,7 +7,7 @@ from pathlib import Path
 import numpy as np
 from mathutils import Matrix,Vector
 import argparse
-parser=argparse.ArgumentParser();parser.add_argument('input_dir',type=Path);parser.add_argument('round',type=int,choices=(1,2,3));parser.add_argument('--palette',type=Path,required=True);parser.add_argument('--only',choices=('overview','mounted','base'));args=parser.parse_args(sys.argv[sys.argv.index('--')+1:])
+parser=argparse.ArgumentParser();parser.add_argument('input_dir',type=Path);parser.add_argument('round',type=int,choices=(1,2,3));parser.add_argument('--palette',type=Path,required=True);parser.add_argument('--only',nargs='+',choices=('overview','mounted','base'));args=parser.parse_args(sys.argv[sys.argv.index('--')+1:])
 root=args.input_dir;round_id=args.round;palette=json.loads(args.palette.read_text());data=json.loads((root/'payload.json').read_text());arrays=np.load(root/'meshes.npz');scene=bpy.context.scene
 assert bpy.app.version[:3]==(4,5,9),bpy.app.version_string
 scene_sha=hashlib.sha256((root/'approved.blend').read_bytes()).hexdigest()
@@ -48,7 +48,7 @@ metal=material('Hardware_satin_steel',palette['presentation_materials']['metal_h
 aluminum_spec=palette['presentation_materials']['aluminum']
 aluminum=material('Aluminum_plate',aluminum_spec['hex'],aluminum_spec['roughness'],aluminum_spec['metallic'])
 blue=material('Active_mount_annotation_blue',palette['hole_annotations']['through']['hex'],.28);orange=material('Spare_position_annotation_orange',palette['hole_annotations']['counterbore']['hex'],.3)
-colors={k:material('Print_'+k,v['hex'],.38) for k,v in palette['printed_parts'].items()}
+colors={k:material('Print_'+k,v['presentation']['hex'],.38) for k,v in palette['printed_parts'].items()}
 fixture=[];byname={}
 for row in data['parts']:
  name=row['name'];me=bpy.data.meshes.new(name);me.from_pydata(arrays[name+'_v'].tolist(),[],arrays[name+'_f'].tolist());me.update();me.set_sharp_from_angle(angle=math.radians(35))
@@ -71,7 +71,7 @@ for i,(x_mm,y_mm) in enumerate(board['holes']):
  disc=bpy.context.object;disc.name=f'Annotation_{"active" if active else "spare"}_{i}';disc.data.materials.append(blue if active else orange);markers.append(disc)
 out=root/f'round{round_id}';out.mkdir(exist_ok=True)
 records=[]
-for mode in ([args.only] if args.only else ('overview','mounted','base')):
+for mode in (args.only if args.only else ('overview','mounted','base')):
  for o in controller:o.hide_render=mode!='mounted'
  for o in fixture:o.hide_render=mode=='base' and o.name!='base_aluminum'
  for o in markers:o.hide_render=mode!='base'
@@ -112,5 +112,5 @@ for mode in ([args.only] if args.only else ('overview','mounted','base')):
  eye=list(camera.location);target=list(aim)
  scene.render.filepath=str(out/(mode+'.png'));started=time.perf_counter();bpy.ops.render.render(write_still=True);elapsed=time.perf_counter()-started
  records.append(dict(mode=mode,eye=eye,target=target,resolution=[scene.render.resolution_x,scene.render.resolution_y],samples=scene.cycles.samples,projection_bounds=projection_bounds,render_seconds=elapsed))
-record=dict(blender=bpy.app.version_string,engine=scene.render.engine,device=scene.cycles.device,threads=scene.render.threads,denoise=scene.cycles.use_denoising,scene_sha256=scene_sha,view_transform=scene.view_settings.view_transform,look=scene.view_settings.look,exposure=scene.view_settings.exposure,gamma=scene.view_settings.gamma,controller_parts=16,controller_materials_preserved=True,printed_part_colors={k:v['hex'] for k,v in palette['printed_parts'].items()},palette_sha256=hashlib.sha256(args.palette.read_bytes()).hexdigest(),world='Approved Boiler Room, strength1.0; no new light objects',composition_changes='New fixture meshes, floor, presentation camera, base-only annotation discs and transparent film; controller materials/UV/maps untouched',base_annotations=dict(positions=8,blue='4 active column mounts; Y -14 / -46 mm',orange='4 spare rear-shift positions; Y -78 / -110 mm',diameter_mm=10,filled=True,opaque=True,height_above_plate_mm=.08,active_positions_mm=[p for p in board['holes'] if p[1] in (-14,-46)],spare_positions_mm=[p for p in board['holes'] if p[1] in (-78,-110)],note='Illustrative annotations, not paint or manufactured geometry'),round=round_id,renders=records)
+record=dict(table_from_pad_mm=data['table_from_pad_mm'],controller_width_mm=data['controller_width_mm'],blender=bpy.app.version_string,engine=scene.render.engine,device=scene.cycles.device,threads=scene.render.threads,denoise=scene.cycles.use_denoising,scene_sha256=scene_sha,view_transform=scene.view_settings.view_transform,look=scene.view_settings.look,exposure=scene.view_settings.exposure,gamma=scene.view_settings.gamma,controller_parts=16,controller_materials_preserved=True,printed_part_colors={k:v['presentation']['hex'] for k,v in palette['printed_parts'].items()},palette_sha256=hashlib.sha256(args.palette.read_bytes()).hexdigest(),world='Approved Boiler Room, strength1.0; no new light objects',composition_changes='New fixture meshes, floor, presentation camera, base-only annotation discs and transparent film; controller materials/UV/maps untouched',base_annotations=dict(positions=8,blue='4 active column mounts; Y -14 / -46 mm',orange='4 spare rear-shift positions; Y -78 / -110 mm',diameter_mm=10,filled=True,opaque=True,height_above_plate_mm=.08,active_positions_mm=[p for p in board['holes'] if p[1] in (-14,-46)],spare_positions_mm=[p for p in board['holes'] if p[1] in (-78,-110)],note='Illustrative annotations, not paint or manufactured geometry'),round=round_id,renders=records)
 (out/'record.json').write_text(json.dumps(record,indent=2));print('ROUND_COMPLETE',round_id)

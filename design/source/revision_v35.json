@@ -1,0 +1,1347 @@
+{
+  "source_revision": "v3.5",
+  "release": "v3.5.0",
+  "baseline_git_commit": "4f81cb0a8d4439d46807ff2ef284569016047eed",
+  "delta_pad_y_mm": 1.65,
+  "delta_table_mm": [
+    0.0,
+    1.1667261889578033,
+    1.1667261889578033
+  ],
+  "input_files": {
+    "build/v35/cradle/ARTIFACTS.md": "a6a15f1c9d105532274c4983b2b9cf3e7fe66ba6484cb5d680e4d520bdcfca07",
+    "build/v35/cradle/BOM.md": "88711fd4931146cf5629aff27d6b9091dbba18491a59b8a7d7646d377d86a9bd",
+    "build/v35/cradle/C4_optional_lineage_XOR.json": "0b91dfe53646470d2c2ff3d637c002698eab859d0ab71a1e7c49c4511e77da31",
+    "build/v35/cradle/C4_region_change_volumes.json": "d7b76ce85ef385686439ef4f253fac7d811a50bbcb91bd09bbe046f55f67e57b",
+    "build/v35/cradle/C9_R9_control.json": "649ddefe7c6c50af13e3e97284e9f49d5d3de336155643069bec36ae9f0b3c4a",
+    "build/v35/cradle/C9_intended_features.json": "5b4151d08858edb812982ba3c1b8ebb3d9458dc8b52192b570d4993c9027290c",
+    "build/v35/cradle/C9_method_controls.json": "2c109ee12708c76ded902ba207d7564e5c5267e72c1a279751c76cf009ad1431",
+    "build/v35/cradle/R10_A1_contact_preservation.json": "02734b4e7138c62847854e68f810ab34d5cf170c5abc51336b40ab21c90952e2",
+    "build/v35/cradle/R10_baseline_offset_residuals.json": "378a251ccc346b36531562f8614016c2ec950ebe3d629f119e4c2fdc7302ff9b",
+    "build/v35/cradle/R10_bugfix_log.json": "fa661526fa4b620e92019f17e3c3d8ccf88ad11001f4965f63f4ca5bcbd0237e",
+    "build/v35/cradle/R10_build_log.json": "a2a1e8e14b31e7d0eaaedebc91ae7241667fb5fa8835c947ef5027a439984423",
+    "build/v35/cradle/R10_cap_slits.json": "8c297f0d7cf36dc3716579e3fe83d0d29344e7f9339c9a371f8bee3b1696b258",
+    "build/v35/cradle/R10_corner_geometry.json": "6af808816484ca3be47973f34a48afd39438009b5e5f6aaecf05ec2fe7c3b6c1",
+    "build/v35/cradle/R10_face_cleanup.json": "b5b739b639c7118d2f2d22c885149c655af9bbe86669c7bc624838ef262c5188",
+    "build/v35/cradle/R10_floor_join_audit.json": "c5fbe2493a36eaa5c64173acd2e53b92a639952f2b350e72210eb524850c6f76",
+    "build/v35/cradle/R10_input_verification_local.json": "0ffff215939873dd246566d971bbbca7b315a0e87446dfe0867237763a0a5b63",
+    "build/v35/cradle/R10_input_verification_remote.json": "3c4d230e92ed085c3e239e0425de4fed5fcec9979334552b952e187f4e24e744",
+    "build/v35/cradle/R10_integration_pose.json": "946e0b7b7aa6621edba298793b497f4e4751f127a6c3ffadea094a4eec9bb26c",
+    "build/v35/cradle/R10_joint_walls.json": "e0598e6f430a5aaee59c3f2ba7b64d3b6b96c11244979aa291a35ac2e85869e1",
+    "build/v35/cradle/R10_main_dimensions.json": "d61a9cb3633766c46a2c4e203e184882b8babf59783d97ace488297e7c770516",
+    "build/v35/cradle/R10_parameters.json": "b170eb718cec8df75e45de494522540bf17d351ebf61cc49d8d1ac77f617ecae",
+    "build/v35/cradle/R10_precision_join_revision.json": "1eb67faba65fe5d22d79548f23eb5fb26dac9452e703d9ffe7e641b693173830",
+    "build/v35/cradle/R10_preflight.json": "c6b9ae8bc7f35a2ff37e94880cd88820f8545d1cc953d85b0a6e11d8bf703ca7",
+    "build/v35/cradle/R10_stop_dimensions.json": "5eec09bfb7dca2e1c823b244af996a70c5a08e04da90de097bfdc836d2357bde",
+    "build/v35/cradle/R10_upper_geometry.json": "0ba81eb2ccb5587efdb2ef760b3bd4f05c34c077a390a917b8ca67e742eb25c7",
+    "build/v35/cradle/REPORT.md": "a9e42a5b2c58fa624a114ec3f52d66bf12bb371e0eabe6e1d2e8fd7555db1991",
+    "build/v35/cradle/RULING10.md": "982cbd424d3962cbf34e9e38a48ef0419b101c9801a100e44168591526fcef1d",
+    "build/v35/cradle/RULING10a.md": "4d1380c6d4d28e29a09a21b47709b429af10b397b9fde35acd1ba5bb9adc7095",
+    "build/v35/cradle/RULING2_SUPERSEDED.md": "9851628f9d0b46e23ec56ee4ecee0426b1059b6161e057fea3616b888402541b",
+    "build/v35/cradle/RULING6_SUPERSEDED.md": "125fb414be33e21d703cca849a8b6244a0aa7b8bcb665a1165a6a67b6f56e8b3",
+    "build/v35/cradle/RULING8.md": "83e9be2eb011eeea1abb6b5a9e5e491ec6f3f08860d790ae5a82885b4e2a6fc1",
+    "build/v35/cradle/RULING8a.md": "5b19950dce3d5f725b854586f5621cc59ff5db10a4af88e0f527a408a6ff90e4",
+    "build/v35/cradle/RULING9.md": "0ad95eb6d1ca63ab9f464fba13ad111245e3d89824f9278ef5b0fefa2055d7ce",
+    "build/v35/cradle/RULINGS_METHODS.md": "45379ff720a19154d1c77ddd668dc6054c02b584a4730fb3ce57a33b380e743d",
+    "build/v35/cradle/THIRD_PARTY_NOTICES.md": "4b380227837c63326cae92f74715a7f191e3acebfc6a6807dc5579af363cbebb",
+    "build/v35/cradle/WORK_STATE.md": "e2ae1b5bb0bd8a37c7107f46611cf4869d84697cf26324a808e09a50264fe63a",
+    "build/v35/cradle/assembly_mid.step": "5c1092613a100beab90a9d1f740780417dbdc290d8fdf504b4a600a86a6717c1",
+    "build/v35/cradle/assembly_travel_max.step": "af4ec3593ad218873d3454e6f03679bce4f771ffecfef59caee62c0c19ef7950",
+    "build/v35/cradle/assembly_travel_min.step": "80e7fd63b4ce1789ae2012195d940fe315165d545b811c944b595f8a27e86dda",
+    "build/v35/cradle/cradle_hub.step": "d45288c8f78f10607d276fb068bb7a079d86686dd3ca74eb4852fc4fd9839cdf",
+    "build/v35/cradle/cradle_lower_jaw.step": "031b40219868a458a85fade1c286ab6c37410c26dfec899ab1c4a7fdbf21133e",
+    "build/v35/cradle/edit_regions_R10.json": "beae080756f80602c2f919ec1b133881305f64b24032c3d07ad0b85c9aeb959c",
+    "build/v35/cradle/final_export_roundtrip.json": "a3f02500eb17865a0b9ef91cb9a9ca81ea6d467fc9a0ab004bf9ad6cde8e7170",
+    "build/v35/cradle/gate_C1.json": "131a5385f855771cbae744be1093b5f68ac2e5ef33ab6730166165fc351975df",
+    "build/v35/cradle/gate_C2.json": "fb1f35ac4685366957fd6192d2f050b2875e69919ae7ac1ca5a466d8417255f1",
+    "build/v35/cradle/gate_C3_packing.json": "99916eba2f31d832c42c46fc2390eac72f304526c5f25de3beacd851783296cf",
+    "build/v35/cradle/gate_C3_topology.json": "6aa6196fcaa014112ed006ad12b5368b136e188b75ae3007114b096c7a728481",
+    "build/v35/cradle/gate_C4_faces.json": "c2fb34e0a65ffd9988230ad88a8eea184c706c7cae1d41b535ecb07863023cdc",
+    "build/v35/cradle/gate_C4_protected_step.json": "f0c58f6d4a5ce89729b21f3c1f0d7e3050f31fa266af9a214946453d6966d8e9",
+    "build/v35/cradle/gate_C4_sampling.json": "39c78481dd10cb28ee1e7c15541541c60cb5657368266f9da844f8f7e2723d24",
+    "build/v35/cradle/gate_C5.json": "7fbd73af2f8909212be664646f67e3680d888237bf9e891e6deefc14609c73f4",
+    "build/v35/cradle/gate_C6.json": "9f7c3beb72ef63903a2c021ce8c09f52f95b94283ab467b7e4a067fea2eb1606",
+    "build/v35/cradle/gate_C8.json": "fee3d516c0b8bb8a7d7956f28764849161dcf7bded01741898a4e0e5a470fcd9",
+    "build/v35/cradle/gate_C9.json": "e0920843f404f02adb7c921b0b498e1f45b1321531c0682a673bc7556c04d49b",
+    "build/v35/cradle/gate_status.json": "243f0d5ae3c1da83a62866aff7ef307d610f7467e48b6f38839ce56b3b0ee35b",
+    "build/v35/cradle/hardware_back_lower_nut.step": "5ecb032af37635d4465f858bb488b853ae01b41c2a5c7214707b449a6bfa66d9",
+    "build/v35/cradle/hardware_back_lower_screw.step": "ed0573317443d141499a247f2a773ca2fe5aa216c155e99f7b790c1f47e9bbd9",
+    "build/v35/cradle/hardware_back_upper_nut.step": "bfe838d7c275daa3be662d60c4cafd3853624dddb9eb585f909478bbf59392a1",
+    "build/v35/cradle/hardware_back_upper_screw.step": "f0da83c59344dc10ce402e540e1fc00dfd1a30271b54fd853daa5843c910692b",
+    "build/v35/cradle/hardware_joint_nut_L.step": "e2c945eccfcc6494c0d08077ed073e4dcffa2a56b0ad6ba88ff4c6f8cd705c96",
+    "build/v35/cradle/hardware_joint_nut_R.step": "ed5423059570c79562ad14710d8a2f2990a09ad141b35d80dfe72307d666e7d4",
+    "build/v35/cradle/hardware_joint_screw_L.step": "c51fbee6d0b682d5317fd09a6b91c43887546f37fb78ccb437760d12313248c7",
+    "build/v35/cradle/hardware_joint_screw_R.step": "e608f83a13aed203ca5853e3be447d24677cb0ee1a14f90b3a8c62910aff95db",
+    "build/v35/cradle/hirth_indexed_head_gaps.json": "29357d253622a5f2393b8280216e1be6ae497a9b13e0879001801a5a7901f216",
+    "build/v35/cradle/input_provenance.json": "49afb430d7cd7d1f2b20ba8ded6d731e3599de5ab275bbd7ec9b251e848fe66e",
+    "build/v35/cradle/interfaces_after.json": "7ea402015542abe42f005c34be9ac1b44410cdcaba100f7948e5fd7f1cdf7272",
+    "build/v35/cradle/interfaces_before.json": "120c5f7d81822de7f9b7e1b35f3e32fae79c394f63ac108b8f9464bc7e040de7",
+    "build/v35/cradle/mesh_only_R10.json": "c69f6eb36495ee24546facd3ebd1704ae0c5a7016d130feac10c231e672e3d2f",
+    "build/v35/cradle/pad_lower_jaw.step": "19d74e23e0f1de89936cff9695127f9b29b8b553eda002445f79f9c2b3219e9c",
+    "build/v35/cradle/pair_sampling_controls.json": "bd20565ec4cfdf5664bf974805e44b6df66fb9b8b74c7d02cef128f3ea05b02b",
+    "build/v35/cradle/printability_wall_survey.json": "ba0805de2be3c0f7c140315682da206098f55e680ebb4a858910e278aba8945e",
+    "build/v35/cradle/slider_stop_measurements.json": "2369e0f4da01b9f2ad028ca9c1feb557926e1e49924fd4f5cd61bc25e12c922f",
+    "build/v35/slider/BOM.csv": "feab8b5aa6116ca1f302fdb373ccc7634b0dfd5a82751b064b86653507e09128",
+    "build/v35/slider/DELIVERY_MANIFEST.json": "3805bc89def6aa1f3996b8d91e4599df85c89f882ba06ce1f44ef8c2afb9c782",
+    "build/v35/slider/REPORT.md": "69527d7e3bce5f1f3c30b62bca2ce09949286360f9962687074f1166a95a37e8",
+    "build/v35/slider/THIRD_PARTY_NOTICES.md": "4b380227837c63326cae92f74715a7f191e3acebfc6a6807dc5579af363cbebb",
+    "build/v35/slider/assembly_readback.json": "dd8005dddbe7ba6fabf8648bfc37c7efa5bd16b7c5dde2ba94c7fd6a3bb7850f",
+    "build/v35/slider/assembly_slider.step": "7c0ccb4554a5d06a8147be02030926a14187ba2c8363a529682d94a921776651",
+    "build/v35/slider/audit_regions_final.step": "160ac4de797badfd198dbf3a423be4ea36b5874f512dccdeb170a9ac0f897e4c",
+    "build/v35/slider/comparison_R8.json": "455a9e97f836bf84a7df3eaad7e794632866a2a341782aa3f79fb52fc13de0ac",
+    "build/v35/slider/face_cleanup.json": "41053cfdddd6db716446e99e935bd29c0ebaafa3a0140f98027cd6de0ce6e3af",
+    "build/v35/slider/gate_S1.json": "1d99546f39264413863012ed94b02733f38285d624d4a97f31fef7ebe720ba0a",
+    "build/v35/slider/gate_S2.json": "9b0643e24f02fbcc739f29f48c1bcc5b93af5835a5e53bf171eb7243b9610eb0",
+    "build/v35/slider/gate_S3.json": "0f9c729b1b7920a2bccce3f00e240df26f3e51e2893a8e596ec5e870913d8986",
+    "build/v35/slider/gate_S4.json": "7dbc7b0dfaf5a6ff94538683b45da240592b52d05f7cccc2999462dbe1b88ff8",
+    "build/v35/slider/gate_S5.json": "043ffbf8053c0e8dce149b2ce40805b6ef37f6de5932268dbdd352090b06f7e5",
+    "build/v35/slider/gate_S6.json": "bc6032fcd8c6a639f91cb58da5413fe35d827ec911657a0c1d78b8844966b9e7",
+    "build/v35/slider/gate_status.json": "6ad5db06b89ad787a859d997f20865b98d6f073fdd6ad7c136db7b36baca3a78",
+    "build/v35/slider/grid_method_validation.json": "8c376433097eb209251d09018a634b7f0b72621e21ebc0590e51763f43efed52",
+    "build/v35/slider/guide_rod_1.step": "cd9b789454894d3b14ba8539598dd89e7153f8737fa84754e072ea28a7d04302",
+    "build/v35/slider/guide_rod_2.step": "d9deaa629d63b4a3759506dbd20de422da057b88f60af3f0cdc9cdcd110b764d",
+    "build/v35/slider/hardware_compression_spring_1.step": "813bb549bac054171812e73e3df976beb8737a93eb4e2a211736bd146c3f8512",
+    "build/v35/slider/hardware_compression_spring_2.step": "aef85a2100a54a450c3a0a71255133cd3b63287b413ee91e9ff819dc7e358994",
+    "build/v35/slider/input_provenance.json": "afe0d6961dcd3bc36cdd7cc8f5e7878bcba8eff30d5b02c688e038641be045bd",
+    "build/v35/slider/mechanical_contacts.json": "7f8f8bd9987edc680116316a7235ac96f6f9a882d2facea2d675da5714afed91",
+    "build/v35/slider/mesh_only_final.json": "207a5313b83ae33a109ea7b1f339a7743a17bf59f15a9d728c674feccd6d6e3e",
+    "build/v35/slider/model.json": "8141a6f337287796719571268b1176c2c0744868474d749dc9fe33daabb60fb0",
+    "build/v35/slider/pad_contact_L.step": "0d4680a547b963a064d9d0d8a6dc2a1f6858c7b1a6c16c02407fc1ccca0db622",
+    "build/v35/slider/pad_contact_R.step": "2b4f98fe6a7483e52f2443ce2cd94fa50619e359f685c565ee5c1a0ff4c91b31",
+    "build/v35/slider/pad_upper_jaw.step": "830735e73f6d1e856e6823d97ab4133982b15173fde3a4bb435ad90ad4de796a",
+    "build/v35/slider/revision_inspection.json": "3d04ddec899d7516bce267d61af54e2198ca012e3c5651a6ecb46abbcd6d270b",
+    "build/v35/slider/slider_contact_block_L.step": "5bbee5229eb6163406637df4591a3837615a18ad4da136a69d4c3e3fdcfca5cd",
+    "build/v35/slider/slider_contact_block_R.step": "0c34f0c95d1228ba3ddd1c120193d0d60282f81c5767cbd993c1b85d1344887d",
+    "build/v35/slider/slider_upper_jaw.step": "31e7c5bd548f969c800da5d5fd5904b4cebbb5e7dbe451d797d3d7daef1c6f41",
+    "build/v35/slider/source_facts.json": "610b0c3d84f74001fdd32058513e63a336494929737be9e2520e21a2aeaaafb2",
+    "build/v35/slider/source_measurements.json": "397041613c249983ff0b5e2ef5666089407f9b0f5631e2ed7a187e90d7960b17",
+    "build/v35/slider/tilt_preservation.json": "d238165a74fc9c2c13d20dd0ec41b3d39af2df6f5e24a0c3f50378a23fc52c4d",
+    "build/v35/slider/travel_distances.csv": "fbb4b02f2784a336b314751a02a6a18de9b6e3f1b789aa59c20315e8dbd63537",
+    "build/v35/slider/wall_features.json": "6e81453aeca8ea59890cae274cbd3d1dc082b248dd308e9e5bbe0e4bd4a02224"
+  },
+  "placements": {
+    "cradle_lower_jaw": {
+      "input": "build/v35/cradle/cradle_lower_jaw.step",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "cradle_hub": {
+      "input": "build/v35/cradle/cradle_hub.step",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "pad_lower_jaw": {
+      "input": "build/v35/cradle/pad_lower_jaw.step",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "hardware_back_upper_screw": {
+      "input": "build/v35/cradle/hardware_back_upper_screw.step",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "hardware_back_upper_nut": {
+      "input": "build/v35/cradle/hardware_back_upper_nut.step",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "hardware_back_lower_screw": {
+      "input": "build/v35/cradle/hardware_back_lower_screw.step",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "hardware_back_lower_nut": {
+      "input": "build/v35/cradle/hardware_back_lower_nut.step",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "hardware_joint_screw_L": {
+      "input": "build/v35/cradle/hardware_joint_screw_L.step",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "hardware_joint_screw_R": {
+      "input": "build/v35/cradle/hardware_joint_screw_R.step",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "hardware_joint_nut_L": {
+      "input": "build/v35/cradle/hardware_joint_nut_L.step",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "hardware_joint_nut_R": {
+      "input": "build/v35/cradle/hardware_joint_nut_R.step",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "slider_upper_jaw": {
+      "input": "build/v35/slider/slider_upper_jaw.step",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          1.1667261889578033
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          1.1667261889578033
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "slider_contact_block_L": {
+      "input": "build/v35/slider/slider_contact_block_L.step",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          1.1667261889578033
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          1.1667261889578033
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "slider_contact_block_R": {
+      "input": "build/v35/slider/slider_contact_block_R.step",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          1.1667261889578033
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          1.1667261889578033
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "pad_upper_jaw": {
+      "input": "build/v35/slider/pad_upper_jaw.step",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          1.1667261889578033
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          1.1667261889578033
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "pad_contact_L": {
+      "input": "build/v35/slider/pad_contact_L.step",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          1.1667261889578033
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          1.1667261889578033
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "pad_contact_R": {
+      "input": "build/v35/slider/pad_contact_R.step",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          1.1667261889578033
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          1.1667261889578033
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "guide_rod_1": {
+      "input": "build/v35/slider/guide_rod_1.step",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "guide_rod_2": {
+      "input": "build/v35/slider/guide_rod_2.step",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "hardware_compression_spring_1": {
+      "input": "build/v35/slider/hardware_compression_spring_1.step",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "exception": "D4 spring pitch remodel, not a rigid G1 package copy",
+      "wire_mm": 1.1,
+      "OD_mm": 11,
+      "total_coils": 7.5,
+      "end_form": "Open circular swept wire ends",
+      "pitch_mm": 3.6333333333333333
+    },
+    "hardware_compression_spring_2": {
+      "input": "build/v35/slider/hardware_compression_spring_2.step",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "exception": "D4 spring pitch remodel, not a rigid G1 package copy",
+      "wire_mm": 1.1,
+      "OD_mm": 11,
+      "total_coils": 7.5,
+      "end_form": "Open circular swept wire ends",
+      "pitch_mm": 3.6333333333333333
+    }
+  },
+  "historical_v3_4_table_from_pad": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.7071067811865475,
+      -0.7071067811865476,
+      -53.43777728385044
+    ],
+    [
+      0.0,
+      0.7071067811865476,
+      0.7071067811865475,
+      220.66086534926922
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "table_from_pad": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.7071067811865475,
+      -0.7071067811865476,
+      -52.271051094892634
+    ],
+    [
+      0.0,
+      0.7071067811865476,
+      0.7071067811865475,
+      221.827591538227
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "owner_decisions": {
+    "version": "Source v3.5, unreleased v3.5.0; download links remain v3.4.0",
+    "geometry": "Reviewed R10/10a cradle and R9 slider; no geometry edits except required spring pitch scaling",
+    "rest_pose": "Cradle/hardware/rods fixed; entire slider group translated 1.65 mm along pad +y",
+    "prints": "Nine black PLA Basic 10101 parts; presentation palette is separate",
+    "pads": "Four 2 mm silicone pieces; no back pad",
+    "hardware": "R10 assembly_mid stop positions; M3x10 maximum fully seated upper stop",
+    "assembly": "Glue lower/joint nut flats and frame-hub L faces; upper nut unglued; screws snug only",
+    "D1": "Source v3.5; unreleased v3.5.0; default build/v3.5.0; README downloads remain v3.4.0",
+    "D2": "Replace four jaw/pad bodies, add hub/two blocks/ten purchased bodies, remove pad_back; package rods and pitch-adjusted springs",
+    "D3": "R10 assembly_mid hardware poses; Xbox blocks fully right; slider group raised 1.65 along guide direction; cradle and rods fixed",
+    "D4": "Keep spring wire1.1, OD11, 7.5 total coils and open ends; change pitch for 28.35 rest length; solid-height maximum13; upper-end margin9.5",
+    "D5": "All nine prints Black PLA Basic10101; URDF matches print colors; presentations retain six colors plus white hub and blue blocks",
+    "D6": "Frame bottom down; hub minus-X down; slider flat top down; block roof-contact faces down; column/sleeve/Hirth print files unchanged",
+    "D7": "Use specified English display names and stable original IDs",
+    "D8": "Four silicone cuts, thickness2: 56x36.47 with diameter4 at pad x0,z2; 40x20.47; two9.5x14; upper M3x10 maximum seated length",
+    "D9": "English assembly instructions: glue lower/joint nut flats and L faces; upper nut unglued; firm-push block fit; screws snug only; no physical test",
+    "D10": "Active table_from_pad and controller reference translated by exact guide shift; old transform retained as history",
+    "D11": "Reproducible revision script from recorded v3.4 baseline, package hashes, per-body placements and attributed reviewer evidence; retain prior provenance"
+  },
+  "reviewer_facts": {
+    "slider_S6_ratios": [
+      0.721081764,
+      0.400054034,
+      0.615740741
+    ],
+    "R9_added_mm3": 504,
+    "R9_added_region_pad_mm": [
+      [
+        -18,
+        53.62,
+        8
+      ],
+      [
+        18,
+        54.62,
+        22
+      ]
+    ],
+    "seat_stop_s_mm": -8.26,
+    "rail_gap_mm": 0.3,
+    "fully_seated_M3x10_slider_gap_mm": 1.03,
+    "M3x12_hits": true,
+    "combined_review_solids": 29
+  },
+  "review_evidence": {
+    "travel": {
+      "source": "build/v35/cradle/gate_C5.json",
+      "report": "build/v35/cradle/REPORT.md"
+    },
+    "tilt": {
+      "range_deg": [
+        -134,
+        98
+      ],
+      "source": "build/v35/cradle/gate_C6.json",
+      "report": "build/v35/cradle/REPORT.md"
+    },
+    "S6": {
+      "source": "build/v35/slider/gate_S6.json",
+      "report": "build/v35/slider/REPORT.md"
+    },
+    "C9": {
+      "source": "build/v35/cradle/gate_C9.json",
+      "report": "build/v35/cradle/REPORT.md"
+    }
+  },
+  "stop_pose_source": "build/v35/cradle/assembly_mid.step",
+  "stop_poses_pad_mm": {
+    "hardware_back_upper_screw": [
+      [
+        -2.75,
+        24.749999999993804,
+        -23.955965892136824
+      ],
+      [
+        2.75,
+        30.249999999993804,
+        -10.955965892136824
+      ]
+    ],
+    "hardware_back_upper_nut": [
+      [
+        -2.750000000000001,
+        24.324573519450595,
+        -21.441931784266824
+      ],
+      [
+        2.75,
+        30.675426480537006,
+        -19.041931784266826
+      ]
+    ],
+    "hardware_back_lower_screw": [
+      [
+        -1.5,
+        -37.2814180154562,
+        0.49999999999318057
+      ],
+      [
+        1.5,
+        -17.281418015456197,
+        3.499999999993183
+      ]
+    ],
+    "hardware_back_lower_nut": [
+      [
+        -3.1754264805432064,
+        -26.681418015456195,
+        -0.7500000000068194
+      ],
+      [
+        3.1754264805432064,
+        -24.281418015456197,
+        4.7499999999931815
+      ]
+    ]
+  },
+  "springs": {
+    "package_nominal_seat_length_mm": 30,
+    "new_installed_seat_length_mm": 28.35,
+    "upper_end_package_s_mm": 7.5,
+    "travel_above_rest_mm": 5.85,
+    "upper_end_length_mm": 22.5,
+    "solid_height_max_mm": 13.0,
+    "remaining_margin_mm": 9.5,
+    "spec_source": "design/source/manifest.json: parameters.hardware.spring_solid_height_max",
+    "modeled_ideal_solid_mm": 8.25,
+    "package_source": "build/v35/slider/BOM.csv and REPORT.md"
+  },
+  "G1": {
+    "pass_": true,
+    "status": "recorded at source revision",
+    "parts": {
+      "cradle_lower_jaw": {
+        "pass_": true,
+        "volume_relative_error": 1.2897059814941406e-15,
+        "bounds_error_mm": 0.0,
+        "face_count": 96,
+        "edge_samples": 1335,
+        "face_samples": 772,
+        "bidirectional_surface_distance_mm": [
+          2.31335954426011e-13,
+          2.31335954426011e-13
+        ]
+      },
+      "cradle_hub": {
+        "pass_": true,
+        "volume_relative_error": 3.3518558468193767e-15,
+        "bounds_error_mm": 0.0,
+        "face_count": 51,
+        "edge_samples": 690,
+        "face_samples": 372,
+        "bidirectional_surface_distance_mm": [
+          0.0,
+          0.0
+        ]
+      },
+      "pad_lower_jaw": {
+        "pass_": true,
+        "volume_relative_error": 0.0,
+        "bounds_error_mm": 0.0,
+        "face_count": 7,
+        "edge_samples": 75,
+        "face_samples": 52,
+        "bidirectional_surface_distance_mm": [
+          0.0,
+          0.0
+        ]
+      },
+      "hardware_back_upper_screw": {
+        "pass_": true,
+        "volume_relative_error": 0.0,
+        "bounds_error_mm": 0.0,
+        "face_count": 5,
+        "edge_samples": 30,
+        "face_samples": 60,
+        "bidirectional_surface_distance_mm": [
+          0.0,
+          0.0
+        ]
+      },
+      "hardware_back_upper_nut": {
+        "pass_": true,
+        "volume_relative_error": 0.0,
+        "bounds_error_mm": 0.0,
+        "face_count": 9,
+        "edge_samples": 105,
+        "face_samples": 60,
+        "bidirectional_surface_distance_mm": [
+          0.0,
+          0.0
+        ]
+      },
+      "hardware_back_lower_screw": {
+        "pass_": true,
+        "volume_relative_error": 0.0,
+        "bounds_error_mm": 0.0,
+        "face_count": 3,
+        "edge_samples": 15,
+        "face_samples": 36,
+        "bidirectional_surface_distance_mm": [
+          0.0,
+          0.0
+        ]
+      },
+      "hardware_back_lower_nut": {
+        "pass_": true,
+        "volume_relative_error": 0.0,
+        "bounds_error_mm": 0.0,
+        "face_count": 9,
+        "edge_samples": 105,
+        "face_samples": 60,
+        "bidirectional_surface_distance_mm": [
+          0.0,
+          0.0
+        ]
+      },
+      "hardware_joint_screw_L": {
+        "pass_": true,
+        "volume_relative_error": 0.0,
+        "bounds_error_mm": 0.0,
+        "face_count": 5,
+        "edge_samples": 30,
+        "face_samples": 60,
+        "bidirectional_surface_distance_mm": [
+          0.0,
+          0.0
+        ]
+      },
+      "hardware_joint_screw_R": {
+        "pass_": true,
+        "volume_relative_error": 0.0,
+        "bounds_error_mm": 0.0,
+        "face_count": 5,
+        "edge_samples": 30,
+        "face_samples": 60,
+        "bidirectional_surface_distance_mm": [
+          0.0,
+          0.0
+        ]
+      },
+      "hardware_joint_nut_L": {
+        "pass_": true,
+        "volume_relative_error": 0.0,
+        "bounds_error_mm": 0.0,
+        "face_count": 9,
+        "edge_samples": 105,
+        "face_samples": 60,
+        "bidirectional_surface_distance_mm": [
+          0.0,
+          0.0
+        ]
+      },
+      "hardware_joint_nut_R": {
+        "pass_": true,
+        "volume_relative_error": 0.0,
+        "bounds_error_mm": 0.0,
+        "face_count": 9,
+        "edge_samples": 105,
+        "face_samples": 60,
+        "bidirectional_surface_distance_mm": [
+          0.0,
+          0.0
+        ]
+      },
+      "slider_upper_jaw": {
+        "pass_": true,
+        "volume_relative_error": 1.2333064757874267e-16,
+        "bounds_error_mm": 7.844391802791506e-12,
+        "face_count": 35,
+        "edge_samples": 505,
+        "face_samples": 300,
+        "bidirectional_surface_distance_mm": [
+          8.177062748781638e-12,
+          8.177062748781638e-12
+        ]
+      },
+      "slider_contact_block_L": {
+        "pass_": true,
+        "volume_relative_error": 1.4246470892433078e-16,
+        "bounds_error_mm": 7.787548383930698e-12,
+        "face_count": 6,
+        "edge_samples": 60,
+        "face_samples": 24,
+        "bidirectional_surface_distance_mm": [
+          8.091135175604947e-12,
+          8.091135175604947e-12
+        ]
+      },
+      "slider_contact_block_R": {
+        "pass_": true,
+        "volume_relative_error": 1.4246470892433078e-16,
+        "bounds_error_mm": 7.787548383930698e-12,
+        "face_count": 6,
+        "edge_samples": 60,
+        "face_samples": 24,
+        "bidirectional_surface_distance_mm": [
+          8.091135175604947e-12,
+          8.091135175604947e-12
+        ]
+      },
+      "pad_upper_jaw": {
+        "pass_": true,
+        "volume_relative_error": 0.0,
+        "bounds_error_mm": 7.787548383930698e-12,
+        "face_count": 6,
+        "edge_samples": 60,
+        "face_samples": 24,
+        "bidirectional_surface_distance_mm": [
+          7.846825066453008e-12,
+          7.790089326627905e-12
+        ]
+      },
+      "pad_contact_L": {
+        "pass_": true,
+        "volume_relative_error": 2.13697063386496e-16,
+        "bounds_error_mm": 7.844391802791506e-12,
+        "face_count": 6,
+        "edge_samples": 60,
+        "face_samples": 24,
+        "bidirectional_surface_distance_mm": [
+          8.147778400715982e-12,
+          8.147778400715982e-12
+        ]
+      },
+      "pad_contact_R": {
+        "pass_": true,
+        "volume_relative_error": 2.13697063386496e-16,
+        "bounds_error_mm": 7.844391802791506e-12,
+        "face_count": 6,
+        "edge_samples": 60,
+        "face_samples": 24,
+        "bidirectional_surface_distance_mm": [
+          8.147778400715982e-12,
+          8.147778400715982e-12
+        ]
+      },
+      "guide_rod_1": {
+        "pass_": true,
+        "volume_relative_error": 0.0,
+        "bounds_error_mm": 0.0,
+        "face_count": 3,
+        "edge_samples": 15,
+        "face_samples": 36,
+        "bidirectional_surface_distance_mm": [
+          0.0,
+          0.0
+        ]
+      },
+      "guide_rod_2": {
+        "pass_": true,
+        "volume_relative_error": 0.0,
+        "bounds_error_mm": 0.0,
+        "face_count": 3,
+        "edge_samples": 15,
+        "face_samples": 36,
+        "bidirectional_surface_distance_mm": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "guide_changes": {
+      "guide_rod_1": {
+        "translation_table_mm": [
+          1.75,
+          0,
+          0
+        ],
+        "proof": {
+          "pass_": true,
+          "volume_relative_error": 0.0,
+          "bounds_error_mm": 0.0,
+          "face_count": 3,
+          "edge_samples": 15,
+          "face_samples": 36,
+          "bidirectional_surface_distance_mm": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "guide_rod_2": {
+        "translation_table_mm": [
+          -1.75,
+          0,
+          0
+        ],
+        "proof": {
+          "pass_": true,
+          "volume_relative_error": 0.0,
+          "bounds_error_mm": 0.0,
+          "face_count": 3,
+          "edge_samples": 15,
+          "face_samples": 36,
+          "bidirectional_surface_distance_mm": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "spring_package_move_proofs": {
+      "hardware_compression_spring_1": {
+        "translation_table_mm": [
+          1.75,
+          0,
+          0
+        ],
+        "proof": {
+          "pass_": true,
+          "volume_relative_error": 2.5447837653564904e-16,
+          "bounds_error_mm": 0.0,
+          "face_count": 3,
+          "edge_samples": 15,
+          "face_samples": 36,
+          "bidirectional_surface_distance_mm": [
+            7.32410687763558e-15,
+            3.972054645195637e-15
+          ]
+        }
+      },
+      "hardware_compression_spring_2": {
+        "translation_table_mm": [
+          -1.75,
+          0,
+          0
+        ],
+        "proof": {
+          "pass_": true,
+          "volume_relative_error": 0.0,
+          "bounds_error_mm": 0.0,
+          "face_count": 3,
+          "edge_samples": 15,
+          "face_samples": 36,
+          "bidirectional_surface_distance_mm": [
+            5.617333549722722e-15,
+            3.2023728339893768e-15
+          ]
+        }
+      }
+    },
+    "spring_exception": "D4 pitch scaling; installed spring geometry is recomputed in G7"
+  },
+  "export_header_policy": {
+    "FILE_NAME_timestamp": "2026-11-29T00:00:00",
+    "meaning": "Fixed source-revision date for deterministic exports, not the wall-clock export time",
+    "geometry_bytes_modified": false
+  },
+  "source_files": {
+    "design/source/coupons/guide_pin/guide_pin_coupon.step": "d443c288c5d9eb2118833ed06ef4bd022c3bf5baa6e2fc52a557e940d2bfddd1",
+    "design/source/coupons/guide_pin/guide_pin_coupon.stl": "73aea2b6b02d315d837d06bbeb4f00af70fe41384b3ac9f6c7e2fb845ac07ebc",
+    "design/source/edit_table_up/base_aluminum.step": "765d8d510c473384a0f90d6d84307fbc30bb943f24a67263501868ef24d06517",
+    "design/source/edit_table_up/column_lower.step": "4449dd2ebb93c15ded79b99e6dee2c05213d2385dc49eaaea332a0dcacb129a2",
+    "design/source/edit_table_up/column_sleeve.step": "c88a444dfccb64b1adc35deb6e4d74ff6e6cf8426e76cf77a288e75eb2df8d7a",
+    "design/source/edit_table_up/cradle_hub.step": "729e15ff115bd5d880213932df8f9acb70d6d44618ce915631765acab4cd7723",
+    "design/source/edit_table_up/cradle_lower_jaw.step": "1c8d04b8ec3f00f1822508c212638eb4599b4a1c787ba6c2b7db20ef619860e1",
+    "design/source/edit_table_up/guide_rod_1.step": "2092a5369024e286ab2e0815cc9a7260a4d00694595e9a9914b1c56f1915b18a",
+    "design/source/edit_table_up/guide_rod_2.step": "55a237429ba0014b992b3d08a947ef8765a5a847a9e6009c9308eae5ea1847d6",
+    "design/source/edit_table_up/hardware_M6_height_bolt.step": "9355e3bb14c8a33a07f07bb795db7f72fbece2be79258d708afbbfdd66b650e7",
+    "design/source/edit_table_up/hardware_M6_locknut.step": "6a98a406c29f25b60920d5266339a4b30489e769c272e71b369a2bf3937b0f79",
+    "design/source/edit_table_up/hardware_M6_washer_-1.step": "00831d96b6d740ab10026a45303f3778cddbd16ab73ebdd434dd2a9d60878dcf",
+    "design/source/edit_table_up/hardware_M6_washer_1.step": "d4740d1fb0fc675246ca95decdeb8cdbb4c0d4840182e06f32a2f51a4f3b2a67",
+    "design/source/edit_table_up/hardware_M8_axis_bolt.step": "7869f3eab690e8ebee03a6afc6d817b9c8efef0464ea94fd6a1cca3e7c7eb478",
+    "design/source/edit_table_up/hardware_M8_hub_washer.step": "9d9ceafdf9fafcf3ce0f5b58b93b724416996e9f2725fe92d0052e25ed11e00d",
+    "design/source/edit_table_up/hardware_M8_sliding_sleeve.step": "11af918333d31e6ecb163c43f505bf203ea7aa4f95e236a50be786affe379dbc",
+    "design/source/edit_table_up/hardware_M8_star_knob_envelope.step": "28b6c733ea1bd4d5a4ccfac1bfcdc198471aaf250849ec6c5055a336af509d00",
+    "design/source/edit_table_up/hardware_M8_washer_1.step": "d2b402d29a1b212b376c86f0e02f489bd4794da0cb8f33ce54688c6b56938b7b",
+    "design/source/edit_table_up/hardware_M8_washer_2.step": "8d4ec49d2200a1f556f66604179f1e1183697ba28ef1aab18569145d27cd2e95",
+    "design/source/edit_table_up/hardware_back_lower_nut.step": "3bab5a2fc493e0fd3159e7e27d53a8fe610f3ab4cfce9b48240d1533eb9eabb2",
+    "design/source/edit_table_up/hardware_back_lower_screw.step": "b4d8a95563224fb5a459c0d09e0ba36c8f8fa47226df59daf068615a5cdb62a4",
+    "design/source/edit_table_up/hardware_back_upper_nut.step": "bea42e1b37887297276d791ad3d15449279ff917c944e768550cefa223d422e7",
+    "design/source/edit_table_up/hardware_back_upper_screw.step": "cc7e5be1e1dc6338f6d89563dee271787007a8822742266a4401597f6b288dfa",
+    "design/source/edit_table_up/hardware_base_M5_0.step": "12843aade2c35f5403813358319382cfa5d59c80acbe7c4d2865139f3b305004",
+    "design/source/edit_table_up/hardware_base_M5_1.step": "7c6ba2317df60f91969cb00e6cc65513bd01d1d79c6801588cb3ec0909c865c2",
+    "design/source/edit_table_up/hardware_base_M5_2.step": "a0d54b88d1960a963f96f0af8b26caea5bca1b7688011efb4db2d0e90eedd957",
+    "design/source/edit_table_up/hardware_base_M5_3.step": "b81bca6a0379c82c65a3a89554a29ec55b500bf1f5b04525ca4d7f50fe1f6bf0",
+    "design/source/edit_table_up/hardware_base_insert_0.step": "0d966279dd7869c89132e2bc17780839ed7c45de8f8a02aa84306982fb940bed",
+    "design/source/edit_table_up/hardware_base_insert_1.step": "f12168b15da7f0536fea314e9d7e47e880b352810f2cf97981fda63267926516",
+    "design/source/edit_table_up/hardware_base_insert_2.step": "89efe548473b35f0f67b78fb60a80412a0a80dcb2ecd7b51d37fc910c2eb4674",
+    "design/source/edit_table_up/hardware_base_insert_3.step": "4f4543fa788b72a7a722df7f60a0c0faecbd28ef89c4c2281eb8b10ea00d2b76",
+    "design/source/edit_table_up/hardware_base_insert_4.step": "e617291411f07b36d91d6d59e6fc1fc4883c33a576a939745ecdfd39397e0a78",
+    "design/source/edit_table_up/hardware_base_insert_5.step": "9032120e848bc4124f3d758f12023374e034257a7a1705f7d4aa79e2cc67948a",
+    "design/source/edit_table_up/hardware_base_insert_6.step": "8e5c4be6fc2053195f177bdf16906a2db6ee574a43127dbf2ca17014a4461914",
+    "design/source/edit_table_up/hardware_base_insert_7.step": "4f26053547bc06e9d6cd4ccdbb7869bbb9cb0eeb5e0daffcd42c9f02bcdf9751",
+    "design/source/edit_table_up/hardware_base_top_washer_0_0.step": "6434e3f33aad6a7a7816a59abdcdc4d893673da09d4289aeb322de1b8404e584",
+    "design/source/edit_table_up/hardware_base_top_washer_0_1.step": "6d1c852dcf947d5f01755a682aa74e2c731b2a100a5a311dbd25eb7df7237c32",
+    "design/source/edit_table_up/hardware_base_top_washer_0_2.step": "ed41ec30577654ceb2cc166684235eb8147342bfdfae9097e13fad34e035a0a2",
+    "design/source/edit_table_up/hardware_base_top_washer_1_0.step": "8c967f7d44c9013af6cc53bdd126a99f517c0156ee9b6dd1ed857be2e153ead3",
+    "design/source/edit_table_up/hardware_base_top_washer_1_1.step": "0c797c541a6d05c4082f232bc58178d2a018e968d93ec6080945733f1f4608ba",
+    "design/source/edit_table_up/hardware_base_top_washer_1_2.step": "2714797d217d5e0144edc15ec228c3bddd3bb7dd9b800f5b1b5084facbcdb503",
+    "design/source/edit_table_up/hardware_base_top_washer_2_0.step": "3e2141d144861c565ecf982f260a4ecaa81a71db9fe846f11185ef0e84f0e9a3",
+    "design/source/edit_table_up/hardware_base_top_washer_2_1.step": "8a708c628f858632223663fa1fb94ad035973bd3d4403ad9da1c615587b36a9f",
+    "design/source/edit_table_up/hardware_base_top_washer_2_2.step": "aed0c39a18975ee105b030cf3b4be95b8d2872255d23fd260ae8c98ca0a79d77",
+    "design/source/edit_table_up/hardware_base_top_washer_3_0.step": "8252fa79a22f231775bbab760cb259c0c0d146d7de5cc7ea39cbd24c3b3bbc40",
+    "design/source/edit_table_up/hardware_base_top_washer_3_1.step": "61ddedd61b1ff8ad910a25027c36b5788495201358bc2bc1592faf50e1215218",
+    "design/source/edit_table_up/hardware_base_top_washer_3_2.step": "c0d96dfc90b97ce3aabe8fb4a4fec2c87bb988faa741c8c2b230922c7c8d1e06",
+    "design/source/edit_table_up/hardware_compression_spring_1.step": "5d2e62e2e473336aec52a8b18579f9c045be7cf658819d472f523a5dc8e1812a",
+    "design/source/edit_table_up/hardware_compression_spring_2.step": "ba9c22aadf4785dcabe34f682126edd6b02a370bdb7e6662a0526258b2d59a00",
+    "design/source/edit_table_up/hardware_fixed_ring_M3_0.step": "48d8dfa603b58e22c00e272660716a414afe41a20ffb488f781a531fc2ab94ae",
+    "design/source/edit_table_up/hardware_fixed_ring_M3_120.step": "8dc5e3403b21d3114e9c0e3bf014f854127f8eb7992c8c66b3d522122635adfa",
+    "design/source/edit_table_up/hardware_fixed_ring_M3_240.step": "fd736d4de5464fa4616356c8b36ceb707eba933247d7a9a8a07451e7531c1759",
+    "design/source/edit_table_up/hardware_fixed_ring_nut_0.step": "57f54959fdc6d20eb61c797919b66d8bc4bbb1db029a5e8ff388c982f6c3eaed",
+    "design/source/edit_table_up/hardware_fixed_ring_nut_120.step": "78c0ffad8b1fa5bc9579a9663e2704f78bb6951158774790517f7a7afeb0f571",
+    "design/source/edit_table_up/hardware_fixed_ring_nut_240.step": "7ea283d1068c4956df954042c5f96713367256cc2d157405d7aa6ab1bd3b704d",
+    "design/source/edit_table_up/hardware_joint_nut_L.step": "0514e079e9a189d70f1fcdba4b5956b785bc122ff08b6846112770ddbbc7e062",
+    "design/source/edit_table_up/hardware_joint_nut_R.step": "85fcaa92e4ebe19d4f4094b97ae51b7b00f141ee60e0ab13788effa63c748319",
+    "design/source/edit_table_up/hardware_joint_screw_L.step": "cfa25f7d31cb365c97c08782e28dc4067a6e8ac0d9fb23e084b18563c9ffa168",
+    "design/source/edit_table_up/hardware_joint_screw_R.step": "96bdd95372d08ba649bccb13dcba2d954ee3aafb0e1847b432dd5c1551f989c7",
+    "design/source/edit_table_up/hardware_moving_ring_M3_180.step": "1c4132abac955f8d8078dcd12891fc148dd64f4bec14cab2c558543e0c48c831",
+    "design/source/edit_table_up/hardware_moving_ring_M3_300.step": "21ec934be350bebe361787ffcebc0e2a64d69f789a6ac4bf9945b4b268d6ef5e",
+    "design/source/edit_table_up/hardware_moving_ring_M3_60.step": "5f27eeecf87c272319c491705332ec78f1b1dbc63b505934b1854cb553255c1c",
+    "design/source/edit_table_up/hardware_moving_ring_nut_180.step": "24b353c0e0210ffbb6731dd1519618e5efd21c9198f9625d716626fad50e90f6",
+    "design/source/edit_table_up/hardware_moving_ring_nut_300.step": "b5113f902a51277829b6b9e82396da2706fad8a425b1f7ea6da8299425c2cfd7",
+    "design/source/edit_table_up/hardware_moving_ring_nut_60.step": "eb4735ed915e299d753fe10a92cbc9a636e90f5a588dba0cc80d93bef39acb9b",
+    "design/source/edit_table_up/hirth_fixed.step": "326ca506f7f9c701938d96aa4b786eb908ae5e94394d75cfbf4882f3cf64a0bb",
+    "design/source/edit_table_up/hirth_moving.step": "d7875f5e975c1c8519fcb1cfd9089b6b2728392d611891389ac92c4915a24dd7",
+    "design/source/edit_table_up/pad_contact_L.step": "f6f43b37893ca35e57a2fbb47450fdbfb0ea07ed8f0f132edca29f7db54ccfce",
+    "design/source/edit_table_up/pad_contact_R.step": "310fe755122726722fc7c84752ebdbbe241e9b674280ad0127b23d52556d8487",
+    "design/source/edit_table_up/pad_lower_jaw.step": "0b4f38ba782b31f5f91a07bfa59a609ce4c0ad5bc7df532e4a0291b28b4f2932",
+    "design/source/edit_table_up/pad_upper_jaw.step": "f94e1cf2d0ef2fc20c2590047bc991f7e7c558210c80c91620ac5d4c6637b0f5",
+    "design/source/edit_table_up/slider_contact_block_L.step": "62c0d94d3c39332b6b301185405ced82ccd17b78c0dc95ac2e196b31d6cb457f",
+    "design/source/edit_table_up/slider_contact_block_R.step": "72220131fb731ede25de4a5c5754aa38834ed3442cb028baf0713342cebb3ef8",
+    "design/source/edit_table_up/slider_upper_jaw.step": "148f78ef11d8ef3341b00214f46c21514e30610354e6b562b9e8ca76131840ac",
+    "design/source/manifest.json": "6610d846294c1c83a3073847a5acd6180b1f027f2085d8bb89823204135777f9",
+    "design/source/pad_templates_A4.svg": "10a8a0dfdcaa80440ed6e99393ae4a7fe9fae2d78a89468d101c3dd9d290dfd0",
+    "design/source/print/column_lower.step": "0ab8d8bf99543620b08d4f47932af9a71eb2f778d6b4411b002a535a89e6d3f0",
+    "design/source/print/column_lower.stl": "054cfc4f45560c1d757bce2cbe7ff18252aa1838acfe265bb5042e341b3282cf",
+    "design/source/print/column_sleeve.step": "39528b8cfbf37bd980a3f1536e4f992e34f1922af19a75d4fd0a10e1a714b564",
+    "design/source/print/column_sleeve.stl": "638fcd9d34216b4effc10d8c8744060ca5756b6fd0d382ebc1fb3cb37686f733",
+    "design/source/print/cradle_hub.step": "44427b02b3b1556acc88126c487a62c58fb755fc71e96a8c5f0c758025184b96",
+    "design/source/print/cradle_hub.stl": "729c242c0504538000fcde71af6c548caaadf4ad806233bb71c93b5024c44306",
+    "design/source/print/cradle_lower_jaw.step": "67d7189b613ef3b8a35931789616a7b652bdf55c4054fb2ecf260c92dd98ae8e",
+    "design/source/print/cradle_lower_jaw.stl": "182401db66d445cebe483d320040e9febf39a07b22db8a7569f01de21e1c1126",
+    "design/source/print/hirth_fixed.step": "13d7898272a56415f178dc7b8b3a03e557fa9dbe65942554001caee195133ebe",
+    "design/source/print/hirth_fixed.stl": "d77d6643e8805d24aed47f6a7793b0be9087058afa3a76c08789d1f87a816683",
+    "design/source/print/hirth_moving.step": "8d1945293d330973a809f0372c7dbbeb598a5774526e02179df86cec98a7b122",
+    "design/source/print/hirth_moving.stl": "bc510fa1b681a12749a30e90fb0d0d5c344015ebe8b1691d6409be03d4a1fa7f",
+    "design/source/print/slider_contact_block_L.step": "088f2801a20b4b994c0d9291be2805051ad24e65f06f1ed0390b4b8b933df803",
+    "design/source/print/slider_contact_block_L.stl": "de23f29e92c21d90e84c76a74958da2b244ec61e67e2d5707809c0946cb4a7fb",
+    "design/source/print/slider_contact_block_R.step": "baf798e5a84cf7d2fa1e5cbd66d09104aefc28b341480d971f1a4370f4e2ec38",
+    "design/source/print/slider_contact_block_R.stl": "de23f29e92c21d90e84c76a74958da2b244ec61e67e2d5707809c0946cb4a7fb",
+    "design/source/print/slider_upper_jaw.step": "457eda1c10d29a00b3ed07b16a3a4211f20f432a9cbf579a287e391fc3f17008",
+    "design/source/print/slider_upper_jaw.stl": "593d614ecdef5c11ad8b6c74a12a4df33b052d7cba61488f52874145cb86fbae",
+    "design/source/print_orientation.json": "8f94ffc785f50914af97c50d65229aad68227a0c6fc37ea0559f17c1b4ffef1b",
+    "design/source/reference/controller_table_up.step": "a60bb32abfa15347187ee2c03d2fa723fe272cbe8694646a693253d241ab6abc",
+    "design/source/reference/controller_table_up.stl": "a0dd218fe8a5969dc3f86a56f241e9ee9f8d6af27821caeb77b95968863a5745",
+    "design/source/revision_validation.json": "1125692465154d1466f4f371e6fc54b7697cfa02b2e7124e9f29ea329fac93a5"
+  }
+}

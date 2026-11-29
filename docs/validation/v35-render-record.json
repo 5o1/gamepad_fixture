@@ -1,0 +1,227 @@
+{
+  "table_from_pad_mm": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.7071067811865475,
+      -0.7071067811865476,
+      -52.271051094892634
+    ],
+    [
+      0.0,
+      0.7071067811865476,
+      0.7071067811865475,
+      221.827591538227
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "controller_width_mm": 153.0,
+  "blender": "4.5.9 LTS",
+  "engine": "CYCLES",
+  "device": "CPU",
+  "threads": 32,
+  "denoise": true,
+  "scene_sha256": "1ff81e02d4d41dc22e59f14b181d2119851e913c3c955628f74f3d2a0aaa210b",
+  "view_transform": "Standard",
+  "look": "None",
+  "exposure": 0.0,
+  "gamma": 1.0,
+  "controller_parts": 16,
+  "controller_materials_preserved": true,
+  "printed_part_colors": {
+    "column_lower": "#000000",
+    "column_sleeve": "#0A2989",
+    "cradle_lower_jaw": "#FF6A13",
+    "slider_upper_jaw": "#C12E1F",
+    "hirth_fixed": "#FEC600",
+    "hirth_moving": "#FEC600",
+    "cradle_hub": "#FFFFFF",
+    "slider_contact_block_L": "#0A2989",
+    "slider_contact_block_R": "#0A2989"
+  },
+  "palette_sha256": "0edb734e094d2d7b7de8bcd55c593ab2aab762bb4eeefdb7fc8fd1a8502bcba4",
+  "world": "Approved Boiler Room, strength1.0; no new light objects",
+  "composition_changes": "New fixture meshes, floor, presentation camera, base-only annotation discs and transparent film; controller materials/UV/maps untouched",
+  "base_annotations": {
+    "positions": 8,
+    "blue": "4 active column mounts; Y -14 / -46 mm",
+    "orange": "4 spare rear-shift positions; Y -78 / -110 mm",
+    "diameter_mm": 10,
+    "filled": true,
+    "opaque": true,
+    "height_above_plate_mm": 0.08,
+    "active_positions_mm": [
+      [
+        -35.0,
+        -14.0
+      ],
+      [
+        -35.0,
+        -46.0
+      ],
+      [
+        35.0,
+        -14.0
+      ],
+      [
+        35.0,
+        -46.0
+      ]
+    ],
+    "spare_positions_mm": [
+      [
+        -35.0,
+        -78.0
+      ],
+      [
+        -35.0,
+        -110.0
+      ],
+      [
+        35.0,
+        -78.0
+      ],
+      [
+        35.0,
+        -110.0
+      ]
+    ],
+    "note": "Illustrative annotations, not paint or manufactured geometry"
+  },
+  "round": 3,
+  "renders": [
+    {
+      "mode": "overview",
+      "eye": [
+        -0.47616681456565857,
+        -0.5670454502105713,
+        0.395234078168869
+      ],
+      "target": [
+        0.02709641307592392,
+        -0.0364309586584568,
+        0.11625123023986816
+      ],
+      "resolution": [
+        2000,
+        2000
+      ],
+      "samples": 64,
+      "projection_bounds": [
+        0.22149355709552765,
+        0.7559348344802856,
+        0.09944984316825867,
+        0.8537488579750061
+      ],
+      "render_seconds": 36.74630893103313
+    },
+    {
+      "mode": "mounted",
+      "eye": [
+        0.4588448405265808,
+        -0.5697293281555176,
+        0.4160858988761902
+      ],
+      "target": [
+        -0.021098267287015915,
+        -0.0417918898165226,
+        0.11745460331439972
+      ],
+      "resolution": [
+        2000,
+        2000
+      ],
+      "samples": 64,
+      "projection_bounds": [
+        0.24241411685943604,
+        0.7781036496162415,
+        0.09927011281251907,
+        0.8593499660491943
+      ],
+      "render_seconds": 47.181341954972595
+    }
+  ],
+  "pass_": true,
+  "gate": "G8",
+  "render_exit_code": 0,
+  "images": {
+    "overview": {
+      "raw_file": "build/v3.5.0/render/round3/overview.png",
+      "raw_sha256": "4245cb8ad5a0fd0d0f6bf6d526e67af7fb90c13df5a79cb2899f4a988ab0b4b9",
+      "composed_file": "build/v3.5.0/render/round3/composed/overview.png",
+      "composed_sha256": "56054807f2025ea12699132e2f27b59dcf2e0b319f64a92382e8c85bc17f3dfe",
+      "README_file": "docs/media/overview.png",
+      "README_sha256": "56054807f2025ea12699132e2f27b59dcf2e0b319f64a92382e8c85bc17f3dfe",
+      "composed_dimensions_px": [
+        2200,
+        2800
+      ]
+    },
+    "mounted": {
+      "raw_file": "build/v3.5.0/render/round3/mounted.png",
+      "raw_sha256": "98037cee7306bdf6da54362f3f3fd9cc5f8b74fceb5c3ad7c00877b488a2648a",
+      "composed_file": "build/v3.5.0/render/round3/composed/mounted.png",
+      "composed_sha256": "7eaa327df16971e4807634b91afbb296b6ea9e166ccaa1db783578e1be128216",
+      "README_file": "docs/media/mounted.png",
+      "README_sha256": "7eaa327df16971e4807634b91afbb296b6ea9e166ccaa1db783578e1be128216",
+      "composed_dimensions_px": [
+        2200,
+        2800
+      ]
+    }
+  },
+  "inspection": {
+    "overview": "Reinspected the overview composition: all ten legend swatches have thin dark outlines, including a visible white hub swatch; the legend says Cradle frame and the disclosure uses American colors. The orange frame, white hub, red slider, blue sleeve, black base and yellow discs retain the original raw render and framing. Hardware/contact blocks remain partly occluded; image appearance does not establish physical fit.",
+    "mounted": "Reinspected the mounted composition: the subtitle states Controller raised 1.65 mm along the guide (v3.5) and fits on the page. The legend has outlined swatches, Cradle frame and the American colors disclosure. The approved textured controller, hardware and fixture view are unchanged because the raw render is byte-identical; no Blender run or camera/material change occurred."
+  },
+  "base_unchanged": {
+    "file": "docs/media/base.png",
+    "sha256": "cd950a3d0fc26f9a7172bb15811a2de1ee4cfe6e9924bec0e129132d24baf178",
+    "byte_identical_to_baseline": true
+  },
+  "composition": {
+    "script": "scripts/compose_renders.py",
+    "palette": "config/colors.json",
+    "font": "DejaVu Sans",
+    "existing_venv_Pillow": "12.3.0",
+    "no_packages_installed": true,
+    "note": "System Pillow on the rendering host was too old; composition used the existing CAD environment without rerendering",
+    "input_hashes": {
+      "colors.json": "d4bb1da012a6b60d400c41aa654259364874ed27a37a6e9f3d4c26ba46a38661",
+      "compose_renders.py": "ca70ccf4e63e2c70df7c33598886d843d76e736a2dc8c6f313ad74cbbac7b216"
+    },
+    "ruling": "Ruling 1: composition only; raw renders unchanged; Blender not rerun",
+    "legend_swatch_outline": {
+      "color": "#304d58",
+      "width_px": 2
+    },
+    "mounted_subtitle": "10 mm aluminum base \u00b7 Controller raised 1.65 mm along the guide (v3.5)",
+    "frame_legend_label": "Cradle frame",
+    "disclosure": "Presentation colors; the reference build prints every part in black PLA Basic."
+  },
+  "source_revision": "v3.5",
+  "release": "v3.5.0",
+  "physical_test_executed": false,
+  "input_hashes": {
+    "payload.json": "1cca431fbac6c80fb8411dacaa1c302eacb010c3a57f437ca8157c7eee5ab267",
+    "meshes.npz": "6f917a933f4e4f7124280dbb22477ab0eb7f174b30fd97ac35f5be30fb7e790f",
+    "colors.json": "0edb734e094d2d7b7de8bcd55c593ab2aab762bb4eeefdb7fc8fd1a8502bcba4",
+    "render_scene.py": "b8f032d71453767b2c52803044df999f376a1ecf83e41ba5e1429e9b5dd1e3d8",
+    "compose_renders.py": "fa4b26523eba8f6b1e59b8c11027cbbde865b7decefb03802f5f49f69498f7b2"
+  },
+  "ruling1": {
+    "Blender_rerun": false,
+    "raw_render_hashes_unchanged": true,
+    "composed_images_reinspected": true
+  }
+}

@@ -16,7 +16,7 @@ from render_inputs import make as render_inputs
 def main():
     p=argparse.ArgumentParser()
     p.add_argument('--source',type=Path,default=ROOT/'design/source')
-    p.add_argument('--out',type=Path,default=ROOT/'build/alu10')
+    p.add_argument('--out',type=Path,default=ROOT/'build/v3.5.0')
     a=p.parse_args()
     make(a.source,a.out)
     paper(a.out)
@@ -26,6 +26,8 @@ def main():
     check(a.out)
     render_inputs(a.out,a.source)
     subprocess.run([sys.executable,str(ROOT/'scripts/bolt_strength.py'),'--out',str(a.out/'bolt_strength')],check=True)
+    from render_review import check as render_check
+    render_check(a.out)
     folder=package(a.out)
     print('Delivery:',folder)
 

@@ -12,9 +12,9 @@ def rgb(hex_color):
 def rgba(hex_color):
     return tuple(v/255 for v in rgb(hex_color))+(1.,)
 
-def part_color(palette,name,is_printed):
-    return palette['printed_parts'][name] if is_printed else palette['purchased_parts']
+def part_color(palette,name,is_printed,purpose="print"):
+    return dict(name=palette['printed_parts'][name]['name'], **palette['printed_parts'][name][purpose]) if is_printed else palette['purchased_parts']
 
 def print_filename(palette,name,suffix='.stl'):
-    color=palette['printed_parts'][name]
+    color=palette['printed_parts'][name]['print']
     return f"{name}_{palette['printing_material']}_{color['filename_color']}_{color['supplier_color_code']}{suffix}"

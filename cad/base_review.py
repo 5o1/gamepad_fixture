@@ -73,19 +73,19 @@ def review(out, source):
     checks = []
     for r in m['unchanged_sources']:
         n=r['part'];rel=f'design/source/edit_table_up/{n}.step'
-        before=git_bytes(root,baseline_ref,rel);after=(root/rel).read_bytes()
+        before=git_bytes(root,m['source_revision_baseline'],rel);after=(root/rel).read_bytes()
         tokens=prove_name_only(before,after)
         proof=prove_geometry(read_bytes(before),solid(out/'edit_table_up'/f'{n}.step'),n)
         require(after==(out/'edit_table_up'/f'{n}.step').read_bytes(),f'C2: build differs from English source: {n}')
         checks.append(dict(part=n,name_tokens_changed=len(tokens),all_non_name_bytes_identical=True,**proof))
-    require(len(checks)==34 and any(r['part']=='slider_upper_jaw' for r in checks),'C2: expected 34 retained sources including slider_upper_jaw')
+    require(len(checks)==51 and all(r['part']!='slider_upper_jaw' for r in checks),'C2: expected 51 retained v3.4 sources excluding revised slider')
     prints=[]
     for row in m['parts']:
-        if row['is_printed'] and row['name'] not in ('column_lower','column_sleeve'):
-            n=row['name']+'.stl';before=git_bytes(root,baseline_ref,'design/source/print/'+n)
+        if row['is_printed'] and row['name'] in ('column_lower','column_sleeve','hirth_fixed','hirth_moving'):
+            n=row['name']+'.stl';before=git_bytes(root,m['source_revision_baseline'],'design/source/print/'+n)
             require(before==(source/'print'/n).read_bytes()==(out/'print'/n).read_bytes(),f'C2: changed print STL {n}')
             prints.append(dict(file=n,sha256=hashlib.sha256(before).hexdigest(),byte_identical=True))
-    require(len(prints)==4,'C2: expected four unchanged print STLs plus the reoriented sleeve')
+    require(len(prints)==4,'C2: expected four unchanged v3.4 print STLs')
     sleeve_pose=check_sleeve_print_pose(source,root)
     base = solid(out/'edit_table_up/base_aluminum.step')
     require(np.max(abs(np.array(bounds(base))-np.array([[-120, -130, .75], [120, 0, 10.75]]))) <= 1e-6, 'C5: plate bounds differ')
@@ -128,7 +128,7 @@ def review(out, source):
     contact = seat_check(base, lower)
     for ext in ('.step', '.stl'):
         require((source/'reference'/('controller_table_up'+ext)).read_bytes() == (out/'reference'/('controller_table_up'+ext)).read_bytes(), 'C5: controller reference changed')
-    require(m['table_from_pad_mm'] == json.loads((source/'manifest.json').read_text())['v3_2_table_from_pad'], 'C5: controller transform changed')
+    require(m['table_from_pad_mm'] == json.loads((source/'manifest.json').read_text())['table_from_pad'], 'C5: controller transform changed')
     from base_plate import make_plate
     from part_names import export_named_step
     negative = out/'validation/negative_plate_9.step'
@@ -154,7 +154,7 @@ def review(out, source):
         C3=dict(pass_=True,prints=print_registrations,baseline_column_print=revision['derivation']['registered_source_print_transform'],sleeve_print_pose=sleeve_pose),
         C4=dict(pass_=True, pair_count=len(measured_pairs), max_penetration_mm3=max(r['volume_mm3'] for r in measured_pairs),
                 penetrating_intersections=collisions, bolt_stacks=stacks, all_pairs=measured_pairs),
-        C5=dict(pass_=True, **contact, upper_identity_pose=True, table_from_pad_mm=m['table_from_pad_mm']),
+        C5=dict(pass_=True, **contact, base_joint_pose_unchanged=True, table_from_pad_mm=m['table_from_pad_mm']),
         C6=dict(pass_=True, changed_condition='plate thickness 9 instead of 10; support unchanged', failing_message=negative_message),
         reproduced_source_facts=dict(column_lower_bounds_mm=bounds(original), flange_z_mm=[16.75, 24.75],
             flange_xy_mm=[90, 50], mounting_holes=[r for r in cylinders(original) if abs(r['radius_mm']-2.75) <= 1e-6],

@@ -1,1 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="0 0 210 297"><rect width="210" height="297" fill="white"/><polygon points="50.000,44.500 68.000,44.500 68.000,50.000 68.000,55.500 54.564,55.500 41.128,55.500 41.128,51.000 41.128,46.500 36.564,46.500 32.000,46.500 32.000,45.500 32.000,44.500 50.000,44.500" fill="none" stroke="black" stroke-width=".2"/><text x="25" y="32" font-size="3">pad_upper_jaw: 2mm stock</text><polygon points="156.000,39.000 156.000,50.000 156.000,61.000 130.000,61.000 104.000,61.000 104.000,50.000 104.000,39.000 130.000,39.000 156.000,39.000" fill="none" stroke="black" stroke-width=".2"/><text x="105" y="32" font-size="3">pad_lower_jaw: 2mm stock</text><polygon points="50.000,100.002 30.000,100.002 30.000,110.000 30.000,119.998 50.000,119.998 70.000,119.998 70.000,110.000 70.000,100.002 50.000,100.002" fill="none" stroke="black" stroke-width=".2"/><text x="25" y="92" font-size="3">pad_back: 2mm stock</text><path d="M20 170h100m-100 -2v4m100 -4v4" fill="none" stroke="black" stroke-width=".25"/><text x="20" y="180" font-size="4">100 mm / actual size 100%</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="0 0 210 297">
+<g fill="none" stroke="black" stroke-width="0.15">
+<rect x="20" y="30" width="56" height="36.47"/>
+<circle cx="48" cy="46.47" r="2"/>
+<rect x="100" y="30" width="40" height="20.47"/>
+<rect x="20" y="90" width="9.5" height="14"/>
+<rect x="60" y="90" width="9.5" height="14"/>
+<path d="M20 140h100m-100 -2v4m100 -4v4"/>
+</g><g font-family="sans-serif" font-size="3">
+<text x="20" y="15">v3.5 silicone cutting templates, 2.0 mm thick; print at 100%, no scaling</text>
+<text x="20" y="26">Lower sheet 56 x 36.47, hole diameter 4</text>
+<text x="100" y="26">Upper sheet 40 x 20.47</text>
+<text x="20" y="86">Block L</text><text x="60" y="86">Block R</text>
+<text x="20" y="148">100 mm scale check</text>
+<text x="20" y="160">Lower hole: 28 mm from left, 16.47 mm from edge at pad z=-14.47.</text>
+</g></svg>

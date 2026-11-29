@@ -58,15 +58,19 @@ def make(source, out):
     for ext in ('.step','.stl'):
         shutil.copyfile(source/'coupons/guide_pin'/('guide_pin_coupon'+ext),out/'reference'/('guide_pin_coupon'+ext))
         shutil.copyfile(source/'reference'/('controller_table_up'+ext),out/'reference'/('controller_table_up'+ext))
-    checks=[dict(part=Path(r['file']).stem,**r) for r in revision['final_name_only_geometry_proofs'] if '/edit_table_up/' in r['file']]
-    result=dict(design_revision='v3.4-alu10',units='mm',parts=rows,board=m['board'],
-        table_from_pad_mm=m['v3_2_table_from_pad'],upper_assembly_translation_mm=[0,0,0],
+    v35=json.loads((source/'revision_v35.json').read_text())
+    changed=set(v35['placements'])|{'pad_back'}
+    checks=[dict(part=r['name']) for r in rows if r['name'] not in changed]
+    result=dict(design_revision='v3.5',units='mm',parts=rows,board=m['board'],
+        table_from_pad_mm=m['table_from_pad'],upper_assembly_translation_mm=[0,0,0],
         pad=dict(nominal_thickness_mm=1,compressed_thickness_mm=.75,modeled_body=False),
-        print_count=6,purchased_count=len(rows)-6,solid_count=len(rows),unchanged_sources=checks,
-        status='Nominal CAD; no physical strength certification',source_revision_baseline=revision['baseline_git_commit'])
+        print_count=9,purchased_count=len(rows)-9,solid_count=len(rows),unchanged_sources=checks,
+        status='Nominal CAD; no physical strength certification',source_revision_baseline=v35['baseline_git_commit'])
     (out/'manifest.json').write_text(json.dumps(result,indent=2)+'\n')
     shutil.copyfile(source/'revision_validation.json',out/'validation/source_revision.json')
     shutil.copyfile(source/'print_orientation.json',out/'validation/print_orientation.json')
+    from review_v35 import review as review_v35
+    review_v35(out,source)
     from base_review import review
     review(out,source)
     print('Geometry copied from authoritative English sources:',len(rows),'solids',flush=True)

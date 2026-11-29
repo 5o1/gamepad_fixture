@@ -13,7 +13,7 @@ def check(out,palette_path=None,render_record=None):
     assert {r['part_id'] for r in rows}==expected
     color_groups={}
     for name in expected:
-        color=palette['printed_parts'][name]
+        color=palette['printed_parts'][name]['print']
         assert color['filename_color'] in palette['allowed_print_colors']
         color_groups.setdefault(color['hex'],set()).add(name)
     assert all(len(group)==1 or group==set(palette['same_color_parts']) for group in color_groups.values())
@@ -21,7 +21,7 @@ def check(out,palette_path=None,render_record=None):
         assert r['sRGB_HEX']==part_color(palette,r['part_id'],True)['hex']
         assert r['material']==palette['printing_material']
         assert r['STL_file']==print_filename(palette,r['part_id'])
-        assert r['supplier_color_code']==palette['printed_parts'][r['part_id']]['supplier_color_code']
+        assert r['supplier_color_code']==palette['printed_parts'][r['part_id']]['print']['supplier_color_code']
         assert (out/'print'/(r['part_id']+'.stl')).is_file()
     folder=out/'simulation_reference';tree=ET.parse(folder/'fixture.urdf').getroot()
     assert len(tree.findall('link'))==len(parts)+1 and len(tree.findall('joint'))==len(parts)
@@ -42,7 +42,7 @@ def check(out,palette_path=None,render_record=None):
         assert all(j.get('type')=='fixed' for j in r.findall('joint'))
     result=dict(pass_=True,printed_color_rows=len(rows),URDF_visuals=len(parts),all_color_values_match=True,all_meshes_load=True,all_world_bounds_match=True,inertial_or_collision_parameters_supplied=False)
     if render_record is not None:
-        render=json.loads(Path(render_record).read_text());assert render['printed_part_colors']=={n:c['hex'] for n,c in palette['printed_parts'].items()};result['render_colors_match']=True
+        render=json.loads(Path(render_record).read_text());assert render['printed_part_colors']=={n:c['presentation']['hex'] for n,c in palette['printed_parts'].items()};result['render_colors_match']=True
     (out/'validation/color_reference.json').write_text(json.dumps(result,indent=2)+'\n')
     print('Color reference checks:',result,flush=True)
     return result

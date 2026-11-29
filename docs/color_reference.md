@@ -1,13 +1,25 @@
-# One fixture palette
+# Print and presentation colors
 
-`config/colors.json` defines the PLA Basic material, official Bambu color names/numbers, and assignments for the six printed parts. The printing color CSV/PDF, visual URDF and rendering scripts consume the same palette. HEX/RGB values are sRGB display references; confirm actual PLA Basic supplier swatches before production. No printed part is green; only the two Hirth discs share a color.
+`config/colors.json` schema version 2 gives every printed part a `print` entry and a separate `presentation` entry. HEX/RGB values are sRGB references, not measured filament reflectance. The printing list, filenames, swatch PDF and visual URDF use `print`. Rendering inputs and composed legends use `presentation`.
 
-The current English delivery uses `01_printed/print_colors.csv` and `.pdf`. Production STL files are in mm. Delivery STL/STEP filenames contain the stable part ID, material, color and Bambu color number, for example `column_lower_PLA_Black_10101.stl`. Source filenames and CAD bytes retain their original IDs. The column sleeve is described as having **clevis lugs**; panels beside the inner column are **gusset plates**.
+Every one of the nine prints uses **Black Bambu Lab PLA Basic 10101**, #000000. Delivery filenames end in `_PLA_Black_10101.stl` or `.step`; source filenames retain stable IDs. The color swatch PDF has nine entries, one per part. Confirm the supplier's actual swatch before printing.
 
-`05_simulation_and_rendering/URDF/fixture.urdf` and `meshes/` form a fixed visual assembly with 60 part links, one root and 60 fixed joints. Meshes and translations are in meters; do not print these meshes. RGBA uses normalized sRGB from the palette. No collision geometry, inertias, masses or articulated adjustment behavior is supplied.
+| Part ID | Presentation color | HEX | PLA Basic reference number |
+| --- | --- | --- | --- |
+| column_lower | Black | #000000 | 10101 |
+| column_sleeve | Blue | #0A2989 | 10601 |
+| cradle_lower_jaw | Orange | #FF6A13 | 10300 |
+| cradle_hub | White | #FFFFFF | 10100 |
+| slider_upper_jaw | Red | #C12E1F | 10200 |
+| slider_contact_block_L | Blue | #0A2989 | 10601 |
+| slider_contact_block_R | Blue | #0A2989 | 10601 |
+| hirth_fixed | Sunflower Yellow | #FEC600 | 10402 |
+| hirth_moving | Sunflower Yellow | #FEC600 | 10402 |
 
-Purchased parts are gray in the overview and URDF. The mounted and base presentation views use the opaque aluminum material in `presentation_materials.aluminum`: color #bfc5cb, roughness0.32, metallic0.8, opacity1. This is a presentation default, not a production alloy, temper or finish specification. The approved controller PBR materials, UV maps and Boiler Room illumination remain authoritative. Lighting and color management can change visible colors; palette numbers govern.
+Each newly composed image states: “Presentation colors; the reference build prints every part in black PLA Basic.” The retained base image shows position annotations and is historical. Blue marks four active mounts; orange marks four spare rear-shift positions. The controller keeps the approved PBR materials, UV maps and Boiler Room lighting.
 
-The approved aluminum assembly PNGs retain the palette used before the PLA order. They are structural references, not current printing color swatches. New builds synchronize the print order, URDF and render-input palette; this material/color update did not run Blender or physically test PLA. Preserve historical rendering/strength records as history.
+The fixed visual URDF has 72 part links, one root and 72 fixed joints. Printed parts are black; purchased parts are neutral gray (#b7bdc4), including silicone and hardware. Meshes and translations use meters; manufacturing STL files use millimeters. No articulated adjustments, collisions, inertia or contact model is supplied.
 
-Color values come from the [official PLA Basic HEX table](https://store.bblcdn.com/s6/default/576cc0a390294c4a852b1e8a036dfe91/Bambu_PLA_Basic_Hex_Code.pdf); color names and numbers are cross-checked against [Bambu Studio's official color configuration](https://github.com/bambulab/BambuStudio/blob/master/resources/profiles/BBL/filament/filaments_color_codes.json). The order uses Black 10101, Blue 10601, Orange 10300, Red 10200 and Sunflower Yellow 10402. Color numbers do not select spool versus refill packaging.
+Presentation aluminum remains opaque #bfc5cb, roughness 0.32, metallic 0.8. This does not specify the production alloy, temper or finish. Numeric palette values govern; lighting and color management affect rendered pixels. Color numbers do not select spool versus refill packaging. Existing v3.4.0 downloads retain their historical palette and material descriptions.
+
+The existing palette references are the [Bambu PLA Basic HEX table](https://store.bblcdn.com/s6/default/576cc0a390294c4a852b1e8a036dfe91/Bambu_PLA_Basic_Hex_Code.pdf) and [Bambu Studio color configuration](https://github.com/bambulab/BambuStudio/blob/master/resources/profiles/BBL/filament/filaments_color_codes.json). This revision adopts the owner's specified values; it does not independently recheck supplier stock.

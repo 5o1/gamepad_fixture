@@ -18,7 +18,7 @@ from part_names import export_named_step
 class AluminumRevision(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.out=ROOT/'build/alu10'
+        cls.out=ROOT/'build/v3.5.0'
         if not (cls.out/'manifest.json').exists():raise RuntimeError('Run scripts/build.py before the exported-geometry tests')
         cls.m=json.loads((cls.out/'manifest.json').read_text())
         cls.base=solid(cls.out/'edit_table_up/base_aluminum.step')
@@ -55,21 +55,17 @@ class AluminumRevision(unittest.TestCase):
             insert=solid(self.out/'edit_table_up'/f'hardware_base_insert_{i}.step')
             np.testing.assert_allclose(np.array(bounds(insert))[:,2],[2.85,10.35],atol=1e-6,rtol=0)
 
-    def test_geometry_identity_including_owner_slider(self):
+    def test_retained_geometry_and_source_copies(self):
+        # v3.4's 34 upper bodies included the former slider. v3.5 retains
+        # 51 complete v3.4 bodies byte for byte and deliberately revises it.
+        import subprocess
         names=[r['part'] for r in self.m['unchanged_sources']]
-        self.assertEqual(len(names),34);self.assertIn('slider_upper_jaw',names)
-        from source_identity import geometry, check_sleeve_print_pose
-        for r in self.m['unchanged_sources']:
-            current=geometry(solid(self.out/'edit_table_up'/f"{r['part']}.step"));baseline=r['baseline']
-            self.assertEqual(current['solid_count'],baseline['solid_count'])
-            self.assertEqual(current['face_count'],baseline['face_count'])
-            self.assertLessEqual(abs(current['volume_mm3']-baseline['volume_mm3']),1e-6)
-            np.testing.assert_allclose(current['bounds_mm'],baseline['bounds_mm'],atol=1e-6,rtol=0)
-        revision=json.loads((ROOT/'design/source/revision_validation.json').read_text())
-        import hashlib
-        for row in revision['STL_checks']:
-            if row['file'].endswith(('/column_lower.stl','/column_sleeve.stl')):continue
-            self.assertEqual(hashlib.sha256((ROOT/row['file']).read_bytes()).hexdigest(),row['sha256'])
+        self.assertEqual(len(names),51);self.assertNotIn('slider_upper_jaw',names)
+        for n in names:
+            rel=f'design/source/edit_table_up/{n}.step'
+            before=subprocess.check_output(['git','show',self.m['source_revision_baseline']+':'+rel],cwd=ROOT)
+            self.assertEqual(before,(ROOT/rel).read_bytes())
+        from source_identity import check_sleeve_print_pose
         self.assertTrue(check_sleeve_print_pose(ROOT/'design/source',ROOT)['pass_'])
         for r in self.m['parts']:
             n=r['name']

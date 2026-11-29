@@ -1,48 +1,141 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "color_space": "sRGB",
   "printed_parts": {
     "column_lower": {
       "name": "Column base",
-      "color_name": "Black",
-      "hex": "#000000",
-      "filename_color": "Black",
-      "supplier_color_code": "10101"
+      "print": {
+        "color_name": "Black",
+        "hex": "#000000",
+        "filename_color": "Black",
+        "supplier_color_code": "10101"
+      },
+      "presentation": {
+        "color_name": "Black",
+        "hex": "#000000",
+        "filename_color": "Black",
+        "supplier_color_code": "10101"
+      }
     },
     "column_sleeve": {
       "name": "Sleeve and clevis lugs",
-      "color_name": "Blue",
-      "hex": "#0A2989",
-      "filename_color": "Blue",
-      "supplier_color_code": "10601"
+      "print": {
+        "color_name": "Black",
+        "hex": "#000000",
+        "filename_color": "Black",
+        "supplier_color_code": "10101"
+      },
+      "presentation": {
+        "color_name": "Blue",
+        "hex": "#0A2989",
+        "filename_color": "Blue",
+        "supplier_color_code": "10601"
+      }
     },
     "cradle_lower_jaw": {
-      "name": "Cradle",
-      "color_name": "Orange",
-      "hex": "#FF6A13",
-      "filename_color": "Orange",
-      "supplier_color_code": "10300"
+      "name": "Cradle frame",
+      "print": {
+        "color_name": "Black",
+        "hex": "#000000",
+        "filename_color": "Black",
+        "supplier_color_code": "10101"
+      },
+      "presentation": {
+        "color_name": "Orange",
+        "hex": "#FF6A13",
+        "filename_color": "Orange",
+        "supplier_color_code": "10300"
+      }
     },
     "slider_upper_jaw": {
       "name": "Upper jaw slider",
-      "color_name": "Red",
-      "hex": "#C12E1F",
-      "filename_color": "Red",
-      "supplier_color_code": "10200"
+      "print": {
+        "color_name": "Black",
+        "hex": "#000000",
+        "filename_color": "Black",
+        "supplier_color_code": "10101"
+      },
+      "presentation": {
+        "color_name": "Red",
+        "hex": "#C12E1F",
+        "filename_color": "Red",
+        "supplier_color_code": "10200"
+      }
     },
     "hirth_fixed": {
       "name": "Fixed Hirth disc",
-      "color_name": "Sunflower Yellow",
-      "hex": "#FEC600",
-      "filename_color": "Yellow",
-      "supplier_color_code": "10402"
+      "print": {
+        "color_name": "Black",
+        "hex": "#000000",
+        "filename_color": "Black",
+        "supplier_color_code": "10101"
+      },
+      "presentation": {
+        "color_name": "Sunflower Yellow",
+        "hex": "#FEC600",
+        "filename_color": "Yellow",
+        "supplier_color_code": "10402"
+      }
     },
     "hirth_moving": {
       "name": "Moving Hirth disc",
-      "color_name": "Sunflower Yellow",
-      "hex": "#FEC600",
-      "filename_color": "Yellow",
-      "supplier_color_code": "10402"
+      "print": {
+        "color_name": "Black",
+        "hex": "#000000",
+        "filename_color": "Black",
+        "supplier_color_code": "10101"
+      },
+      "presentation": {
+        "color_name": "Sunflower Yellow",
+        "hex": "#FEC600",
+        "filename_color": "Yellow",
+        "supplier_color_code": "10402"
+      }
+    },
+    "cradle_hub": {
+      "name": "Cradle hub (pivot disc)",
+      "print": {
+        "color_name": "Black",
+        "hex": "#000000",
+        "filename_color": "Black",
+        "supplier_color_code": "10101"
+      },
+      "presentation": {
+        "color_name": "White",
+        "hex": "#FFFFFF",
+        "filename_color": "White",
+        "supplier_color_code": "10100"
+      }
+    },
+    "slider_contact_block_L": {
+      "name": "Upper jaw contact block L",
+      "print": {
+        "color_name": "Black",
+        "hex": "#000000",
+        "filename_color": "Black",
+        "supplier_color_code": "10101"
+      },
+      "presentation": {
+        "color_name": "Blue",
+        "hex": "#0A2989",
+        "filename_color": "Blue",
+        "supplier_color_code": "10601"
+      }
+    },
+    "slider_contact_block_R": {
+      "name": "Upper jaw contact block R",
+      "print": {
+        "color_name": "Black",
+        "hex": "#000000",
+        "filename_color": "Black",
+        "supplier_color_code": "10101"
+      },
+      "presentation": {
+        "color_name": "Blue",
+        "hex": "#0A2989",
+        "filename_color": "Blue",
+        "supplier_color_code": "10601"
+      }
     }
   },
   "purchased_parts": {
@@ -60,8 +153,8 @@
       "description": "Column flange counterbores; illustrative highlight"
     }
   },
-  "manufacturing_note": "Bambu Lab PLA Basic official color names, color numbers and sRGB values. No green; only the two Hirth discs share yellow. Confirm the actual filament swatch before production.",
-  "rendering_note": "The printing order, generated URDF and render inputs share this palette. Existing assembly PNGs retain the previous approved palette and are structural references, not the current color order. Preserve the approved controller PBR materials.",
+  "manufacturing_note": "Every printed part uses Black Bambu Lab PLA Basic 10101 (#000000). Confirm the supplier swatch before production.",
+  "rendering_note": "Presentation colors; the reference build prints every part in black PLA Basic.",
   "presentation_materials": {
     "metal_hex": "#aab3bc",
     "aluminum": {
@@ -83,8 +176,15 @@
     "Red"
   ],
   "same_color_parts": [
+    "column_lower",
+    "column_sleeve",
+    "cradle_lower_jaw",
+    "slider_upper_jaw",
     "hirth_fixed",
-    "hirth_moving"
+    "hirth_moving",
+    "cradle_hub",
+    "slider_contact_block_L",
+    "slider_contact_block_R"
   ],
   "source_urls": [
     "https://store.bblcdn.com/s6/default/576cc0a390294c4a852b1e8a036dfe91/Bambu_PLA_Basic_Hex_Code.pdf",

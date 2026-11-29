@@ -1,4 +1,4 @@
-"""English manufacturing, purchasing and rendering delivery for v3.4-alu10."""
+"""English manufacturing, purchasing and rendering delivery for v3.5."""
 import csv
 import fnmatch
 import hashlib
@@ -11,7 +11,7 @@ from build123d import Location, import_step
 from part_names import export_named_step, label
 from palette import load_palette, print_filename
 
-RELEASE = 'v3.4.0'
+RELEASE = 'v3.5.0'
 PACKAGE_NAME = 'gamepad_fixture_'+RELEASE
 TEXT_SUFFIXES = {'.md','.txt','.csv','.json','.step','.stp','.dxf','.svg','.xml','.urdf','.py','.cmake'}
 CJK = re.compile(r'[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\u3040-\u30ff\uac00-\ud7af]')
@@ -72,7 +72,7 @@ def package(out):
         ('B03','Column mounting washers',12,'ISO 7089 M5, steel, ID5.3 / OD10 / thickness1','Three per bolt inside flange counterbores','hardware_base_top_washer_*'),
         ('B04','Wire thread inserts (JP: helisert)',8,'Tangless, free running, stainless; M5x0.8; 1.5D = 7.5 mm. Equivalents: Bollhoff HELICOIL Tangfree 5130 005 0075; Advanex TNM-M5-0.8X1.5D. Do not substitute 1.0D','All eight holes; install from top, recess 0.4; no tang removal required','hardware_base_insert_*'),
         ('B06','Steel guide rods',2,'ISO 2338 diameter6 h8 x100, unhardened; source example KILLICH 23381006100','Guide rods through cap, springs and slider','guide_rod_*'),
-        ('B07','Compression springs',2,'OD11 / wire1.1 / free length40; target k=2 N/mm; solid length<=13; supplier SKU unselected','Installed length30; target20 N each; supplier to confirm force/displacement','hardware_compression_spring_*'),
+        ('B07','Compression springs',2,'OD11 / wire1.1 / free length40; target k=2 N/mm; solid length<=13; supplier SKU unselected','Installed rest length28.35; upper end22.5; margin9.5 above specified solid height13; supplier to confirm force/displacement','hardware_compression_spring_*'),
         ('B08','Pivot bolt',1,'ISO 4017 M8x100 class8.8 fully threaded steel; AF13; head5.3','Through clevis lugs, Hirth discs and cradle','hardware_M8_axis_bolt'),
         ('B09','Large pivot washers',3,'ISO 7093 type M8; steel; ID8.4 / OD24 / thickness2','Bolt side, cradle hub and sleeve side','hardware_M8_washer_*;hardware_M8_hub_washer'),
         ('B10','Sliding steel sleeve',1,'Machined steel OD12 / ID8.4 / length22; flat deburred ends','Pivot right side; assembly X11..33; projects4','hardware_M8_sliding_sleeve'),
@@ -83,11 +83,20 @@ def package(out):
         ('B15','Fixed Hirth mounting bolts',3,'ISO 4762 M3x12 class8.8 steel socket head','Fixed disc to left clevis lug; 0/120/240 degrees','hardware_fixed_ring_M3_*'),
         ('B16','Moving Hirth mounting bolts',3,'ISO 4762 M3x20 class8.8 steel socket head','Moving disc to cradle; 60/180/300 degrees','hardware_moving_ring_M3_*'),
         ('B17','Hirth mounting nuts',6,'DIN 934 M3 historical ISO 4032 dimensions; AF5.5 / height2.4; steel','Three fixed and three moving disc hex pockets','hardware_fixed_ring_nut_*;hardware_moving_ring_nut_*'),
-        ('B18','Controller pad stock',1,'Self-adhesive silicone sheet thickness2; suggested minimum100x100; cut three pads','Back support and jaws; use full-size A4 template','pad_*'),
+        ('B18','Controller pad stock',1,'Self-adhesive silicone sheet thickness2; suggested minimum100x100; cut four pieces: 56x36.47 with diameter4 hole at x0,z2; 40x20.47; two9.5x14','Jaws and contact blocks; no back pad; use full-size A4 template','pad_*'),
         ('B19','Table clamps',2,'C clamps; opening>=50; suggested foot diameter>=20; supplier SKU unselected','Clamp plate to nominal25 thick tabletop, 10..20 from edge; not modeled',''),
         ('B20','Anti-slip base pad',1,'Compatible silicone/non-slip sheet 240x130x1 nominal; cut as needed','Compressed thickness0.75 nominal; not modeled; verify actual compression',''),
         ('O01','Optional guide-cap heat-set inserts',2,'M3; OD4.6 / length4; existing pilot4.1','Optional guide rod retention; not installed by default',''),
         ('O02','Optional flat-point set screws',2,'DIN 913 M3x6, flat-point socket','Use with O01 only; not installed by default',''),
+    ]
+    definitions += [
+        ('B21','Upper back stop screw',1,'ISO 4762 M3x10; longest fully seated upper stop; M3x12 hits slider','Front counterbore; no longer screw','hardware_back_upper_screw'),
+        ('B22','Upper back stop nut',1,'ISO 4032 M3, AF5.5 x2.4','Top-entry slot; NOT glued','hardware_back_upper_nut'),
+        ('B23','Lower back stop screw',1,'M3, reference length20; type and tip chosen by owner','Thread from below; bare reference envelope','hardware_back_lower_screw'),
+        ('B24','Lower back stop nut',1,'ISO 4032 M3, AF5.5 x2.4','Glue flats into floor pocket; keep threads clear','hardware_back_lower_nut'),
+        ('B25','Frame-hub joint screws',2,'ISO 4762 M3x10','L-joint; snug only','hardware_joint_screw_*'),
+        ('B26','Frame-hub joint nuts',2,'ISO 4032 M3, AF5.5 x2.4','Glue flats; glue L faces; cure before loading','hardware_joint_nut_*'),
+        ('B27','Joint adhesive',1,'Adhesive compatible with PLA and metal; select and test physically','Lower/joint nut flats and frame-hub L faces; threads clear',''),
     ]
     bom=[];covered=[]
     for ident,title,qty,spec,use,patterns in definitions:
@@ -105,7 +114,7 @@ def package(out):
             cp(out/'print'/(n+'.stl'),'01_printed/STL/'+print_filename(palette,n))
             cp(out/'print'/(n+'.step'),'01_printed/CAD/'+print_filename(palette,n,'.step'))
             orientation={'column_lower':'Registered option B orientation; bed Z0',
-                         'column_sleeve':'Side lying; diameter12.5 lug outer face on bed; pivot bores vertical; height58 mm'}.get(n,'Accepted source orientation, unchanged')
+                         'column_sleeve':'Side lying; diameter12.5 lug outer face on bed; pivot bores vertical; height58 mm'}.get(n,{'cradle_lower_jaw':'Lower-jaw bottom face on bed; guide bores vertical','cradle_hub':'Minus-X face on bed; pivot bore vertical','slider_upper_jaw':'Flat top on bed; channel opening upward','slider_contact_block_L':'9.5 x14 roof-contact face on bed; height3','slider_contact_block_R':'9.5 x14 roof-contact face on bed; height3'}.get(n,'Unchanged source orientation'))
             prints.append([n,r['display_name'],1,palette['printing_material'],print_filename(palette,n),orientation])
         else:
             cp(out/'edit_table_up'/(n+'.step'),'02_purchased/CAD/'+n+'.step')
@@ -124,34 +133,34 @@ def package(out):
     for f in (out/'validation').glob('*.json'):cp(f,'04_validation/'+f.name)
     cp(out/'bolt_strength/results.json','04_validation/steel_bolt_screening.json')
     cp(out/'manifest.json','manifest.json')
+    cp(repo/'design/source/revision_v35.json','04_validation/source_revision_v35.json')
     for source,target in [('color_reference','01_printed'),('simulation_reference','05_simulation_and_rendering/URDF'),('render_inputs','05_simulation_and_rendering/render_inputs')]:
         for f in (out/source).rglob('*'):
             if f.is_file():cp(f,target+'/'+f.relative_to(out/source).as_posix())
     for n in ('LICENSE','THIRD_PARTY_NOTICES.md'):
         for directory in ('','01_printed/','02_purchased/base_plate/'):
             cp(repo/n,directory+n)
-    write('README.md','''# Gamepad fixture v3.4-alu10
+    write('README.md',"""# Gamepad fixture v3.5.0
 
-1. Send `printing_STL_v3.4.0.zip` to the printing center: six PLA parts, one each, using Bambu Lab PLA Basic. STL units are mm. Filenames include the original part ID, material, color and official color number; see print colors and instructions.
-2. Send `aluminum_manufacturing_v3.4.0.zip` to the plate supplier: 10 mm aluminum plate, eight M5 wire thread insert positions, STEP/DXF, nine A3 drawings and machining instructions. Alloy, temper and finish are left to the buyer/supplier.
-3. Purchase items in `02_purchased/BOM.csv`. There are four M5x20 bolts, twelve top washers and eight tangless inserts. There are no base nuts or bottom washers.
-4. `03_assembly` contains the English-labeled assembly and grouped STEP files in the table-up frame. The controller is a CC BY 4.0 surface reference, not a printable solid.
-5. `05_simulation_and_rendering` contains the visual URDF and rendering inputs with the current PLA palette. The approved packed Blender scene must be supplied separately from the existing Release. No rendering was run for this material/color update; previous approved assembly PNGs use the previous palette.
+Nine Black Bambu Lab PLA Basic 10101 prints, 63 purchased CAD bodies, 72 assembly solids. STL units are millimeters. Use the supplied bed-zeroed print poses; filenames include material and print color. The controller is a CC BY 4.0 surface reference and is not a printable solid.
 
-Tabletop Z0; base underside Z0.75 and top Z10.75. A nominal 1 mm anti-slip pad is represented by a 0.75 mm compressed offset, without a CAD body. Option B extends the column flange downward by 6 mm; the accepted upper geometry and controller frame are unchanged. The owner-edited upper jaw slider geometry is retained. English source STEP files are copied directly into this package; there is one active set of part geometry.
+Send the printing bundle to the printing center and the aluminum manufacturing bundle to the plate supplier. The unchanged 240 x130 x10 aluminum plate uses eight M5 wire thread inserts. Alloy, temper and finish are left to the supplier. See the itemized BOM, silicone cutting templates and assembly instructions.
 
-All six critical geometry gates passed, including a failing 9 mm plate negative control. This is nominal CAD and steel bolt static screening, not physical strength, thread capacity, printability or machining certification. Changing the print material label to PLA does not validate PLA strength, creep or slicing settings. No approved M5 tightening torque is supplied. Historical records are not new validation.
-''')
-    write('01_printed/instructions.md','''# Printing instructions
+The visual URDF uses black print colors and neutral-gray purchased parts. Rendering inputs use separate presentation colors. Presentation colors; the reference build prints every part in black PLA Basic. Supply the unchanged approved Blender scene separately.
 
-Print six PLA parts, one each, using Bambu Lab PLA Basic at the provided STL scale (mm). Filenames include the original part ID, PLA, color and official color number; matching STEP filenames are in CAD. Use the supplied print poses. The column base has the geometrically registered source axes and bed origin: X0..90, Y0..50, Z0..76. Its M6 teardrop apex remains +Z. Counterbores open upward; floors are at print Z8. Confirm floor finish and tool access in the slicer. This is a geometric printability note, not a tested process.
+This revision has not been printed or physically tested. Nominal CAD validation is not strength, creep, glue, torque or manufacturing certification. Review the validation JSONs. No publication was performed.
+""")
+    write('01_printed/instructions.md',"""# Printing instructions
 
-The blue column_sleeve now lies on the outer flat face of the clevis lug containing the diameter12.5 bore. Both diameter12.5 and diameter8.6 pivot bores are vertical; the diameter12.5 lug occupies print Z0..8 and overall height is58 mm. This is a rigid printing-pose change only; assembly geometry is unchanged. Support the floating upper lug underside and horizontal sleeve cavity roof, including supports that start on the model where needed. Block supports inside the two pivot bores. Verify access through the side opening to remove cavity supports. These are support instructions, not a validated sliced toolpath.
+Print nine parts, one each, in Black Bambu Lab PLA Basic 10101. STL units are millimeters. Use print_list.csv, print_colors.csv and the swatch PDF. Source STEP and STL bodies are rigidly registered to assembly geometry and bed-zeroed. Source filenames retain stable IDs; delivery filenames include PLA_Black_10101.
 
-The other five parts retain their supplied poses, including the cradle side orientation. Keep Hirth teeth upward; the existing tooth-layer plan is 0.08-0.12 mm. The printing center selects actual slicing and removable supports for the sleeve upper lug/cavity roof, cradle cross holes/windows and overhangs, and below the slider R3 region. Remove supports without damaging guide holes, tooth faces or pad seats. Guide-pin coupon is separate from the six production parts.
+Frame: lower-jaw bottom face on the bed, with guide bores vertical. Hub: minus-X face on the bed, with pivot bore vertical. Slider: flat top on the bed, with channel opening upward. Blocks: 9.5 x14 roof-contact face on the bed, 3 mm tall. The column base, side-lying sleeve and two Hirth discs keep the v3.4 poses. Keep Hirth teeth upward; the existing tooth layer recommendation is 0.08-0.12 mm.
 
-Use print_colors.csv and print_colors.pdf; confirm actual PLA Basic supplier swatches. The column base is black, sleeve blue, cradle orange and upper jaw slider red; both Hirth discs use Sunflower Yellow. No printed part is green, and only the two discs share a color. Official color numbers are not complete spool/refill SKUs. Geometry files do not encode printing settings. No physical PLA printing or strength test was performed.
-''')
+Support the sleeve's floating lug and cavity roof, and check frame cross holes/windows and slider overhangs in the slicer. Leave guide and pivot bores clear. Package support-area/wall surveys are nominal geometry, not a validated sliced support plan. The printing center selects process settings. Sand the nominal-fit contact blocks for firm-push retention; loose blocks can drop out.
+
+No physical PLA printing, fit, strength, creep or drop test has been performed for v3.5. The guide-pin coupon is separate from the nine production parts. Presentation colors in images do not describe print filament.
+""")
+    cp(repo/'docs/assembly.md','02_purchased/cradle_slider_assembly.md')
     write('02_purchased/base_plate/machining_instructions.md','''# Aluminum plate machining and insert installation
 
 Make one 240 x 130 x 10 mm aluminum plate. Alloy, temper and finish are left to the buyer/supplier. The machining STEP has bounds X0..240, Y0..130, Z0..10; the assembly STEP is translated by (-120,-130,+0.75). Use the hole table and drawings. DXF circles are the 5.2 mm STI drill size; CAD cylinders are simplified 6.04 mm installed envelopes and are NOT the drilling instruction.
@@ -172,7 +181,7 @@ Nominal washer stack is Z18.75..21.75; head bearing Z21.75 and head top Z26.75; 
 
 Measure stock thickness, printed flange, counterbore floors, washer stack, bolt length and insert recess; verify full engagement and no underside protrusion. Inspect flange seating before tightening. There is no experimentally qualified M5 torque or preload; do not transfer all-metal torque tables to the printed flange. Steel bolt screening does not certify insert pullout, aluminum threads, PLA preload/creep, table clamps or overall joint capacity.
 
-Fit the nominal 1 mm anti-slip pad and verify its actual compression; the CAD offset is 0.75 mm. Use two table clamps as specified in the BOM. Upper parts, M6 teardrop height holes, controller pose and table-from-pad transform retain the accepted arrangement. Do not substitute new hole shapes.
+Fit the nominal 1 mm anti-slip pad and verify its actual compression; the CAD offset is 0.75 mm. Use two table clamps as specified in the BOM. The base and M6 teardrop height holes are unchanged. Follow cradle_slider_assembly.md for the revised upper assembly and controller pose. Do not substitute new hole shapes.
 
 Tools: 4 mm hex key (M5), 2.5 mm hex key (M3), two 10 mm wrenches (M6), 13 mm wrench/torque adapter (M8), calipers, STI tap and gauges, and the installation tool for the chosen tangless insert. The prior 1.2 N m M8 target is not an M5 base torque instruction.
 ''')

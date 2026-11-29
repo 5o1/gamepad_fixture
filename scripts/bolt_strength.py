@@ -10,10 +10,10 @@ from build123d import import_step
 ROOT=Path(__file__).resolve().parents[1]
 SRC=ROOT/'design/source'
 import argparse
-parser=argparse.ArgumentParser();parser.add_argument('--out',type=Path,default=ROOT/'build/alu10/bolt_strength');args=parser.parse_args()
+parser=argparse.ArgumentParser();parser.add_argument('--out',type=Path,default=ROOT/'build/v3.5.0/bolt_strength');args=parser.parse_args()
 OUT=args.out;OUT.mkdir(parents=True,exist_ok=True)
 m=json.loads((SRC/'manifest.json').read_text())
-T=np.asarray(m['v3_2_table_from_pad'])
+T=np.asarray(m['table_from_pad'])
 xy=[];hashes={}
 for i in range(4):
  p=SRC/'edit_table_up'/f'hardware_base_M5_{i}.step'
@@ -35,7 +35,7 @@ corners=np.array(list(itertools.product(*zip(*rbox))))
 At=14.2;Ashear=math.pi*4.0**2/4
 proof_N=8230.;ultimate_N=11350.;proof_MPa=proof_N/At
 cases=[]
-# Active joint plane is the extended flange bottom; upper load geometry is unchanged.
+# Active joint plane remains the extended flange bottom; the controller reference supplies the current load envelope.
 variants=[('aluminum_plate_10_option_B',10,'M5x20, three top washers, M5 wire thread inserts; joint capacity unqualified')]
 for name,t,note in variants:
  normal_coefficients=[]

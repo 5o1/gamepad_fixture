@@ -113,7 +113,7 @@ def make(out):
     a.text(205,210,'Table-up bounds: X -45..45, Y -55..-5',fontsize=10)
     for i,text in enumerate(['Flange Z10.75..24.75 (14 thick)', '4 x diameter 5.5 through',
         '4 x diameter 10.4 flat counterbore', 'Depth 6 from top Z24.75 to floor Z18.75',
-        'Axes (X,Y): (+/-35,-14), (+/-35,-46)', 'Upper geometry above Z24.75 unchanged',
+        'Axes (X,Y): (+/-35,-14), (+/-35,-46)', 'Column geometry above Z24.75 unchanged',
         'M6 teardrop height-lock holes unchanged']): a.text(205,198-i*11,text,fontsize=10)
     notes(a, ['Print frame: registered source translation (45,55,-16.75), then +6 Z bed re-zero; no rotation.',
               'Revised print bounds: X0..90, Y0..50, Z0..76. Teardrop apex remains +Z.',
