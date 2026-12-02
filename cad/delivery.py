@@ -9,9 +9,9 @@ import zipfile
 from pathlib import Path
 from build123d import Location, import_step
 from part_names import export_named_step, label
-from palette import load_palette, print_filename
+from palette import load_palette, print_filename, order_filename, runner_of, RUNNERS
 
-RELEASE = 'v3.5.0'
+RELEASE = 'v3.5.1'
 PACKAGE_NAME = 'gamepad_fixture_'+RELEASE
 TEXT_SUFFIXES = {'.md','.txt','.csv','.json','.step','.stp','.dxf','.svg','.xml','.urdf','.py','.cmake'}
 CJK = re.compile(r'[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\u3040-\u30ff\uac00-\ud7af]')
@@ -67,10 +67,9 @@ def package(out):
         with dst.open('w',encoding='utf-8-sig',newline='') as f:
             w=csv.writer(f);w.writerow(head);w.writerows(rows)
     definitions=[
-        ('B01','Aluminum base plate',1,'Custom GP-FIX-ALU10-B; 240x130x10; 8 M5x0.8 STI through; alloy, temper and finish left to buyer/supplier','Base; flat underside','base_aluminum'),
+        ('B01','Aluminum base plate',1,'Custom GP-FIX-ALU10-B; 240x130x10; 8 x M5x0.8 tapped through (tap drill 4.2), no thread inserts; not 1xxx pure aluminum, 6061-T6 recommended; matte black anodize (mask or chase threads, 6H after finishing)','Base; flat underside','base_aluminum'),
         ('B02','Column mounting bolts',4,'ISO 4762 M5x20 class 8.8, socket head, fully threaded','Front two mounting rows; no bottom nuts','hardware_base_M5_*'),
         ('B03','Column mounting washers',12,'ISO 7089 M5, steel, ID5.3 / OD10 / thickness1','Three per bolt inside flange counterbores','hardware_base_top_washer_*'),
-        ('B04','Wire thread inserts (JP: helisert)',8,'Tangless, free running, stainless; M5x0.8; 1.5D = 7.5 mm. Equivalents: Bollhoff HELICOIL Tangfree 5130 005 0075; Advanex TNM-M5-0.8X1.5D. Do not substitute 1.0D','All eight holes; install from top, recess 0.4; no tang removal required','hardware_base_insert_*'),
         ('B06','Steel guide rods',2,'ISO 2338 diameter6 h8 x100, unhardened; source example KILLICH 23381006100','Guide rods through cap, springs and slider','guide_rod_*'),
         ('B07','Compression springs',2,'OD11 / wire1.1 / free length40; target k=2 N/mm; solid length<=13; supplier SKU unselected','Installed rest length28.35; upper end22.5; margin9.5 above specified solid height13; supplier to confirm force/displacement','hardware_compression_spring_*'),
         ('B08','Pivot bolt',1,'ISO 4017 M8x100 class8.8 fully threaded steel; AF13; head5.3','Through clevis lugs, Hirth discs and cradle','hardware_M8_axis_bolt'),
@@ -111,14 +110,18 @@ def package(out):
     for r in m['parts']:
         n=r['name']
         if r['is_printed']:
-            cp(out/'print'/(n+'.stl'),'01_printed/STL/'+print_filename(palette,n))
+            if runner_of(n) is None:cp(out/'print'/(n+'.stl'),'01_printed/STL/'+print_filename(palette,n))
             cp(out/'print'/(n+'.step'),'01_printed/CAD/'+print_filename(palette,n,'.step'))
             orientation={'column_lower':'Registered option B orientation; bed Z0',
                          'column_sleeve':'Side lying; diameter12.5 lug outer face on bed; pivot bores vertical; height58 mm'}.get(n,{'cradle_lower_jaw':'Lower-jaw bottom face on bed; guide bores vertical','cradle_hub':'Minus-X face on bed; pivot bore vertical','slider_upper_jaw':'Flat top on bed; channel opening upward','slider_contact_block_L':'9.5 x14 roof-contact face on bed; height3','slider_contact_block_R':'9.5 x14 roof-contact face on bed; height3'}.get(n,'Unchanged source orientation'))
-            prints.append([n,r['display_name'],1,palette['printing_material'],print_filename(palette,n),orientation])
+            if runner_of(n):orientation='On the contact-block runner: '+orientation+'; break off and sand both end faces flat'
+            prints.append([n,r['display_name'],1,palette['printing_material'],order_filename(palette,n),orientation])
         else:
             cp(out/'edit_table_up'/(n+'.step'),'02_purchased/CAD/'+n+'.step')
     table('01_printed/print_list.csv',['part_ID','name','quantity','material','STL_file','orientation'],prints)
+    for name,parts in RUNNERS.items():
+        cp(out/'print_runner'/(name+'.stl'),'01_printed/STL/'+order_filename(palette,parts[0]))
+        cp(out/'print_runner'/(name+'.step'),'01_printed/CAD/'+order_filename(palette,parts[0],'.step'))
     board=import_step(out/'edit_table_up/base_aluminum.step').moved(Location((120,130,-.75)))
     board.label=label('base_aluminum')
     machining=stage/'02_purchased/base_plate/CAD/base_aluminum_10.step';machining.parent.mkdir(parents=True,exist_ok=True)
@@ -140,50 +143,52 @@ def package(out):
     for n in ('LICENSE','THIRD_PARTY_NOTICES.md'):
         for directory in ('','01_printed/','02_purchased/base_plate/'):
             cp(repo/n,directory+n)
-    write('README.md',"""# Gamepad fixture v3.5.0
+    write('README.md',"""# Gamepad fixture v3.5.1
 
-Nine Black Bambu Lab PLA Basic 10101 prints, 63 purchased CAD bodies, 72 assembly solids. STL units are millimeters. Use the supplied bed-zeroed print poses; filenames include material and print color. The controller is a CC BY 4.0 surface reference and is not a printable solid.
+Nine Black Bambu Lab PLA Basic 10101 prints in eight STL files (the two contact blocks share one runner), 55 purchased CAD bodies, 64 assembly solids. STL units are millimeters. Use the supplied bed-zeroed print poses; filenames include material and print color. The controller is a CC BY 4.0 surface reference and is not a printable solid.
 
-Send the printing bundle to the printing center and the aluminum manufacturing bundle to the plate supplier. The unchanged 240 x130 x10 aluminum plate uses eight M5 wire thread inserts. Alloy, temper and finish are left to the supplier. See the itemized BOM, silicone cutting templates and assembly instructions.
+Send the printing bundle to the printing center and the aluminum manufacturing bundle to the plate supplier. The 240 x130 x10 aluminum plate has eight M5x0.8 holes tapped directly, with no thread inserts. Do not use 1xxx pure aluminum; 6061-T6 is recommended. Finish: matte black anodize, with the threads masked or chased afterward. See the itemized BOM, silicone cutting templates and assembly instructions.
 
-The visual URDF uses black print colors and neutral-gray purchased parts. Rendering inputs use separate presentation colors. Presentation colors; the reference build prints every part in black PLA Basic. Supply the unchanged approved Blender scene separately.
+The visual URDF uses black print colors, a black anodized plate and neutral-gray other purchased parts. Rendering inputs use separate presentation colors. Presentation colors; the reference build prints every part in black PLA Basic. Supply the unchanged approved Blender scene separately.
 
-This revision has not been printed or physically tested. Nominal CAD validation is not strength, creep, glue, torque or manufacturing certification. Review the validation JSONs. No publication was performed.
+v3.5.1 fixes the aluminum plate: v3.5.0 modeled the eight bores at 6.04 mm, the installed insert envelope, which is not a machinable bore. On the supplier's advice the plate is now tapped M5x0.8 directly: the STEP, DXF and drawings give the 4.2 mm tap drill, the thread is not modeled, and the eight wire thread inserts are removed. The finish is matte black anodize. The two small contact blocks now print on one runner (break off at assembly). Do not machine from v3.5.0 plate files. All printed parts are unchanged.
+
+This revision has not been printed or physically tested. Nominal CAD validation is not strength, creep, glue, torque or manufacturing certification. Review the validation JSONs.
 """)
     write('01_printed/instructions.md',"""# Printing instructions
 
-Print nine parts, one each, in Black Bambu Lab PLA Basic 10101. STL units are millimeters. Use print_list.csv, print_colors.csv and the swatch PDF. Source STEP and STL bodies are rigidly registered to assembly geometry and bed-zeroed. Source filenames retain stable IDs; delivery filenames include PLA_Black_10101.
+Print the eight STL files in STL/, one each, in Black Bambu Lab PLA Basic 10101. They make nine parts: the two contact blocks (0.4 cm3 each, too small to order separately) share one Gunpla-style runner, a 31 x 24 x 3 frame with three 2 x 1 x 1 gates. Break the blocks off at assembly, trim the gate nubs and sand both 14 x 3 end faces of each block flat: the gates sit on these end faces, and with both blocks pushed right (Xbox setting) the right block's outer end rests on the channel end wall and the two inner ends touch each other. The gates never touch the friction-fit sides, the roof-contact face or the pad face. Their separate STEP files remain in CAD/. STL units are millimeters. Use print_list.csv, print_colors.csv and the swatch PDF. Source STEP and STL bodies are rigidly registered to assembly geometry and bed-zeroed. Source filenames retain stable IDs; delivery filenames include PLA_Black_10101.
 
-Frame: lower-jaw bottom face on the bed, with guide bores vertical. Hub: minus-X face on the bed, with pivot bore vertical. Slider: flat top on the bed, with channel opening upward. Blocks: 9.5 x14 roof-contact face on the bed, 3 mm tall. The column base, side-lying sleeve and two Hirth discs keep the v3.4 poses. Keep Hirth teeth upward; the existing tooth layer recommendation is 0.08-0.12 mm.
+Frame: lower-jaw bottom face on the bed, with guide bores vertical. Hub: minus-X face on the bed, with pivot bore vertical. Slider: flat top on the bed, with channel opening upward. Blocks (on the runner): 9.5 x14 roof-contact face on the bed, 3 mm tall. The column base, side-lying sleeve and two Hirth discs keep the v3.4 poses. Keep Hirth teeth upward; the existing tooth layer recommendation is 0.08-0.12 mm.
 
 Support the sleeve's floating lug and cavity roof, and check frame cross holes/windows and slider overhangs in the slicer. Leave guide and pivot bores clear. Package support-area/wall surveys are nominal geometry, not a validated sliced support plan. The printing center selects process settings. Sand the nominal-fit contact blocks for firm-push retention; loose blocks can drop out.
 
 No physical PLA printing, fit, strength, creep or drop test has been performed for v3.5. The guide-pin coupon is separate from the nine production parts. Presentation colors in images do not describe print filament.
 """)
     cp(repo/'docs/assembly.md','02_purchased/cradle_slider_assembly.md')
-    write('02_purchased/base_plate/machining_instructions.md','''# Aluminum plate machining and insert installation
+    write('02_purchased/base_plate/machining_instructions.md','''# Aluminum plate machining
 
-Make one 240 x 130 x 10 mm aluminum plate. Alloy, temper and finish are left to the buyer/supplier. The machining STEP has bounds X0..240, Y0..130, Z0..10; the assembly STEP is translated by (-120,-130,+0.75). Use the hole table and drawings. DXF circles are the 5.2 mm STI drill size; CAD cylinders are simplified 6.04 mm installed envelopes and are NOT the drilling instruction.
+Make one 240 x 130 x 10 mm aluminum plate. The threads are cut directly in the plate, so do not use 1xxx (pure) aluminum; 6061-T6 is recommended (5052 is acceptable). Temper is otherwise left to the supplier. The machining STEP has bounds X0..240, Y0..130, Z0..10; the assembly STEP is translated by (-120,-130,+0.75). Use the hole table and drawings. The STEP bores and DXF circles are the 4.2 mm M5 tap drill; the thread is not modeled.
 
-At all eight positions, drill diameter5.2 through and cut an M5x0.8 STI HELICOIL holding thread through using the system-specific tap. An ordinary M5 tap is not suitable. Install eight tangless, free-running stainless wire thread inserts (Japanese: helisert), M5x0.8, nominal length 7.5 mm (1.5D), from the top with 0.4 mm recess. Equivalent parts: Bollhoff HELICOIL Tangfree 5130 005 0075 or Advanex TNM-M5-0.8X1.5D. Do not substitute 1.0D (5 mm) inserts: the bolt engagement and the drawing stack assume 7.5 mm. If no part number is specified, some online services install 1.0D by default, so quote this note. This is 0.5 pitch within the catalog range 0.25-0.5 pitch. Tangless inserts need no tang removal. Gauge the STI and installed M5 threads with the supplier's appropriate tooling.
+At all eight positions, drill diameter 4.2 through and tap M5x0.8 (ISO metric coarse, 6H) through with a standard tap. No thread inserts are used. Deburr both ends of every hole; a small countersink chamfer is acceptable, but do not add counterbores or flat-bottom pockets. Gauge the M5 threads with the supplier's appropriate tooling. (v3.5.0 plate files showed 6.04 mm bores and specified STI threads with wire inserts: do not use them.)
 
-The 6.04 mm nominal envelope follows the catalog DHC minimum holding-thread outside diameter; free-state insert OD6.25..6.80 is not used. A ring envelope ID5.0 / OD6.04 represents each insert without threads. Confirm actual STI tolerances and installation process with the supplier. The underside is flat, without counterbores; no bottom washers or nuts. Deburr without adding flat-bottom pockets. Drawing tolerance targets require supplier confirmation.
+Finish: matte black anodize (bead blast, then Type II sulfuric black anodize) on all surfaces, after machining and deburring. Protect the threads: mask the eight M5 threads during anodizing, or chase them with an M5 tap afterward. The threads must gauge M5x0.8-6H after finishing. Reason: anodic coating grows on the thread flanks and narrows an M5 thread by roughly 0.01-0.03 mm, which can use up the whole 6H/6g clearance; hard oxide in the threads can also chip when the bolts are fitted. The coating thickness (about 0.01-0.025 mm) is otherwise inside the drawing tolerances.
 
-H01/H02/H05/H06 (assembly Y-14/-46) are active. H03/H04/H07/H08 are rear-shift spare, with inserts installed; shifting the column would change the controller Y frame.
+The M5x20 column bolts engage 9.0 mm of the plate thread and stop 1.0 mm above the underside. The underside is flat, without counterbores; no bottom washers or nuts. Drawing tolerance targets require supplier confirmation.
 
-Manufacturer source: [Bollhoff HELICOIL Tangfree, catalog 0150/19-V1-GB, pages 16 and 18-19](https://media.boellhoff.com/files/pdf1/helicoil-tangfree-en-0150.pdf). The catalog is cited, not redistributed.
+H01/H02/H05/H06 (assembly Y-14/-46) are active. H03/H04/H07/H08 are rear-shift spare positions, tapped the same way; shifting the column would change the controller Y frame.
 ''')
     write('02_purchased/assembly_instructions.md','''# Base joint assembly and inspection
 
 Use the revised column base only: flange bottom Z10.75, top Z24.75, four diameter10.4 counterbores depth6 ending at Z18.75. Place three ISO 7089 M5 washers (OD10, ID5.3, thickness1 each) in each counterbore. Fit four M5x20 ISO 4762 class8.8 bolts at the accepted front two rows, keeping the CAD index mapping.
 
-Nominal washer stack is Z18.75..21.75; head bearing Z21.75 and head top Z26.75; tip Z1.75. Inserts span Z2.85..10.35, so each bolt passes the full insert length by 1.10 mm and remains 1.0 mm above the plate underside. Heads project 2 mm above the flange and remain clear of the gusset plates by nominal geometry. No bottom hardware is installed.
+Nominal washer stack is Z18.75..21.75; head bearing Z21.75 and head top Z26.75; tip Z1.75. Each bolt engages 9.0 mm of the tapped M5 plate thread (Z1.75..10.75) and remains 1.0 mm above the plate underside. Heads project 2 mm above the flange and remain clear of the gusset plates by nominal geometry. No bottom hardware is installed.
 
-Measure stock thickness, printed flange, counterbore floors, washer stack, bolt length and insert recess; verify full engagement and no underside protrusion. Inspect flange seating before tightening. There is no experimentally qualified M5 torque or preload; do not transfer all-metal torque tables to the printed flange. Steel bolt screening does not certify insert pullout, aluminum threads, PLA preload/creep, table clamps or overall joint capacity.
+Measure stock thickness, printed flange, counterbore floors, washer stack and bolt length; verify full engagement and no underside protrusion. Inspect flange seating before tightening. There is no experimentally qualified M5 torque or preload; do not transfer all-metal torque tables to the printed flange. Steel bolt screening does not certify aluminum thread stripping, PLA preload/creep, table clamps or overall joint capacity.
 
 Fit the nominal 1 mm anti-slip pad and verify its actual compression; the CAD offset is 0.75 mm. Use two table clamps as specified in the BOM. The base and M6 teardrop height holes are unchanged. Follow cradle_slider_assembly.md for the revised upper assembly and controller pose. Do not substitute new hole shapes.
 
-Tools: 4 mm hex key (M5), 2.5 mm hex key (M3), two 10 mm wrenches (M6), 13 mm wrench/torque adapter (M8), calipers, STI tap and gauges, and the installation tool for the chosen tangless insert. The prior 1.2 N m M8 target is not an M5 base torque instruction.
+Tools: 4 mm hex key (M5), 2.5 mm hex key (M3), two 10 mm wrenches (M6), 13 mm wrench/torque adapter (M8), calipers and an M5 thread gauge. The prior 1.2 N m M8 target is not an M5 base torque instruction.
 ''')
     for archive_name,folder,exclude in [('printing_STL_'+RELEASE+'.zip','01_printed',True),('aluminum_manufacturing_'+RELEASE+'.zip','02_purchased/base_plate',False),('simulation_URDF_'+RELEASE+'.zip','05_simulation_and_rendering/URDF',False),('render_inputs_'+RELEASE+'.zip','05_simulation_and_rendering/render_inputs',False)]:
         archive(stage/folder,out/archive_name,exclude)

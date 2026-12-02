@@ -3,7 +3,7 @@ import csv,json,xml.etree.ElementTree as ET
 from pathlib import Path
 import numpy as np
 import trimesh
-from palette import load_palette,part_color,rgba,print_filename
+from palette import load_palette,part_color,rgba,order_filename
 
 def check(out,palette_path=None,render_record=None):
     out=Path(out);palette=load_palette() if palette_path is None else load_palette(palette_path)
@@ -20,7 +20,7 @@ def check(out,palette_path=None,render_record=None):
     for r in rows:
         assert r['sRGB_HEX']==part_color(palette,r['part_id'],True)['hex']
         assert r['material']==palette['printing_material']
-        assert r['STL_file']==print_filename(palette,r['part_id'])
+        assert r['STL_file']==order_filename(palette,r['part_id'])
         assert r['supplier_color_code']==palette['printed_parts'][r['part_id']]['print']['supplier_color_code']
         assert (out/'print'/(r['part_id']+'.stl')).is_file()
     folder=out/'simulation_reference';tree=ET.parse(folder/'fixture.urdf').getroot()

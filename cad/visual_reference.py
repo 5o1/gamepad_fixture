@@ -12,8 +12,10 @@ def make(out,palette_path=None):
     shutil.copyfile(Path(__file__).resolve().parents[1]/'LICENSE',folder/'LICENSE')
     robot=ET.Element('robot',name='gamepad_fixture_visual_reference');ET.SubElement(robot,'link',name='fixture_root')
     materials={name:'print_'+name for name in palette['printed_parts']};materials['purchased_parts']='purchased_gray'
+    finishes=palette.get('purchased_part_finishes',{})
+    for name in finishes:materials[name]='finish_'+name
     for name,key in materials.items():
-        c=palette['purchased_parts'] if name=='purchased_parts' else palette['printed_parts'][name]['print']
+        c=palette['purchased_parts'] if name=='purchased_parts' else finishes[name] if name in finishes else palette['printed_parts'][name]['print']
         material=ET.SubElement(robot,'material',name=key);ET.SubElement(material,'color',rgba=' '.join(f'{v:.17g}' for v in rgba(c['hex'])))
     measured=[]
     for row in manifest['parts']:
@@ -22,7 +24,7 @@ def make(out,palette_path=None):
         mesh=trimesh.load(temporary,force='mesh',process=False);mesh.vertices=(mesh.vertices-centre)*.001;mesh.export(meshes/(name+'.stl'));temporary.unlink()
         link=ET.SubElement(robot,'link',name=name);visual=ET.SubElement(link,'visual',name=name+'_visual');ET.SubElement(visual,'origin',xyz='0 0 0',rpy='0 0 0')
         geometry=ET.SubElement(visual,'geometry');ET.SubElement(geometry,'mesh',filename='meshes/'+name+'.stl',scale='1 1 1')
-        ET.SubElement(visual,'material',name=materials[name] if row['is_printed'] else materials['purchased_parts'])
+        ET.SubElement(visual,'material',name=materials[name] if row['is_printed'] or name in finishes else materials['purchased_parts'])
         joint=ET.SubElement(robot,'joint',name='fixed_'+name,type='fixed');ET.SubElement(joint,'parent',link='fixture_root');ET.SubElement(joint,'child',link=name);ET.SubElement(joint,'origin',xyz=' '.join(f'{v*.001:.12f}' for v in centre),rpy='0 0 0')
         actual=trimesh.load(meshes/(name+'.stl'),force='mesh',process=False);restored=actual.bounds*1000+centre
         error=float(np.max(abs(restored-np.array([lo,hi]))));assert error<=.05,(name,error)
@@ -33,7 +35,7 @@ def make(out,palette_path=None):
         mesh_node.set('filename','package://gamepad_fixture_description/'+mesh_node.get('filename'))
     ET.indent(ros);ET.ElementTree(ros).write(folder/'fixture_ros.urdf',encoding='utf-8',xml_declaration=True)
     (folder/'package.xml').write_text('''<?xml version="1.0"?>
-<package format="3"><name>gamepad_fixture_description</name><version>3.5.0</version>
+<package format="3"><name>gamepad_fixture_description</name><version>3.5.1</version>
 <description>Fixed visual/color reference of the gamepad fixture.</description>
 <maintainer email="assanekowww@gmail.com">5o1</maintainer><license>MIT</license>
 <buildtool_depend>ament_cmake</buildtool_depend><export><build_type>ament_cmake</build_type></export></package>

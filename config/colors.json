@@ -143,6 +143,15 @@
     "color_name": "Neutral gray",
     "hex": "#b7bdc4"
   },
+  "purchased_part_finishes": {
+    "base_aluminum": {
+      "name": "Aluminum base plate",
+      "color_name": "Black",
+      "hex": "#000000",
+      "finish": "Matte black anodize (bead blast + Type II black), owner decision 2026-12-02",
+      "note": "Physical finish, used by the visual URDF and color reference. Nominal black like the prints, not a measured color. Renders keep presentation_materials.aluminum."
+    }
+  },
   "hole_annotations": {
     "through": {
       "hex": "#258ec7",

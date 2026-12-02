@@ -1,6 +1,7 @@
 """Build the aluminum base and option B support without modifying source CAD."""
 import hashlib
 import json
+import math
 import shutil
 from pathlib import Path
 import numpy as np
@@ -10,6 +11,7 @@ from part_names import label, export_named_step, repair_step_names
 from column_lower_b import require
 from palette import load_palette
 
+# Historical (v3.4-alu10 .. v3.5.0) wire thread insert; kept so the historical scripts remain importable.
 INSERT = dict(manufacturer='Bollhoff', product='HELICOIL Tangfree Free Running',
     part_number='5130 005 0075', thread='M5x0.8 STI (HELICOIL holding thread)',
     length_mm=7.5, recess_mm=.4, installed_envelope_od_mm=6.04, id_mm=5.0,
@@ -18,11 +20,28 @@ INSERT = dict(manufacturer='Bollhoff', product='HELICOIL Tangfree Free Running',
     recess_basis='0.5 pitch selected from manufacturer 0.25..0.5 pitch range')
 
 
-def make_plate(thickness=10):
+# v3.5.1: the plate is tapped M5x0.8 directly; no wire thread inserts (owner, 2026-12-02, after the supplier's advice).
+THREAD = dict(thread='M5x0.8 ISO metric coarse, tapped through', tolerance_class='6H', tap_drill_mm=4.2, major_mm=5.0,
+    minor_min_mm=4.134, through=True, engagement_mm=9.0,
+    alloy_note='Threads are cut in the plate: do not use 1xxx pure aluminum; 6061-T6 recommended (5052 acceptable); temper otherwise left to the supplier',
+    basis='Nominal internal-thread stripping 80 mm2 at 8 mm engagement: about 13.9 kN in 6061-T6 vs M5 8.8 bolt break 11.35 kN')
+# v3.5.1: matte black anodize (owner, 2026-12-02). Coating is far inside the drawing tolerances; geometry is unchanged.
+FINISH = dict(finish='Matte black anodize: bead blast, then Type II (sulfuric) black anodize; all surfaces, after machining and deburring',
+    threads='Mask the eight M5 threads during anodizing, or chase them with an M5 tap afterward; threads must gauge M5x0.8-6H after finishing',
+    basis='ISO 965-1 M5x0.8: minimum 6H/6g pitch-diameter clearance 24 um (6g es). Coating growth t on 60 deg flanks shrinks the internal pitch diameter by about 4t; '
+          '10-15 um Type II with roughly 1/3-1/2 growth gives about 12-30 um, enough to consume the clearance; hard oxide in threads can also chip on assembly',
+    coating_thickness_note='About 0.01-0.025 mm; inside the +/-0.1 thickness and +/-0.2 outline targets',
+    visual_color='#000000 nominal black (config/colors.json purchased_part_finishes); not a measured color')
+BOLT_THREAD_OVERLAP_MM3 = math.pi*(2.5**2-2.1**2)*9.0   # modeled bolt r2.5 in the r2.1 tap-drill bore over Z1.75..10.75
+
+
+def make_plate(thickness=10, hole_d=THREAD['tap_drill_mm']):
+    """Plate with the eight bores at the M5 tap drill (v3.5.1); the thread is not modeled.
+    v3.4-alu10 to v3.5.0 used hole_d=6.04, the installed STI insert envelope, which is not a machinable bore."""
     plate = box(-120, 120, -130, 0, .75, .75+thickness)
     for x in (-35., 35.):
         for y in (-14., -46., -78., -110.):
-            plate -= cyl(3.02, thickness+.2, (x, y, .75+thickness/2))
+            plate -= cyl(hole_d/2, thickness+.2, (x, y, .75+thickness/2))
     return plate
 
 
@@ -60,6 +79,8 @@ def make(source, out):
         shutil.copyfile(source/'reference'/('controller_table_up'+ext),out/'reference'/('controller_table_up'+ext))
     v35=json.loads((source/'revision_v35.json').read_text())
     changed=set(v35['placements'])|{'pad_back'}
+    v351=source/'revision_v351.json'
+    if v351.exists():changed|=set(json.loads(v351.read_text())['changed_parts'])
     checks=[dict(part=r['name']) for r in rows if r['name'] not in changed]
     result=dict(design_revision='v3.5',units='mm',parts=rows,board=m['board'],
         table_from_pad_mm=m['table_from_pad'],upper_assembly_translation_mm=[0,0,0],
@@ -73,5 +94,7 @@ def make(source, out):
     review_v35(out,source)
     from base_review import review
     review(out,source)
+    from review_v351 import review as review_v351
+    review_v351(out,source)
     print('Geometry copied from authoritative English sources:',len(rows),'solids',flush=True)
     return result

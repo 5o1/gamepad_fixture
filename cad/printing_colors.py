@@ -1,7 +1,7 @@
 """Produce a printer-facing color order and swatch sheet from config/colors.json."""
 import csv,json
 from pathlib import Path
-from palette import load_palette,part_color,rgb,print_filename
+from palette import load_palette,part_color,rgb,order_filename
 
 def make(out,palette_path=None):
     out=Path(out);manifest=json.loads((out/'manifest.json').read_text());palette=load_palette() if palette_path is None else load_palette(palette_path)
@@ -11,7 +11,7 @@ def make(out,palette_path=None):
     for row in sorted(manifest['parts'],key=lambda r:order.index(r['name']) if r['is_printed'] else len(order)):
         if not row['is_printed']:continue
         c=part_color(palette,row['name'],True)
-        rows.append([row['name'],c['name'],print_filename(palette,row['name']),1,palette['printing_material'],c['color_name'],c['hex'],','.join(map(str,rgb(c['hex']))),c['supplier_color_code']])
+        rows.append([row['name'],c['name'],order_filename(palette,row['name']),1,palette['printing_material'],c['color_name'],c['hex'],','.join(map(str,rgb(c['hex']))),c['supplier_color_code']])
     head=['part_id','part_name','STL_file','quantity','material','color_name','sRGB_HEX','sRGB_RGB','supplier_color_code']
     with (folder/'print_colors.csv').open('w',encoding='utf-8-sig',newline='') as f:
         w=csv.writer(f);w.writerow(head);w.writerows(rows)

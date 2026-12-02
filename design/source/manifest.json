@@ -6,7 +6,7 @@
       "display_name": "Base plate (10 mm aluminum) [base_aluminum]",
       "is_printed": false,
       "material": "aluminum plate; alloy, temper and finish left to buyer/supplier",
-      "solid_volume_mm3": 309707.79346897604,
+      "solid_volume_mm3": 310891.6461118134,
       "bounds_mm": [
         [
           -120.0,
@@ -950,174 +950,6 @@
           39.25,
           -9.750000000000014,
           26.75
-        ]
-      ],
-      "valid_solid": true,
-      "solid_count": 1
-    },
-    {
-      "name": "hardware_base_insert_0",
-      "display_name": "Wire thread insert M5x0.8 1.5D tangless 0 [hardware_base_insert_0]",
-      "is_printed": false,
-      "material": "stainless steel wire thread insert",
-      "solid_volume_mm3": 67.63220664648107,
-      "bounds_mm": [
-        [
-          -38.02,
-          -17.02,
-          2.8499999999999996
-        ],
-        [
-          -31.98,
-          -10.98,
-          10.35
-        ]
-      ],
-      "valid_solid": true,
-      "solid_count": 1
-    },
-    {
-      "name": "hardware_base_insert_1",
-      "display_name": "Wire thread insert M5x0.8 1.5D tangless 1 [hardware_base_insert_1]",
-      "is_printed": false,
-      "material": "stainless steel wire thread insert",
-      "solid_volume_mm3": 67.63220664648107,
-      "bounds_mm": [
-        [
-          -38.02,
-          -49.02,
-          2.8499999999999996
-        ],
-        [
-          -31.98,
-          -42.98,
-          10.35
-        ]
-      ],
-      "valid_solid": true,
-      "solid_count": 1
-    },
-    {
-      "name": "hardware_base_insert_2",
-      "display_name": "Wire thread insert M5x0.8 1.5D tangless 2 [hardware_base_insert_2]",
-      "is_printed": false,
-      "material": "stainless steel wire thread insert",
-      "solid_volume_mm3": 67.63220664648095,
-      "bounds_mm": [
-        [
-          -38.02,
-          -81.02,
-          2.8499999999999996
-        ],
-        [
-          -31.98,
-          -74.98,
-          10.35
-        ]
-      ],
-      "valid_solid": true,
-      "solid_count": 1
-    },
-    {
-      "name": "hardware_base_insert_3",
-      "display_name": "Wire thread insert M5x0.8 1.5D tangless 3 [hardware_base_insert_3]",
-      "is_printed": false,
-      "material": "stainless steel wire thread insert",
-      "solid_volume_mm3": 67.63220664648095,
-      "bounds_mm": [
-        [
-          -38.02,
-          -113.02,
-          2.8499999999999996
-        ],
-        [
-          -31.98,
-          -106.98,
-          10.35
-        ]
-      ],
-      "valid_solid": true,
-      "solid_count": 1
-    },
-    {
-      "name": "hardware_base_insert_4",
-      "display_name": "Wire thread insert M5x0.8 1.5D tangless 4 [hardware_base_insert_4]",
-      "is_printed": false,
-      "material": "stainless steel wire thread insert",
-      "solid_volume_mm3": 67.63220664648107,
-      "bounds_mm": [
-        [
-          31.98,
-          -17.02,
-          2.8499999999999996
-        ],
-        [
-          38.02,
-          -10.98,
-          10.35
-        ]
-      ],
-      "valid_solid": true,
-      "solid_count": 1
-    },
-    {
-      "name": "hardware_base_insert_5",
-      "display_name": "Wire thread insert M5x0.8 1.5D tangless 5 [hardware_base_insert_5]",
-      "is_printed": false,
-      "material": "stainless steel wire thread insert",
-      "solid_volume_mm3": 67.63220664648107,
-      "bounds_mm": [
-        [
-          31.98,
-          -49.02,
-          2.8499999999999996
-        ],
-        [
-          38.02,
-          -42.98,
-          10.35
-        ]
-      ],
-      "valid_solid": true,
-      "solid_count": 1
-    },
-    {
-      "name": "hardware_base_insert_6",
-      "display_name": "Wire thread insert M5x0.8 1.5D tangless 6 [hardware_base_insert_6]",
-      "is_printed": false,
-      "material": "stainless steel wire thread insert",
-      "solid_volume_mm3": 67.63220664648095,
-      "bounds_mm": [
-        [
-          31.98,
-          -81.02,
-          2.8499999999999996
-        ],
-        [
-          38.02,
-          -74.98,
-          10.35
-        ]
-      ],
-      "valid_solid": true,
-      "solid_count": 1
-    },
-    {
-      "name": "hardware_base_insert_7",
-      "display_name": "Wire thread insert M5x0.8 1.5D tangless 7 [hardware_base_insert_7]",
-      "is_printed": false,
-      "material": "stainless steel wire thread insert",
-      "solid_volume_mm3": 67.63220664648095,
-      "bounds_mm": [
-        [
-          31.98,
-          -113.02,
-          2.8499999999999996
-        ],
-        [
-          38.02,
-          -106.98,
-          10.35
         ]
       ],
       "valid_solid": true,
@@ -2519,20 +2351,16 @@
       "base_bolt_length": 20,
       "base_bolt_standard": "ISO 4762 class 8.8",
       "base_top_washers_per_bolt": 3,
-      "base_wire_insert": {
-        "manufacturer": "Bollhoff",
-        "product": "HELICOIL Tangfree Free Running",
-        "part_number": "5130 005 0075",
-        "thread": "M5x0.8 STI (HELICOIL holding thread)",
-        "length_mm": 7.5,
-        "recess_mm": 0.4,
-        "installed_envelope_od_mm": 6.04,
-        "id_mm": 5.0,
-        "sti_drill_mm": 5.2,
-        "source": "https://media.boellhoff.com/files/pdf1/helicoil-tangfree-en-0150.pdf",
-        "source_pages": "16, 18-19",
-        "envelope_basis": "DHC minimum holding-thread outside diameter, used as nominal installed outer envelope; not free-state diameter 6.25..6.80",
-        "recess_basis": "0.5 pitch selected from manufacturer 0.25..0.5 pitch range"
+      "base_tapped_thread": {
+        "thread": "M5x0.8 ISO metric coarse, tapped through",
+        "tolerance_class": "6H",
+        "tap_drill_mm": 4.2,
+        "major_mm": 5.0,
+        "minor_min_mm": 4.134,
+        "through": true,
+        "engagement_mm": 9.0,
+        "alloy_note": "Threads are cut in the plate: do not use 1xxx pure aluminum; 6061-T6 recommended (5052 acceptable); temper otherwise left to the supplier",
+        "basis": "Nominal internal-thread stripping 80 mm2 at 8 mm engagement: about 13.9 kN in 6061-T6 vs M5 8.8 bolt break 11.35 kN"
       }
     },
     "printing": {
@@ -2655,7 +2483,7 @@
     "thickness": 10,
     "bottom_z": 0.75,
     "top_z": 10.75,
-    "hole_d": 6.04,
+    "hole_d": 4.2,
     "holes": [
       [
         -35.0,
@@ -2691,23 +2519,26 @@
       ]
     ],
     "bottom_counterbores": 0,
-    "insert": {
-      "manufacturer": "Bollhoff",
-      "product": "HELICOIL Tangfree Free Running",
-      "part_number": "5130 005 0075",
-      "thread": "M5x0.8 STI (HELICOIL holding thread)",
-      "length_mm": 7.5,
-      "recess_mm": 0.4,
-      "installed_envelope_od_mm": 6.04,
-      "id_mm": 5.0,
-      "sti_drill_mm": 5.2,
-      "source": "https://media.boellhoff.com/files/pdf1/helicoil-tangfree-en-0150.pdf",
-      "source_pages": "16, 18-19",
-      "envelope_basis": "DHC minimum holding-thread outside diameter, used as nominal installed outer envelope; not free-state diameter 6.25..6.80",
-      "recess_basis": "0.5 pitch selected from manufacturer 0.25..0.5 pitch range"
+    "thread": {
+      "thread": "M5x0.8 ISO metric coarse, tapped through",
+      "tolerance_class": "6H",
+      "tap_drill_mm": 4.2,
+      "major_mm": 5.0,
+      "minor_min_mm": 4.134,
+      "through": true,
+      "engagement_mm": 9.0,
+      "alloy_note": "Threads are cut in the plate: do not use 1xxx pure aluminum; 6061-T6 recommended (5052 acceptable); temper otherwise left to the supplier",
+      "basis": "Nominal internal-thread stripping 80 mm2 at 8 mm engagement: about 13.9 kN in 6061-T6 vs M5 8.8 bolt break 11.35 kN"
+    },
+    "finish": {
+      "finish": "Matte black anodize: bead blast, then Type II (sulfuric) black anodize; all surfaces, after machining and deburring",
+      "threads": "Mask the eight M5 threads during anodizing, or chase them with an M5 tap afterward; threads must gauge M5x0.8-6H after finishing",
+      "basis": "ISO 965-1 M5x0.8: minimum 6H/6g pitch-diameter clearance 24 um (6g es). Coating growth t on 60 deg flanks shrinks the internal pitch diameter by about 4t; 10-15 um Type II with roughly 1/3-1/2 growth gives about 12-30 um, enough to consume the clearance; hard oxide in threads can also chip on assembly",
+      "coating_thickness_note": "About 0.01-0.025 mm; inside the +/-0.1 thickness and +/-0.2 outline targets",
+      "visual_color": "#000000 nominal black (config/colors.json purchased_part_finishes); not a measured color"
     }
   },
-  "revision_note": "Owner-approved R10 cradle and R9 slider integration; not physically tested",
+  "revision_note": "Owner-approved R10 cradle and R9 slider integration; not physically tested; v3.5.1: plate tapped M5x0.8 through at the 4.2 drill, no wire thread inserts, matte black anodize (revision_v351.json)",
   "historical_v3_4_table_from_pad": [
     [
       1.0,
@@ -2760,5 +2591,209 @@
       1.0
     ]
   ],
-  "release": "v3.5.0"
+  "release": "v3.5.1",
+  "historical_v3_5_0": {
+    "note": "Wire thread inserts in 6.04 mm modeled bores; replaced in v3.5.1 by a directly tapped M5 plate",
+    "board_hole_d": 6.04,
+    "board_insert": {
+      "manufacturer": "Bollhoff",
+      "product": "HELICOIL Tangfree Free Running",
+      "part_number": "5130 005 0075",
+      "thread": "M5x0.8 STI (HELICOIL holding thread)",
+      "length_mm": 7.5,
+      "recess_mm": 0.4,
+      "installed_envelope_od_mm": 6.04,
+      "id_mm": 5.0,
+      "sti_drill_mm": 5.2,
+      "source": "https://media.boellhoff.com/files/pdf1/helicoil-tangfree-en-0150.pdf",
+      "source_pages": "16, 18-19",
+      "envelope_basis": "DHC minimum holding-thread outside diameter, used as nominal installed outer envelope; not free-state diameter 6.25..6.80",
+      "recess_basis": "0.5 pitch selected from manufacturer 0.25..0.5 pitch range"
+    },
+    "hardware_base_wire_insert": {
+      "manufacturer": "Bollhoff",
+      "product": "HELICOIL Tangfree Free Running",
+      "part_number": "5130 005 0075",
+      "thread": "M5x0.8 STI (HELICOIL holding thread)",
+      "length_mm": 7.5,
+      "recess_mm": 0.4,
+      "installed_envelope_od_mm": 6.04,
+      "id_mm": 5.0,
+      "sti_drill_mm": 5.2,
+      "source": "https://media.boellhoff.com/files/pdf1/helicoil-tangfree-en-0150.pdf",
+      "source_pages": "16, 18-19",
+      "envelope_basis": "DHC minimum holding-thread outside diameter, used as nominal installed outer envelope; not free-state diameter 6.25..6.80",
+      "recess_basis": "0.5 pitch selected from manufacturer 0.25..0.5 pitch range"
+    },
+    "insert_parts": [
+      {
+        "name": "hardware_base_insert_0",
+        "display_name": "Wire thread insert M5x0.8 1.5D tangless 0 [hardware_base_insert_0]",
+        "is_printed": false,
+        "material": "stainless steel wire thread insert",
+        "solid_volume_mm3": 67.63220664648107,
+        "bounds_mm": [
+          [
+            -38.02,
+            -17.02,
+            2.8499999999999996
+          ],
+          [
+            -31.98,
+            -10.98,
+            10.35
+          ]
+        ],
+        "valid_solid": true,
+        "solid_count": 1
+      },
+      {
+        "name": "hardware_base_insert_1",
+        "display_name": "Wire thread insert M5x0.8 1.5D tangless 1 [hardware_base_insert_1]",
+        "is_printed": false,
+        "material": "stainless steel wire thread insert",
+        "solid_volume_mm3": 67.63220664648107,
+        "bounds_mm": [
+          [
+            -38.02,
+            -49.02,
+            2.8499999999999996
+          ],
+          [
+            -31.98,
+            -42.98,
+            10.35
+          ]
+        ],
+        "valid_solid": true,
+        "solid_count": 1
+      },
+      {
+        "name": "hardware_base_insert_2",
+        "display_name": "Wire thread insert M5x0.8 1.5D tangless 2 [hardware_base_insert_2]",
+        "is_printed": false,
+        "material": "stainless steel wire thread insert",
+        "solid_volume_mm3": 67.63220664648095,
+        "bounds_mm": [
+          [
+            -38.02,
+            -81.02,
+            2.8499999999999996
+          ],
+          [
+            -31.98,
+            -74.98,
+            10.35
+          ]
+        ],
+        "valid_solid": true,
+        "solid_count": 1
+      },
+      {
+        "name": "hardware_base_insert_3",
+        "display_name": "Wire thread insert M5x0.8 1.5D tangless 3 [hardware_base_insert_3]",
+        "is_printed": false,
+        "material": "stainless steel wire thread insert",
+        "solid_volume_mm3": 67.63220664648095,
+        "bounds_mm": [
+          [
+            -38.02,
+            -113.02,
+            2.8499999999999996
+          ],
+          [
+            -31.98,
+            -106.98,
+            10.35
+          ]
+        ],
+        "valid_solid": true,
+        "solid_count": 1
+      },
+      {
+        "name": "hardware_base_insert_4",
+        "display_name": "Wire thread insert M5x0.8 1.5D tangless 4 [hardware_base_insert_4]",
+        "is_printed": false,
+        "material": "stainless steel wire thread insert",
+        "solid_volume_mm3": 67.63220664648107,
+        "bounds_mm": [
+          [
+            31.98,
+            -17.02,
+            2.8499999999999996
+          ],
+          [
+            38.02,
+            -10.98,
+            10.35
+          ]
+        ],
+        "valid_solid": true,
+        "solid_count": 1
+      },
+      {
+        "name": "hardware_base_insert_5",
+        "display_name": "Wire thread insert M5x0.8 1.5D tangless 5 [hardware_base_insert_5]",
+        "is_printed": false,
+        "material": "stainless steel wire thread insert",
+        "solid_volume_mm3": 67.63220664648107,
+        "bounds_mm": [
+          [
+            31.98,
+            -49.02,
+            2.8499999999999996
+          ],
+          [
+            38.02,
+            -42.98,
+            10.35
+          ]
+        ],
+        "valid_solid": true,
+        "solid_count": 1
+      },
+      {
+        "name": "hardware_base_insert_6",
+        "display_name": "Wire thread insert M5x0.8 1.5D tangless 6 [hardware_base_insert_6]",
+        "is_printed": false,
+        "material": "stainless steel wire thread insert",
+        "solid_volume_mm3": 67.63220664648095,
+        "bounds_mm": [
+          [
+            31.98,
+            -81.02,
+            2.8499999999999996
+          ],
+          [
+            38.02,
+            -74.98,
+            10.35
+          ]
+        ],
+        "valid_solid": true,
+        "solid_count": 1
+      },
+      {
+        "name": "hardware_base_insert_7",
+        "display_name": "Wire thread insert M5x0.8 1.5D tangless 7 [hardware_base_insert_7]",
+        "is_printed": false,
+        "material": "stainless steel wire thread insert",
+        "solid_volume_mm3": 67.63220664648095,
+        "bounds_mm": [
+          [
+            31.98,
+            -113.02,
+            2.8499999999999996
+          ],
+          [
+            38.02,
+            -106.98,
+            10.35
+          ]
+        ],
+        "valid_solid": true,
+        "solid_count": 1
+      }
+    ]
+  }
 }

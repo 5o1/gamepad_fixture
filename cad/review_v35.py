@@ -25,25 +25,37 @@ def review(out,source):
     try:
         m=json.loads((source/'manifest.json').read_text());rev=json.loads((source/'revision_v35.json').read_text())
         require(m.get('design_revision')=='v3.5','G1: source revision must be v3.5')
-        require(len(m['parts'])==72 and sum(r['is_printed'] for r in m['parts'])==9,'G1: expected 72 solids and nine prints')
+        v351=source/'revision_v351.json';removed=json.loads(v351.read_text())['removed_parts'] if v351.exists() else []
+        require(len(m['parts'])==72-len(removed) and sum(r['is_printed'] for r in m['parts'])==9,'G1: expected 72 solids (64 after the v3.5.1 insert removal) and nine prints')
         require(rev['baseline_git_commit']==BASELINE,'G1: wrong baseline')
         recorded=rev['G1']
         require(recorded['pass_'] and len(recorded['parts'])==19,'G1: missing recorded package fidelity')
         require(all(v['pass_'] for v in recorded['parts'].values()),'G1: recorded fidelity failed')
         require(len(recorded['spring_package_move_proofs'])==2,'G1: missing spring package-move proofs')
-        source_hashes={}
+        source_hashes={};superseded={}
+        # v3.5.1 supersedes the plate, the eight insert bodies and the manifest; each must chain from the v3.5 record.
+        if v351.exists():
+            superseded=json.loads(v351.read_text())['changed_files']
+            for relative,h in superseded.items():
+                require(rev['source_files'].get(relative)==h['before_sha256'],f'G1: v3.5.1 change does not chain to the v3.5 record: {relative}')
         for relative,expected_hash in rev['source_files'].items():
             path=source/Path(relative).relative_to('design/source')
+            if relative in superseded and superseded[relative]['after_sha256'] is None:
+                require(not path.exists(),f'G1: file removed in v3.5.1 still present: {relative}')
+                source_hashes[relative]='removed in v3.5.1';continue
             actual=sha(path)
+            if relative in superseded:expected_hash=superseded[relative]['after_sha256']
             require(actual==expected_hash,f'G1: source SHA-256 mismatch: {relative}')
             source_hashes[relative]=actual
         shapes={r['name']:shape(out/'edit_table_up'/f"{r['name']}.step") for r in m['parts']}
         for n in shapes:
             require((out/'edit_table_up'/f'{n}.step').read_bytes()==(source/'edit_table_up'/f'{n}.step').read_bytes(),f'build source mismatch: {n}')
-        result['gates'][active]=dict(recorded,status='recorded at source revision',source_files_SHA256_verified=source_hashes)
+        result['gates'][active]=dict(recorded,status='recorded at source revision',source_files_SHA256_verified=source_hashes,
+            superseded_by_v3_5_1=sorted(superseded))
         print('G1 recorded at source revision; source SHA-256 checks PASS',flush=True)
         active='G2';unchanged=[];unchanged_prints=[]
         changed=set(rev['placements'])|{'pad_back'}
+        if v351.exists():changed|=set(json.loads(v351.read_text())['changed_parts'])|set(removed)
         baseline_names=subprocess.check_output(['git','ls-tree','--name-only',BASELINE,'design/source/edit_table_up/'],cwd=root,text=True).splitlines()
         # ls-tree without -r returns a directory; recursively enumerate baseline STEP files.
         baseline_names=subprocess.check_output(['git','ls-tree','-r','--name-only',BASELINE,'design/source/edit_table_up'],cwd=root,text=True).splitlines()
@@ -52,7 +64,7 @@ def review(out,source):
             if n in changed:continue
             require(git_bytes(root,BASELINE,rel)==(root/rel).read_bytes()==(out/'edit_table_up'/Path(rel).name).read_bytes(),f'G2 changed retained source: {n}')
             unchanged.append(dict(part=n,sha256=sha(root/rel)))
-        require(len(unchanged)==51,'G2 expected 51 byte-identical retained source bodies')
+        require(len(unchanged)==42,'G2 expected 42 byte-identical retained source bodies (51 at v3.5.0 minus the plate revised and eight inserts removed in v3.5.1)')
         for n in RETAINED_PRINTS:
             for ext in ('.step','.stl'):
                 rel=f'design/source/print/{n}{ext}'
@@ -62,7 +74,7 @@ def review(out,source):
             rel=f'design/source/coupons/guide_pin/guide_pin_coupon{ext}'
             require(git_bytes(root,BASELINE,rel)==(root/rel).read_bytes(),'G2 coupon changed')
         require(not (source/'edit_table_up/pad_back.step').exists(),'G2 back pad still present')
-        result['gates'][active]=dict(pass_=True,retained_source_count=51,sources=unchanged,print_files=unchanged_prints)
+        result['gates'][active]=dict(pass_=True,retained_source_count=42,sources=unchanged,print_files=unchanged_prints)
         print('G2 PASS',flush=True)
         active='G3';oldm=json.loads(git_bytes(root,BASELINE,'design/source/manifest.json'));old=np.array(oldm['v3_2_table_from_pad']);new=np.array(m['table_from_pad']);shift=old[:3,1]*1.65
         expected=old.copy();expected[:3,3]+=shift
@@ -87,6 +99,9 @@ def review(out,source):
         for suffix in ('upper','lower'):
             allowed.append([f'hardware_back_{suffix}_screw',f'hardware_back_{suffix}_nut'])
         for side in ('L','R'):allowed.append([f'hardware_joint_screw_{side}',f'hardware_joint_nut_{side}'])
+        # v3.5.1: the M5 base bolts engage the directly tapped plate; each overlap must equal the declared thread annulus.
+        from base_plate import BOLT_THREAD_OVERLAP_MM3
+        tapped={frozenset(('base_aluminum',f'hardware_base_M5_{i}')) for i in range(4)} if v351.exists() else set()
         permitted={frozenset(p) for p in allowed}
         bbs={n:np.array(bounds(s)) for n,s in shapes.items()}
         for a,b in itertools.combinations(shapes,2):
@@ -101,6 +116,7 @@ def review(out,source):
                     v=sum(s.volume for s in c.solids());r.update(intersection_mm3=v,method='non-destructive exact common',common_valid=True)
                     if v>1e-3:
                         if frozenset((a,b)) in permitted:r['exception_source']='build/v35/cradle/REPORT.md: Every residual thread overlap; gate_C3_packing.json'
+                        elif frozenset((a,b)) in tapped and abs(v-BOLT_THREAD_OVERLAP_MM3)<=1e-3:r['exception_source']='design/source/revision_v351.json: M5 thread engagement in the tapped plate (r2.1..2.5 x 9.0)'
                         else:failures.append(r)
                     else:contacts.append([a,b])
             pairs.append(r)

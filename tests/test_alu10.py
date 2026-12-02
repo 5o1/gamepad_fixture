@@ -18,7 +18,7 @@ from part_names import export_named_step
 class AluminumRevision(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.out=ROOT/'build/v3.5.0'
+        cls.out=ROOT/'build/v3.5.1'
         if not (cls.out/'manifest.json').exists():raise RuntimeError('Run scripts/build.py before the exported-geometry tests')
         cls.m=json.loads((cls.out/'manifest.json').read_text())
         cls.base=solid(cls.out/'edit_table_up/base_aluminum.step')
@@ -32,7 +32,7 @@ class AluminumRevision(unittest.TestCase):
         holes=cylinders(self.base)
         self.assertEqual(len(holes),8)
         for h in holes:
-            self.assertAlmostEqual(h['radius_mm']*2,6.04,places=6)
+            self.assertAlmostEqual(h['radius_mm']*2,4.2,places=6)  # M5 tap drill (v3.5.1)
             np.testing.assert_allclose(np.array(h['bounds_mm'])[:,2],[.75,10.75],atol=1e-6,rtol=0)
 
     def test_counterbore_depth_diameter(self):
@@ -42,7 +42,7 @@ class AluminumRevision(unittest.TestCase):
         for h in holes:np.testing.assert_allclose(np.array(h['bounds_mm'])[:,2],[18.75,24.75],atol=1e-6,rtol=0)
         np.testing.assert_allclose(np.array(bounds(self.lower))[:,2],[10.75,86.75],atol=1e-6,rtol=0)
 
-    def test_bolt_insert_and_washer_z(self):
+    def test_bolt_thread_and_washer_z(self):
         for i in range(4):
             bolt=solid(self.out/'edit_table_up'/f'hardware_base_M5_{i}.step')
             np.testing.assert_allclose(np.array(bounds(bolt))[:,2],[1.75,26.75],atol=1e-6,rtol=0)
@@ -51,16 +51,23 @@ class AluminumRevision(unittest.TestCase):
             for j in range(3):
                 washer=solid(self.out/'edit_table_up'/f'hardware_base_top_washer_{i}_{j}.step')
                 np.testing.assert_allclose(np.array(bounds(washer))[:,2],[18.75+j,19.75+j],atol=1e-6,rtol=0)
-        for i in range(8):
-            insert=solid(self.out/'edit_table_up'/f'hardware_base_insert_{i}.step')
-            np.testing.assert_allclose(np.array(bounds(insert))[:,2],[2.85,10.35],atol=1e-6,rtol=0)
+        # v3.5.1: no wire thread inserts; each bolt engages 9.0 mm of the M5-tapped plate, and that overlap is exactly
+        # the declared r2.1..2.5 thread annulus (it fails for the v3.5.0 6.04 bores, which give no overlap at all).
+        from base_plate import BOLT_THREAD_OVERLAP_MM3
+        self.assertFalse(list((self.out/'edit_table_up').glob('hardware_base_insert_*.step')))
+        for i in range(4):
+            bolt=solid(self.out/'edit_table_up'/f'hardware_base_M5_{i}.step')
+            common=self.base&bolt
+            self.assertAlmostEqual(sum(s.volume for s in common.solids()),BOLT_THREAD_OVERLAP_MM3,places=3)
+            self.assertAlmostEqual(10.75-bounds(bolt)[0][2],9.0,places=6)
 
     def test_retained_geometry_and_source_copies(self):
         # v3.4's 34 upper bodies included the former slider. v3.5 retains
-        # 51 complete v3.4 bodies byte for byte and deliberately revises it.
+        # 51 complete v3.4 bodies byte for byte and deliberately revises it;
+        # v3.5.1 also revises the plate and removes the eight inserts, leaving 42.
         import subprocess
         names=[r['part'] for r in self.m['unchanged_sources']]
-        self.assertEqual(len(names),51);self.assertNotIn('slider_upper_jaw',names)
+        self.assertEqual(len(names),42);self.assertNotIn('slider_upper_jaw',names);self.assertNotIn('base_aluminum',names)
         for n in names:
             rel=f'design/source/edit_table_up/{n}.step'
             before=subprocess.check_output(['git','show',self.m['source_revision_baseline']+':'+rel],cwd=ROOT)

@@ -1,0 +1,658 @@
+{
+  "source_revision": "v3.5",
+  "release": "v3.5.1",
+  "baseline_git_commit": "b19b3e961e53da15c737bf873a4be3f02406dd6b",
+  "owner_request": [
+    {
+      "date": "2026-12-02",
+      "words": "发现一个错误：需要攻丝的孔，目前的图纸中的直径不是为了攻丝而打的孔的直径。这样会造成加工错误",
+      "rendering": "Error found: the holes that need tapping are not drawn at the tap-drill diameter, which will cause machining errors."
+    },
+    {
+      "date": "2026-12-02",
+      "words": "修复这个问题",
+      "rendering": "Fix this problem."
+    },
+    {
+      "date": "2026-12-02",
+      "words": "我提交报价单的时候客服跟我说，铝板攻丝后就不用螺套了",
+      "rendering": "When I submitted the quote, customer service told me that once the aluminum plate is tapped, the thread inserts are not needed."
+    },
+    {
+      "date": "2026-12-02",
+      "words": "动手",
+      "rendering": "Go ahead (tap the plate M5 directly and remove the inserts)."
+    },
+    {
+      "date": "2026-12-02",
+      "words": "我最后选择对铝板做黑色氧化哑光的表面处理",
+      "rendering": "In the end I chose a matte black anodized finish for the aluminum plate."
+    },
+    {
+      "date": "2026-12-02",
+      "words": "go",
+      "rendering": "Go (finish on the drawings, BOM and instructions; black plate in the visual URDF)."
+    }
+  ],
+  "change": {
+    "plate_bore_d_mm": [
+      6.04,
+      4.2
+    ],
+    "thread": {
+      "thread": "M5x0.8 ISO metric coarse, tapped through",
+      "tolerance_class": "6H",
+      "tap_drill_mm": 4.2,
+      "major_mm": 5.0,
+      "minor_min_mm": 4.134,
+      "through": true,
+      "engagement_mm": 9.0,
+      "alloy_note": "Threads are cut in the plate: do not use 1xxx pure aluminum; 6061-T6 recommended (5052 acceptable); temper otherwise left to the supplier",
+      "basis": "Nominal internal-thread stripping 80 mm2 at 8 mm engagement: about 13.9 kN in 6061-T6 vs M5 8.8 bolt break 11.35 kN"
+    },
+    "finish": {
+      "finish": "Matte black anodize: bead blast, then Type II (sulfuric) black anodize; all surfaces, after machining and deburring",
+      "threads": "Mask the eight M5 threads during anodizing, or chase them with an M5 tap afterward; threads must gauge M5x0.8-6H after finishing",
+      "basis": "ISO 965-1 M5x0.8: minimum 6H/6g pitch-diameter clearance 24 um (6g es). Coating growth t on 60 deg flanks shrinks the internal pitch diameter by about 4t; 10-15 um Type II with roughly 1/3-1/2 growth gives about 12-30 um, enough to consume the clearance; hard oxide in threads can also chip on assembly",
+      "coating_thickness_note": "About 0.01-0.025 mm; inside the +/-0.1 thickness and +/-0.2 outline targets",
+      "visual_color": "#000000 nominal black (config/colors.json purchased_part_finishes); not a measured color"
+    },
+    "inserts": "removed (8 bodies, BOM B04)",
+    "unchanged": "plate outline, thickness and hole positions; M5x20 bolts, washers, column and all other bodies",
+    "declared_overlap": "each M5 bolt overlaps the plate by the r2.1..2.5 x 9.0 thread engagement annulus, 52.024774 mm3"
+  },
+  "changed_parts": [
+    "base_aluminum"
+  ],
+  "removed_parts": [
+    "hardware_base_insert_0",
+    "hardware_base_insert_1",
+    "hardware_base_insert_2",
+    "hardware_base_insert_3",
+    "hardware_base_insert_4",
+    "hardware_base_insert_5",
+    "hardware_base_insert_6",
+    "hardware_base_insert_7"
+  ],
+  "changed_files": {
+    "design/source/edit_table_up/base_aluminum.step": {
+      "before_sha256": "765d8d510c473384a0f90d6d84307fbc30bb943f24a67263501868ef24d06517",
+      "after_sha256": "0573565bfe37b6f132ed7d5dca6c91e45f71f171f82a37e46fb7ea27fe6b97d0"
+    },
+    "design/source/edit_table_up/hardware_base_insert_0.step": {
+      "before_sha256": "0d966279dd7869c89132e2bc17780839ed7c45de8f8a02aa84306982fb940bed",
+      "after_sha256": null
+    },
+    "design/source/edit_table_up/hardware_base_insert_1.step": {
+      "before_sha256": "f12168b15da7f0536fea314e9d7e47e880b352810f2cf97981fda63267926516",
+      "after_sha256": null
+    },
+    "design/source/edit_table_up/hardware_base_insert_2.step": {
+      "before_sha256": "89efe548473b35f0f67b78fb60a80412a0a80dcb2ecd7b51d37fc910c2eb4674",
+      "after_sha256": null
+    },
+    "design/source/edit_table_up/hardware_base_insert_3.step": {
+      "before_sha256": "4f4543fa788b72a7a722df7f60a0c0faecbd28ef89c4c2281eb8b10ea00d2b76",
+      "after_sha256": null
+    },
+    "design/source/edit_table_up/hardware_base_insert_4.step": {
+      "before_sha256": "e617291411f07b36d91d6d59e6fc1fc4883c33a576a939745ecdfd39397e0a78",
+      "after_sha256": null
+    },
+    "design/source/edit_table_up/hardware_base_insert_5.step": {
+      "before_sha256": "9032120e848bc4124f3d758f12023374e034257a7a1705f7d4aa79e2cc67948a",
+      "after_sha256": null
+    },
+    "design/source/edit_table_up/hardware_base_insert_6.step": {
+      "before_sha256": "8e5c4be6fc2053195f177bdf16906a2db6ee574a43127dbf2ca17014a4461914",
+      "after_sha256": null
+    },
+    "design/source/edit_table_up/hardware_base_insert_7.step": {
+      "before_sha256": "4f26053547bc06e9d6cd4ccdbb7869bbb9cb0eeb5e0daffcd42c9f02bcdf9751",
+      "after_sha256": null
+    },
+    "design/source/manifest.json": {
+      "before_sha256": "6610d846294c1c83a3073847a5acd6180b1f027f2085d8bb89823204135777f9",
+      "after_sha256": "98ae31835855b732e1a975592296644b0abfcc3da342d8f53f0ab345b912cbbe"
+    }
+  },
+  "proofs": {
+    "base_aluminum": {
+      "old_volume_mm3": 309707.7934689758,
+      "new_volume_mm3": 310891.6461118134,
+      "removed_mm3": 0,
+      "added_mm3": 1183.8526428375665,
+      "analytic_added_mm3": 1183.852642837549,
+      "bounds_mm": [
+        [
+          -120.0,
+          -130.0,
+          0.75
+        ],
+        [
+          120.0,
+          0.0,
+          10.75
+        ]
+      ],
+      "bore_diameter_mm": 4.2,
+      "bores": 8
+    },
+    "bolt_thread_engagement": [
+      {
+        "bolt": "hardware_base_M5_0",
+        "xy_mm": [
+          -35.0,
+          -46.0
+        ],
+        "overlap_mm3": 52.024774343447454,
+        "analytic_mm3": 52.024774343446964,
+        "z_mm": [
+          1.75,
+          10.75
+        ]
+      },
+      {
+        "bolt": "hardware_base_M5_1",
+        "xy_mm": [
+          -35.0,
+          -14.0
+        ],
+        "overlap_mm3": 52.02477434344747,
+        "analytic_mm3": 52.024774343446964,
+        "z_mm": [
+          1.75,
+          10.75
+        ]
+      },
+      {
+        "bolt": "hardware_base_M5_2",
+        "xy_mm": [
+          35.0,
+          -46.0
+        ],
+        "overlap_mm3": 52.024774343447596,
+        "analytic_mm3": 52.024774343446964,
+        "z_mm": [
+          1.75,
+          10.75
+        ]
+      },
+      {
+        "bolt": "hardware_base_M5_3",
+        "xy_mm": [
+          35.0,
+          -14.0
+        ],
+        "overlap_mm3": 52.02477434344761,
+        "analytic_mm3": 52.024774343446964,
+        "z_mm": [
+          1.75,
+          10.75
+        ]
+      }
+    ]
+  },
+  "recorded_render": {
+    "record": "docs/validation/v35-render-record.json",
+    "meshes_npz_sha256": "6f917a933f4e4f7124280dbb22477ab0eb7f174b30fd97ac35f5be30fb7e790f",
+    "per_part_sha256": {
+      "base_aluminum": "aebb3b856ac211eb4255215890ea6bc9608ee22f7399c82d77200659a365332f",
+      "column_lower": "2742df7267b71f794317dc14690102398c5dc7db7bcc0fe37e98298631b6278c",
+      "column_sleeve": "80f9bf9f459c8d72e6efb5c88750f4b3c591e44140bc380d20a9b7e48a656412",
+      "cradle_hub": "4114c4484e0082dc3d1bb3d9d63c7088f30bee7bd31eac3d06257a03af000add",
+      "cradle_lower_jaw": "a35b9de413c0d95de97b12fb8ccd666214386318abcf6bc871e7be9862d09e62",
+      "guide_rod_1": "aea15fd58f9729289c42bfe7da2c73ac6ea3fda40e84cedf96481d364b8f81c0",
+      "guide_rod_2": "caf8699f64b8ed619cbec90258345fa06fa78d8b12b77114fb70ac36ecd22cc6",
+      "hardware_M6_height_bolt": "be0bfe1aab73515066b05ec613ac28dea9a4f3bb95d95581af7b1ac6583e1beb",
+      "hardware_M6_locknut": "ddefa6409dc73d8ed1e5da3bef377d4105e052adf690bfdb954b0590565a9850",
+      "hardware_M6_washer_-1": "544406f3333b8af54351da0e6862f33b66e80547913664044e3484111d26e420",
+      "hardware_M6_washer_1": "dbfd338624d634da67bcff797c936a12f9b6d29baf3603576dbc429838df023c",
+      "hardware_M8_axis_bolt": "c3bf2e944a9fd731d3a01179a9706c5cc87762e821037922ec36391182ad984f",
+      "hardware_M8_hub_washer": "5ed9f308cf1f60a154aad02af5957270f7780069c85894ccced04406a589d350",
+      "hardware_M8_sliding_sleeve": "74333cbd15a2bcee6f38b5e716f4e35ff8c128022f12440d374f0e20c58bfe78",
+      "hardware_M8_star_knob_envelope": "a18051d31cad16ff70121941e822771df9f561a12e3a7f16714dc4b7e93b99c9",
+      "hardware_M8_washer_1": "80b3a481ee31f62bf16469b783fe3fa4c85de6468f51a41e18615ba759efd891",
+      "hardware_M8_washer_2": "5fb7b320f99623c5f044598498c5a024d81a5d09896811a77b3a89edcb4d3ac8",
+      "hardware_back_lower_nut": "345dc93677a23d7ab70956766b72b956015d2718f4b9f65ed18cf574036865c0",
+      "hardware_back_lower_screw": "e15bace73db728868fc76d3d3c0f86c53c8fe25a36faa2926083473468d14a45",
+      "hardware_back_upper_nut": "5626d82c01ff754333919f7be3a7ebe5eb6c688057af17f7dfab3783f27f30c3",
+      "hardware_back_upper_screw": "ed03dd930f65a2ceaf9937bfc8cd970acbfcae97ac73f7027f5d0c8c4c9bd3a1",
+      "hardware_base_M5_0": "39dd3f68bb4be5abd71922825631232f7e6aaed2827edee72a2b082a27558b21",
+      "hardware_base_M5_1": "f4b09324b6dc086db9b7ddb54bc0ff1d33a61dd729bc571818ea852651a8ebee",
+      "hardware_base_M5_2": "3bebe5f407de4b7452d97ef8c900322827fffc52689588254edd4eddb3ed7a57",
+      "hardware_base_M5_3": "121c7f0130968730c55a74e8534ec1a3ccf776d747eb69e22aba337833b6c58f",
+      "hardware_base_insert_0": "a1e1ebc647157ffe9f48a3dd90ac33e74135e2d4f28dbda0dbdad59d828e421a",
+      "hardware_base_insert_1": "c5255ab6079656460db135f93e450da65907c2e48676947e8ebd4c28106b9331",
+      "hardware_base_insert_2": "302c61e71423ed90cf90ed25cf8cb5a010543b5958ff5946a281bb07d9b23161",
+      "hardware_base_insert_3": "a37fc9f832b47857e472017afda21172a37bdcd7707bcc8c9e8d9b36129d95f2",
+      "hardware_base_insert_4": "956f5c616d1d2dd5be48465321f4d80f61c86d8b122a3179977198f27645324f",
+      "hardware_base_insert_5": "0b897e281332678c2d900f8341d0eeaf4e7942ab99b235a3c2fcae62b0db4eca",
+      "hardware_base_insert_6": "7a9873ce3f1df2e7dcdd531706063149fb5f117686cf830d20f4ef6bce898ca5",
+      "hardware_base_insert_7": "ca9d4f738d87a88fece55613351dd9cc4d617970bb378acf70d3249279780f70",
+      "hardware_base_top_washer_0_0": "6e07f9aa57379af47ddf9a22f8a8734c7c89d9a3a961ae35df744f1f6300f2f5",
+      "hardware_base_top_washer_0_1": "8e41edcc4835117ea1c9bf77ce9138f62160ad8115c5d5c8c7f7dc0b24fc33f9",
+      "hardware_base_top_washer_0_2": "8e3c99766bf46e8314dca8dd69f52fa5a4e00d882760bb7168bca4ff7c43057a",
+      "hardware_base_top_washer_1_0": "9208db57a3f0bd5c5d1632cdf4f4cd2a84f3ab7c33dfd1721c5f48879fabff5d",
+      "hardware_base_top_washer_1_1": "fb0e00f905d195d7ebdd2cd5c6c2988d38f474f874cb1cd88266f4774db1a531",
+      "hardware_base_top_washer_1_2": "4008313eb26f5c9995534a1ad2996b036465c118aeff92a3152b73e11c548758",
+      "hardware_base_top_washer_2_0": "9eb6126562273e6095aaeb4337cc90a7af81e412236dbe3d83524911f36033c1",
+      "hardware_base_top_washer_2_1": "fd837a4de62b065a489bd20574e7bbbb46b6405a6e9d21ac688c2e10dfbc1a31",
+      "hardware_base_top_washer_2_2": "ea50c30627ced2f26ba62f6280ae8504da394f028446926227901d7291497326",
+      "hardware_base_top_washer_3_0": "eaf8460d011cf363756c94af14414ef26e19738c711ee4642e6e32f729561e0f",
+      "hardware_base_top_washer_3_1": "0f245f029b798ba91c718f8b1e661411324a97484c9716119866600d22015d91",
+      "hardware_base_top_washer_3_2": "fa7c6b3b862ae5872cd1411d2c58181b56fa05ccbd8f24ab705a305a399ce1db",
+      "hardware_compression_spring_1": "30d858ebfc1971bd5f6d4a56fc9d8efd164990fa27643f75da0441d87e96223e",
+      "hardware_compression_spring_2": "d85f789874e555f43c806835202c4cd54c08cbedaaa708eb73b751c701efbf5c",
+      "hardware_fixed_ring_M3_0": "50dca6f63175551f9ec84b9b78351cee3a586f08b995c7c66f2e2c8b4b58451f",
+      "hardware_fixed_ring_M3_120": "2267f89e7ed2efb187a436720cae7f09d6e9baa2a1e949fa5769167e436be5c6",
+      "hardware_fixed_ring_M3_240": "035dba01867020f2a20bd794d8133551a5c553ef7c040c6cc8126c14304b2ee8",
+      "hardware_fixed_ring_nut_0": "90a56dc10100ac38f717407145122ef094bda9545433d482e1d2aa4e55cdeb5d",
+      "hardware_fixed_ring_nut_120": "6ca391641a00437b3759d5d220eb756020d7b983cb94bccb76e543045df10f3d",
+      "hardware_fixed_ring_nut_240": "3e9203445463b6c5c03c26fe6298c3c3d184a87d3d0ede73c3b617fca7a2f962",
+      "hardware_joint_nut_L": "c97b7d57f0b20317eca6def00d89e4139262f5faa9aaddb4ddc2c85a9b7ea0be",
+      "hardware_joint_nut_R": "6759c740b6d1edb168050685b4a774ce3fd25f39f1e2e5f63965095ae37dfc16",
+      "hardware_joint_screw_L": "db35342dd7d11a14664d2a82d4e61550c0f168ca6e8b66d2bf614024ac9addde",
+      "hardware_joint_screw_R": "2025f9cb86ab7bb5425066df84d666c3e5167fa27d0af8658e53d64740f63e8a",
+      "hardware_moving_ring_M3_180": "504bcf1068e33c9c6dc557b4be4706b87cee17988edbe4540770ff6070339236",
+      "hardware_moving_ring_M3_300": "23184322c1b77723ab3d604259f7618791e95212b289ba666138d32f912db999",
+      "hardware_moving_ring_M3_60": "a37d8d52b340b4f212fec6f2713647b0d4142b79cc7c10699befa739a9a344bc",
+      "hardware_moving_ring_nut_180": "ec0789a57c5767e01333fd88032c42c033daecd831c736c7758131b835e0bc38",
+      "hardware_moving_ring_nut_300": "43641061234d1eb19acb74dba73015e82146791915a786143a46f9d35297d606",
+      "hardware_moving_ring_nut_60": "89a6e92fbcffb8fe1d51e9df387b34d6140990c1b5f957945724b52bd45fe676",
+      "hirth_fixed": "dca9358adbed45dc4bd1cfd0e81ef31b8265dc089825093554c7b58135734cf3",
+      "hirth_moving": "8c565e2ae17e74590f3e938c87f1b07b203c28840b0b8048d5f5a11c8c05e539",
+      "pad_contact_L": "0c75330f821176c9f19158f2196dfe1935265feb65b0fd6f22c01d442a9e1036",
+      "pad_contact_R": "d49c18e05b56c832e1efea922f137d9ce6122123bbfc81ed32177455c9c9c174",
+      "pad_lower_jaw": "964acaa5f8a1a265ce85adfd6caac58462a2bdea1fb636eae7d8f040d0183f98",
+      "pad_upper_jaw": "08f93ca05d47867161566ae5a88de9d52fdfea2eabb9ec682e2a14514f494677",
+      "slider_contact_block_L": "816d3304ee7518c4b36aa349effffdd1de08fb1d3454cda4afe6194da852d0b8",
+      "slider_contact_block_R": "d2e50c9d3147f960793b255a9778f662229bba49420d5f7359f66004f7ff18da",
+      "slider_upper_jaw": "d2e54e8bff8c8a6389df2e1dbfdd2c91a33d78e2635ee13aafb7f78a0add3680"
+    },
+    "payload_v3_5_0": {
+      "parts": [
+        {
+          "name": "base_aluminum",
+          "printed": false
+        },
+        {
+          "name": "column_lower",
+          "printed": true
+        },
+        {
+          "name": "column_sleeve",
+          "printed": true
+        },
+        {
+          "name": "cradle_hub",
+          "printed": true
+        },
+        {
+          "name": "cradle_lower_jaw",
+          "printed": true
+        },
+        {
+          "name": "guide_rod_1",
+          "printed": false
+        },
+        {
+          "name": "guide_rod_2",
+          "printed": false
+        },
+        {
+          "name": "hardware_M6_height_bolt",
+          "printed": false
+        },
+        {
+          "name": "hardware_M6_locknut",
+          "printed": false
+        },
+        {
+          "name": "hardware_M6_washer_-1",
+          "printed": false
+        },
+        {
+          "name": "hardware_M6_washer_1",
+          "printed": false
+        },
+        {
+          "name": "hardware_M8_axis_bolt",
+          "printed": false
+        },
+        {
+          "name": "hardware_M8_hub_washer",
+          "printed": false
+        },
+        {
+          "name": "hardware_M8_sliding_sleeve",
+          "printed": false
+        },
+        {
+          "name": "hardware_M8_star_knob_envelope",
+          "printed": false
+        },
+        {
+          "name": "hardware_M8_washer_1",
+          "printed": false
+        },
+        {
+          "name": "hardware_M8_washer_2",
+          "printed": false
+        },
+        {
+          "name": "hardware_back_lower_nut",
+          "printed": false
+        },
+        {
+          "name": "hardware_back_lower_screw",
+          "printed": false
+        },
+        {
+          "name": "hardware_back_upper_nut",
+          "printed": false
+        },
+        {
+          "name": "hardware_back_upper_screw",
+          "printed": false
+        },
+        {
+          "name": "hardware_base_M5_0",
+          "printed": false
+        },
+        {
+          "name": "hardware_base_M5_1",
+          "printed": false
+        },
+        {
+          "name": "hardware_base_M5_2",
+          "printed": false
+        },
+        {
+          "name": "hardware_base_M5_3",
+          "printed": false
+        },
+        {
+          "name": "hardware_base_insert_0",
+          "printed": false
+        },
+        {
+          "name": "hardware_base_insert_1",
+          "printed": false
+        },
+        {
+          "name": "hardware_base_insert_2",
+          "printed": false
+        },
+        {
+          "name": "hardware_base_insert_3",
+          "printed": false
+        },
+        {
+          "name": "hardware_base_insert_4",
+          "printed": false
+        },
+        {
+          "name": "hardware_base_insert_5",
+          "printed": false
+        },
+        {
+          "name": "hardware_base_insert_6",
+          "printed": false
+        },
+        {
+          "name": "hardware_base_insert_7",
+          "printed": false
+        },
+        {
+          "name": "hardware_base_top_washer_0_0",
+          "printed": false
+        },
+        {
+          "name": "hardware_base_top_washer_0_1",
+          "printed": false
+        },
+        {
+          "name": "hardware_base_top_washer_0_2",
+          "printed": false
+        },
+        {
+          "name": "hardware_base_top_washer_1_0",
+          "printed": false
+        },
+        {
+          "name": "hardware_base_top_washer_1_1",
+          "printed": false
+        },
+        {
+          "name": "hardware_base_top_washer_1_2",
+          "printed": false
+        },
+        {
+          "name": "hardware_base_top_washer_2_0",
+          "printed": false
+        },
+        {
+          "name": "hardware_base_top_washer_2_1",
+          "printed": false
+        },
+        {
+          "name": "hardware_base_top_washer_2_2",
+          "printed": false
+        },
+        {
+          "name": "hardware_base_top_washer_3_0",
+          "printed": false
+        },
+        {
+          "name": "hardware_base_top_washer_3_1",
+          "printed": false
+        },
+        {
+          "name": "hardware_base_top_washer_3_2",
+          "printed": false
+        },
+        {
+          "name": "hardware_compression_spring_1",
+          "printed": false
+        },
+        {
+          "name": "hardware_compression_spring_2",
+          "printed": false
+        },
+        {
+          "name": "hardware_fixed_ring_M3_0",
+          "printed": false
+        },
+        {
+          "name": "hardware_fixed_ring_M3_120",
+          "printed": false
+        },
+        {
+          "name": "hardware_fixed_ring_M3_240",
+          "printed": false
+        },
+        {
+          "name": "hardware_fixed_ring_nut_0",
+          "printed": false
+        },
+        {
+          "name": "hardware_fixed_ring_nut_120",
+          "printed": false
+        },
+        {
+          "name": "hardware_fixed_ring_nut_240",
+          "printed": false
+        },
+        {
+          "name": "hardware_joint_nut_L",
+          "printed": false
+        },
+        {
+          "name": "hardware_joint_nut_R",
+          "printed": false
+        },
+        {
+          "name": "hardware_joint_screw_L",
+          "printed": false
+        },
+        {
+          "name": "hardware_joint_screw_R",
+          "printed": false
+        },
+        {
+          "name": "hardware_moving_ring_M3_180",
+          "printed": false
+        },
+        {
+          "name": "hardware_moving_ring_M3_300",
+          "printed": false
+        },
+        {
+          "name": "hardware_moving_ring_M3_60",
+          "printed": false
+        },
+        {
+          "name": "hardware_moving_ring_nut_180",
+          "printed": false
+        },
+        {
+          "name": "hardware_moving_ring_nut_300",
+          "printed": false
+        },
+        {
+          "name": "hardware_moving_ring_nut_60",
+          "printed": false
+        },
+        {
+          "name": "hirth_fixed",
+          "printed": true
+        },
+        {
+          "name": "hirth_moving",
+          "printed": true
+        },
+        {
+          "name": "pad_contact_L",
+          "printed": false
+        },
+        {
+          "name": "pad_contact_R",
+          "printed": false
+        },
+        {
+          "name": "pad_lower_jaw",
+          "printed": false
+        },
+        {
+          "name": "pad_upper_jaw",
+          "printed": false
+        },
+        {
+          "name": "slider_contact_block_L",
+          "printed": true
+        },
+        {
+          "name": "slider_contact_block_R",
+          "printed": true
+        },
+        {
+          "name": "slider_upper_jaw",
+          "printed": true
+        }
+      ],
+      "board": {
+        "width": 240,
+        "depth": 130,
+        "thickness": 10,
+        "bottom_z": 0.75,
+        "top_z": 10.75,
+        "hole_d": 6.04,
+        "holes": [
+          [
+            -35.0,
+            -14.0
+          ],
+          [
+            -35.0,
+            -46.0
+          ],
+          [
+            -35.0,
+            -78.0
+          ],
+          [
+            -35.0,
+            -110.0
+          ],
+          [
+            35.0,
+            -14.0
+          ],
+          [
+            35.0,
+            -46.0
+          ],
+          [
+            35.0,
+            -78.0
+          ],
+          [
+            35.0,
+            -110.0
+          ]
+        ],
+        "bottom_counterbores": 0,
+        "insert": {
+          "manufacturer": "Bollhoff",
+          "product": "HELICOIL Tangfree Free Running",
+          "part_number": "5130 005 0075",
+          "thread": "M5x0.8 STI (HELICOIL holding thread)",
+          "length_mm": 7.5,
+          "recess_mm": 0.4,
+          "installed_envelope_od_mm": 6.04,
+          "id_mm": 5.0,
+          "sti_drill_mm": 5.2,
+          "source": "https://media.boellhoff.com/files/pdf1/helicoil-tangfree-en-0150.pdf",
+          "source_pages": "16, 18-19",
+          "envelope_basis": "DHC minimum holding-thread outside diameter, used as nominal installed outer envelope; not free-state diameter 6.25..6.80",
+          "recess_basis": "0.5 pitch selected from manufacturer 0.25..0.5 pitch range"
+        }
+      },
+      "table_from_pad_mm": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.7071067811865475,
+          -0.7071067811865476,
+          -52.271051094892634
+        ],
+        [
+          0.0,
+          0.7071067811865476,
+          0.7071067811865475,
+          221.827591538227
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "controller_width_mm": 153.0,
+      "design_revision": "v3.5"
+    },
+    "decision": "README images retained from the v3.5.0 render; only the plate bores (6.04 -> 4.2) and the removed inserts differ, not visible at image scale"
+  },
+  "export_header_policy": {
+    "FILE_NAME_timestamp": "2026-12-02T00:00:00",
+    "meaning": "Fixed source-revision date for deterministic exports",
+    "geometry_bytes_modified": false
+  }
+}

@@ -10,7 +10,7 @@ from build123d import import_step
 ROOT=Path(__file__).resolve().parents[1]
 SRC=ROOT/'design/source'
 import argparse
-parser=argparse.ArgumentParser();parser.add_argument('--out',type=Path,default=ROOT/'build/v3.5.0/bolt_strength');args=parser.parse_args()
+parser=argparse.ArgumentParser();parser.add_argument('--out',type=Path,default=ROOT/'build/v3.5.1/bolt_strength');args=parser.parse_args()
 OUT=args.out;OUT.mkdir(parents=True,exist_ok=True)
 m=json.loads((SRC/'manifest.json').read_text())
 T=np.asarray(m['table_from_pad'])
@@ -36,7 +36,7 @@ At=14.2;Ashear=math.pi*4.0**2/4
 proof_N=8230.;ultimate_N=11350.;proof_MPa=proof_N/At
 cases=[]
 # Active joint plane remains the extended flange bottom; the controller reference supplies the current load envelope.
-variants=[('aluminum_plate_10_option_B',10,'M5x20, three top washers, M5 wire thread inserts; joint capacity unqualified')]
+variants=[('aluminum_plate_10_option_B',10,'M5x20, three top washers, M5x0.8 tapped directly in the plate (9.0 engagement, no inserts); joint capacity unqualified')]
 for name,t,note in variants:
  normal_coefficients=[]
  shear_coefficients=[]
@@ -89,7 +89,7 @@ result=dict(executed=True,method='Python closed-form elastic bolt group; nominal
  'Unknown operating forces and self-weight resultants must be added;20/50/100N are screening scenarios, not measured operating limits.',
  'Elastic distribution assumes intact seated flange;1/3/6 multipliers are sensitivity inputs, not a certified bound on prying or failed supports.',
  'Preloads0/1000/3000N are assumptions. No approved assembly torque, clamp force, residual tightening torsion, transverse bolt bending, fatigue, impact, defects or corrosion are modelled.',
- 'No pass decision for wire inserts, aluminum threads, printed flange, base plate or desk clamps. No overall joint certification.'],
+ 'No pass decision for the tapped aluminum threads, printed flange, base plate or desk clamps. No overall joint certification.'],
  sources=[dict(title='Bossard: metric screw mechanical properties, ISO898-1',url='https://assets.eu.ctfassets.net/0vp0u5uh75zd/1VPwGxSRcAQdDRArMtTqeY/8fe01cf6ef692e134b45f895fb69fe97/012_016_Screws_property_class46_Fastening_EN_01_2025.pdf',used='M5 stress area14.2mm2; class8.8 proof8230N, minimum tensile11350N')])
 (OUT/'results.json').write_text(json.dumps(result,indent=2,ensure_ascii=False)+'\n')
 for F in (20.,50.,100.):

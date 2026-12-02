@@ -54,7 +54,7 @@ def main():
         s.label=label(n);export_named_step(s,source/'edit_table_up'/f'{n}.step')
         rows.append(dict(name=n,display_name=label(n),is_printed=False,material=material,solid_volume_mm3=s.volume,
                          bounds_mm=bounds(s),valid_solid=s.is_valid,solid_count=1))
-    add('base_aluminum',make_plate(),'aluminum plate; alloy, temper and finish left to buyer/supplier')
+    add('base_aluminum',make_plate(hole_d=6.04),'aluminum plate; alloy, temper and finish left to buyer/supplier')
     positions=[(x,y) for x in (-35.,35.) for y in (-14.,-46.,-78.,-110.)]
     for i,(x,y) in enumerate(positions):
         ring=cyl(3.02,7.5,(x,y,6.6))-cyl(2.5,7.7,(x,y,6.6))

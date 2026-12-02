@@ -13,6 +13,7 @@ NAMES = {
     'hardware_joint_screw_L': 'Frame-hub joint screw M3x10 L',
     'hardware_joint_nut_L': 'Frame-hub joint nut M3 L',
     'slider_contact_block_R': 'Upper jaw contact block R',
+    'slider_contact_blocks_runner': 'Contact blocks L and R on a print runner (break off)',
     'pad_contact_R': 'Contact block silicone pad R',
     'hardware_joint_screw_R': 'Frame-hub joint screw M3x10 R',
     'hardware_joint_nut_R': 'Frame-hub joint nut M3 R',

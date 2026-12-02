@@ -37,7 +37,9 @@ def seat_check(plate, column):
     a = Compound(children=list(plate.intersect(Plane(origin=(0, 0, top)))))
     b = Compound(children=list(column.intersect(Plane(origin=(0, 0, bottom)))))
     contact = (a & b).area
-    expected = 90*50 - 4*math.pi*3.02**2
+    # Each of the four concentric hole pairs removes the larger of the plate bore (r 2.1, the v3.5.1 M5 tap drill;
+    # r 3.02 through v3.5.0) and the flange through hole (r 2.75) from the 90 x 50 flange face.
+    expected = 90*50 - 4*math.pi*max(2.1, 2.75)**2
     require(abs(contact-expected) <= 1e-3, f'C5 seat/contact area failed: {contact} != {expected}')
     return dict(plate_top_z_mm=top, flange_bottom_z_mm=bottom, contact_area_mm2=contact,
                 expected_contact_area_mm2=expected, plate_section_area_mm2=pa, flange_section_area_mm2=ca)
@@ -78,7 +80,8 @@ def review(out, source):
         proof=prove_geometry(read_bytes(before),solid(out/'edit_table_up'/f'{n}.step'),n)
         require(after==(out/'edit_table_up'/f'{n}.step').read_bytes(),f'C2: build differs from English source: {n}')
         checks.append(dict(part=n,name_tokens_changed=len(tokens),all_non_name_bytes_identical=True,**proof))
-    require(len(checks)==51 and all(r['part']!='slider_upper_jaw' for r in checks),'C2: expected 51 retained v3.4 sources excluding revised slider')
+    # v3.5.1 revises the plate and removes the eight inserts (revision_v351.json), leaving 42 retained v3.4 bodies.
+    require(len(checks)==42 and all(r['part']!='slider_upper_jaw' and r['part']!='base_aluminum' for r in checks),'C2: expected 42 retained v3.4 sources excluding the revised slider, plate and inserts')
     prints=[]
     for row in m['parts']:
         if row['is_printed'] and row['name'] in ('column_lower','column_sleeve','hirth_fixed','hirth_moving'):
@@ -90,8 +93,10 @@ def review(out, source):
     base = solid(out/'edit_table_up/base_aluminum.step')
     require(np.max(abs(np.array(bounds(base))-np.array([[-120, -130, .75], [120, 0, 10.75]]))) <= 1e-6, 'C5: plate bounds differ')
     base_holes = cylinders(base)
-    require(len(base_holes) == 8 and all(abs(r['radius_mm']-3.02) <= 1e-6 for r in base_holes), 'C4: insert hole envelopes differ')
+    require(len(base_holes) == 8 and all(abs(r['radius_mm']-2.1) <= 1e-6 for r in base_holes), 'C4: plate bores are not the 4.2 M5 tap drill')
+    from base_plate import BOLT_THREAD_OVERLAP_MM3
     names = ['base_aluminum', 'column_lower'] + [r['name'] for r in m['parts'] if r['name'].startswith('hardware_base_')]
+    require(not any(n.startswith('hardware_base_insert_') for n in names), 'C4: wire thread inserts must not be present (v3.5.1)')
     solids = {n:solid(out/'edit_table_up'/f'{n}.step') for n in names}
     collisions, measured_pairs = [], []
     for a, b in itertools.combinations(names, 2):
@@ -103,7 +108,11 @@ def review(out, source):
             v = volume(solids[a] & solids[b])
         measured_pairs.append(dict(parts=[a, b], volume_mm3=v))
         if v > 1e-5:
-            collisions.append(measured_pairs[-1])
+            # v3.5.1: each M5 bolt engages the tapped plate; the overlap must be exactly the declared thread annulus.
+            if a == 'base_aluminum' and b.startswith('hardware_base_M5_') and abs(v-BOLT_THREAD_OVERLAP_MM3) <= 1e-3:
+                measured_pairs[-1]['declared_thread_engagement'] = True
+            else:
+                collisions.append(measured_pairs[-1])
     require(not collisions, f'C4: penetrating intersections: {collisions}')
     stacks = []
     for i in range(4):
@@ -119,12 +128,11 @@ def review(out, source):
             z = np.array(bounds(solids[f'hardware_base_top_washer_{i}_{j}']))[:, 2]
             require(np.max(abs(z-[18.75+j, 19.75+j])) <= 1e-6, f'C4: washer Z changed: {i},{j}')
             washers.append(z.tolist())
-        insert = next(s for n, s in solids.items() if n.startswith('hardware_base_insert_') and np.max(abs(np.array(bounds(s))[:, :2].mean(0)-[x, y])) <= 1e-6)
-        iz = np.array(bounds(insert))[:, 2]
-        require(np.max(abs(iz-[2.85, 10.35])) <= 1e-6 and b[0, 2] < iz[0], f'C4: full insert traversal failed: {i}')
+        require(any(np.max(abs(np.array(r['axis_origin_mm'][:2])-[x, y])) <= 1e-6 for r in base_holes), f'C4: bolt not on a tapped bore: {i}')
+        engagement = 10.75-b[0, 2]
+        require(abs(engagement-9.0) <= 1e-6 and b[0, 2]-.75 >= 1.0-1e-6, f'C4: thread engagement / underside clearance changed: {i}')
         stacks.append(dict(index=i, xy_mm=[x, y], bolt_tip_z_mm=b[0, 2], bolt_head_z_mm=[21.75, 26.75],
-                           washers_z_mm=washers, insert_z_mm=iz.tolist(), tip_above_underside_mm=b[0, 2]-.75,
-                           tip_beyond_insert_mm=iz[0]-b[0, 2]))
+                           washers_z_mm=washers, plate_thread_engagement_mm=engagement, tip_above_underside_mm=b[0, 2]-.75))
     contact = seat_check(base, lower)
     for ext in ('.step', '.stl'):
         require((source/'reference'/('controller_table_up'+ext)).read_bytes() == (out/'reference'/('controller_table_up'+ext)).read_bytes(), 'C5: controller reference changed')

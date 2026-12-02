@@ -11,14 +11,16 @@ from delivery import package
 from visual_reference import make as visual_reference
 from printing_colors import make as print_colors
 from render_inputs import make as render_inputs
+from runner import make as print_runner
 
 
 def main():
     p=argparse.ArgumentParser()
     p.add_argument('--source',type=Path,default=ROOT/'design/source')
-    p.add_argument('--out',type=Path,default=ROOT/'build/v3.5.0')
+    p.add_argument('--out',type=Path,default=ROOT/'build/v3.5.1')
     a=p.parse_args()
     make(a.source,a.out)
+    print_runner(a.out)
     paper(a.out)
     visual_reference(a.out)
     print_colors(a.out)
